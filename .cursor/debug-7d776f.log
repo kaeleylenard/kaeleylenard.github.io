@@ -1,0 +1,7 @@
+{"sessionId":"7d776f","location":"index.html:layoutDebugGrid:init","message":"layout grid mounted","data":{"visible":true},"timestamp":1778039429737,"hypothesisId":"POS-GRID","runId":"grid-overlay"}
+{"sessionId":"7d776f","location":"index.html:layoutDebugGrid:init","message":"layout grid mounted","data":{"visible":true},"timestamp":1778039449203,"hypothesisId":"POS-GRID","runId":"grid-overlay"}
+{"sessionId":"7d776f","location":"index.html:layoutDebugGrid","message":"layout grid visibility","data":{"visible":false,"overlayZ":"9998"},"timestamp":1778039504495,"hypothesisId":"POS-GRID","runId":"grid-overlay"}
+{"sessionId":"7d776f","location":"index.html:layoutDebugGrid","message":"layout grid visibility","data":{"visible":true,"overlayZ":"9998"},"timestamp":1778039505101,"hypothesisId":"POS-GRID","runId":"grid-overlay"}
+{"sessionId":"7d776f","location":"index.html:layoutDebugGrid","message":"layout grid visibility","data":{"visible":false,"overlayZ":"9998"},"timestamp":1778039507365,"hypothesisId":"POS-GRID","runId":"grid-overlay"}
+{"sessionId":"7d776f","location":"index.html:layoutDebugGrid","message":"layout grid visibility","data":{"visible":true,"overlayZ":"9998"},"timestamp":1778039507417,"hypothesisId":"POS-GRID","runId":"grid-overlay"}
+{"sessionId":"7d776f","location":"index.html:layoutDebugGrid","message":"layout grid visibility","data":{"visible":false,"overlayZ":"9998"},"timestamp":1778039507920,"hypothesisId":"POS-GRID","runId":"grid-overlay"}
