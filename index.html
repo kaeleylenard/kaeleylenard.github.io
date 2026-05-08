@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kaeley Lenard | Product Designer</title>
+  <title>Kaeley Lenard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Notch:wght@200..700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -14,7 +15,8 @@
     }
 
     :root {
-      --hero-stack-gap: clamp(32px, 4vw, 40px);
+      --page-inline: clamp(56px, 8vw, 144px);
+      --hero-stack-gap: clamp(16px, 2.25vw, 24px);
       --cream: #f5f2ed;
       --ink: #1a1814;
       --ink-soft: #4a4640;
@@ -23,7 +25,7 @@
       --accent-light: #e8ddd0;
       --white: #ffffff;
       --border: rgba(26, 24, 20, 0.1);
-      --nav-h: 72px;
+      --nav-h: 80px;
       --section-gap: 140px;
     }
 
@@ -47,40 +49,130 @@
     }
 
     /* ── NAV ──────────────────────────────────────── */
-    nav {
+    .nav {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
       z-index: 100;
-      height: var(--nav-h);
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 48px;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 18px var(--page-inline) 0;
       mix-blend-mode: normal;
-      transition: background 0.4s ease, backdrop-filter 0.4s ease;
+      pointer-events: none;
+      transition: padding 0.55s cubic-bezier(0.32, 0.72, 0, 1);
     }
 
-    nav.scrolled {
-      background: rgba(245, 242, 237, 0.58);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+    .nav--expanded {
+      padding: 0;
+      align-items: stretch;
+    }
+
+    .nav-shell {
+      position: relative;
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(28px, 5vw, 40px);
+      min-height: 48px;
+      padding: 11px clamp(22px, 4vw, 36px);
+      width: max-content;
+      max-width: calc(100vw - 2 * var(--page-inline));
+      border-radius: 9999px;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.42) 0%,
+        rgba(255, 255, 255, 0.12) 45%,
+        rgba(245, 242, 237, 0.28) 100%
+      );
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow:
+        0 8px 32px rgba(26, 24, 20, 0.07),
+        0 1px 0 rgba(255, 255, 255, 0.65) inset,
+        0 -1px 0 rgba(26, 24, 20, 0.04) inset;
+      transition:
+        border-radius 0.55s cubic-bezier(0.32, 0.72, 0, 1),
+        padding 0.55s cubic-bezier(0.32, 0.72, 0, 1),
+        width 0.55s cubic-bezier(0.32, 0.72, 0, 1),
+        max-width 0.55s cubic-bezier(0.32, 0.72, 0, 1),
+        min-height 0.45s ease,
+        background 0.45s ease,
+        border-color 0.45s ease,
+        box-shadow 0.45s ease,
+        backdrop-filter 0.45s ease,
+        justify-content 0.45s ease,
+        gap 0.45s ease;
+    }
+
+    .nav--expanded .nav-shell {
+      width: 100%;
+      max-width: none;
+      min-height: var(--nav-h);
+      padding: 0 var(--page-inline);
+      border-radius: 0;
+      justify-content: space-between;
+      gap: 40px;
+      background: rgba(245, 242, 237, 0.62);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: none;
       border-bottom: 1px solid var(--border);
+      border-top: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: none;
+    }
+
+    .nav-logo {
+      opacity: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      pointer-events: none;
+      transition:
+        opacity 0.4s cubic-bezier(0.32, 0.72, 0, 1),
+        max-width 0.55s cubic-bezier(0.32, 0.72, 0, 1),
+        padding 0.45s ease;
+    }
+
+    /* Out of flex flow on landing so no horizontal slot is reserved */
+    .nav--landing .nav-logo {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+      max-width: 0;
+      overflow: hidden;
+      margin: 0;
+    }
+
+    .nav--expanded .nav-logo {
+      position: static;
+      flex: 0 0 auto;
+      flex-shrink: 0;
+      opacity: 1;
+      width: auto;
+      height: auto;
+      max-width: min(320px, 45vw);
+      padding-right: 8px;
+      pointer-events: auto;
     }
 
     .nav-links {
       display: flex;
-      gap: 40px;
+      gap: clamp(24px, 4vw, 40px);
       list-style: none;
+      flex-shrink: 0;
     }
 
     .nav-logo,
     .nav-links a,
-    .hero-scroll,
-    .footer-logo,
-    .footer-links a,
-    .footer-copy {
+    .hero-scroll {
       font-size: 0.8125rem;
       font-weight: 400;
       letter-spacing: 0.08em;
@@ -92,9 +184,7 @@
 
     .nav-logo:hover,
     .nav-links a:hover,
-    .hero-scroll:hover,
-    .footer-logo:hover,
-    .footer-links a:hover {
+    .hero-scroll:hover {
       color: var(--ink);
     }
 
@@ -104,7 +194,7 @@
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      padding: var(--nav-h) 48px 80px;
+      padding: var(--nav-h) var(--page-inline) 80px;
       position: relative;
       overflow: hidden;
     }
@@ -132,8 +222,10 @@
 
     @keyframes heroKaleIntroTilt {
       0% { transform: rotate(0deg); }
-      30% { transform: rotate(-10deg); }
-      60% { transform: rotate(10deg); }
+      20% { transform: rotate(-10deg); }
+      40% { transform: rotate(10deg); }
+      60% { transform: rotate(-10deg); }
+      80% { transform: rotate(10deg); }
       100% { transform: rotate(0deg); }
     }
 
@@ -172,11 +264,12 @@
     }
 
     .hero-tagline {
-      font-family: 'DM Serif Display', serif;
+      font-family: 'Stack Sans Notch', sans-serif;
+      font-weight: 700;
       /* Anchored to ~390px width (~47px); scales up on larger viewports; max 4rem */
       font-size: clamp(2.875rem, 2.25rem + 3.2vw, 4rem);
       line-height: 1.03;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.01em;
       color: var(--ink);
       max-width: 19ch;
       margin-left: auto;
@@ -235,6 +328,16 @@
       .hero-scroll-arrow {
         animation: none;
       }
+
+      .nav,
+      .nav-shell,
+      .nav-logo {
+        transition-duration: 0.01ms !important;
+      }
+
+      .cv-gallery-item:hover {
+        transform: none;
+      }
     }
 
     .hero-divider {
@@ -248,7 +351,7 @@
 
     /* ── SECTION BASE ─────────────────────────────── */
     section {
-      padding: var(--section-gap) 48px;
+      padding: var(--section-gap) var(--page-inline);
     }
 
     .section-label {
@@ -261,7 +364,8 @@
     }
 
     .section-heading {
-      font-family: 'DM Serif Display', serif;
+      font-family: 'Stack Sans Notch', sans-serif;
+      font-weight: 700;
       font-size: clamp(2rem, 4vw, 3.5rem);
       line-height: 1.;
       letter-spacing: -0.02em;
@@ -269,7 +373,7 @@
       margin-bottom: 64px;
     }
 
-    /* ── EXPERIENCE (CV) ──────────────────────────── */
+    /* ── CLIENTS (CV) ─────────────────────────────── */
     #work {
       border-top: 1px solid var(--border);
     }
@@ -284,7 +388,8 @@
     }
 
     .cv-section-heading {
-      font-family: 'DM Serif Display', serif;
+      font-family: 'Stack Sans Notch', sans-serif;
+      font-weight: 700;
       font-size: 48px;
       line-height: 1.03;
       letter-spacing: -0.02em;
@@ -294,7 +399,8 @@
     }
 
     .cv-intro,
-    .cv-role-blurb {
+    .cv-role-blurb,
+    .cv-project-card-caption {
       font-family: 'Inter', sans-serif;
       font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem);
       font-weight: 300;
@@ -303,47 +409,149 @@
       max-width: 64ch;
     }
 
+    .cv-project-card-caption {
+      margin: 0;
+    }
+
     .cv-roles {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(56px, 8vw, 104px);
+      align-items: stretch;
+    }
+
+    .cv-role {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(48px, 6vw, 72px) clamp(40px, 5vw, 80px);
+      grid-template-columns: minmax(0, 1fr) minmax(clamp(300px, 48vw, 780px), 1.45fr);
+      column-gap: clamp(48px, 6vw, 96px);
       align-items: start;
     }
 
-    .cv-role-hero {
+    .cv-role-copy {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(16px, 2vw, 28px);
+      grid-column: 1;
+      min-width: 0;
+    }
+
+    .cv-role-gallery {
+      grid-column: 2;
       width: 100%;
-      margin-bottom: clamp(24px, 3.5vw, 36px);
-      aspect-ratio: 2 / 1;
-      max-height: min(280px, 42vw);
-      border-radius: 6px;
+      min-height: min(400px, 50vw);
+      display: grid;
+      gap: clamp(10px, 1.1vw, 14px);
+      align-content: start;
+    }
+
+    /* Etsy — single image in column 2; title + blurb grouped in `.cv-role-copy` like Mercari */
+    .cv-role--etsy > .cv-role-gallery--etsy {
+      grid-column: 2;
+      grid-row: 1;
+      align-self: stretch;
+      display: block;
+      min-height: unset;
+    }
+
+    .cv-role-gallery--etsy .cv-gallery-item--single {
+      width: 100%;
+      min-height: min(320px, 38vw);
+      aspect-ratio: 16 / 10;
+    }
+
+    /* Mercari — three projects inline under role heading */
+    .cv-role--mercari {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cv-role-projects {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(16px, 3vw, 28px);
+      align-items: start;
+      width: 100%;
+    }
+
+    .cv-project-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .cv-project-card-visual {
+      aspect-ratio: 16 / 10;
+      min-height: clamp(96px, 12vw, 160px);
+      border-radius: clamp(6px, 0.5vw, 10px);
       background: var(--accent-light);
       border: 1px dashed var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      position: relative;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .cv-role-hero img {
+    .cv-project-card-visual img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .cv-role-hero-placeholder {
-      font-size: 0.6875rem;
+    .cv-project-card:hover .cv-project-card-visual {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 36px rgba(26, 24, 20, 0.08);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cv-project-card:hover .cv-project-card-visual {
+        transform: none;
+        box-shadow: none;
+      }
+    }
+
+    .cv-gallery-item {
+      border-radius: clamp(6px, 0.5vw, 10px);
+      background: var(--accent-light);
+      border: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      min-height: 0;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .cv-gallery-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 36px rgba(26, 24, 20, 0.08);
+    }
+
+    .cv-gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cv-gallery-placeholder {
+      font-size: clamp(0.5625rem, 0.5rem + 0.2vw, 0.6875rem);
       font-weight: 500;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--ink-muted);
+      text-align: center;
+      padding: 8px;
+      line-height: 1.35;
     }
 
     .cv-role-top {
       display: flex;
       align-items: flex-start;
       gap: 20px;
-      margin-bottom: clamp(28px, 4vw, 40px);
     }
 
     .cv-role-logo {
@@ -457,158 +665,289 @@
       margin-top: 20px;
     }
 
-    .about-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
+    .about-favorites {
       border-top: 1px solid var(--border);
       padding-top: 40px;
     }
 
-    .stat-number {
-      font-family: 'DM Serif Display', serif;
-      font-size: 2.5rem;
-      line-height: 1;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-
-    .stat-label {
-      font-size: 0.8125rem;
+    .about-favorites-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       color: var(--ink-muted);
-      line-height: 1.4;
+      margin-bottom: 24px;
     }
 
-    /* ── CONTACT ──────────────────────────────────── */
-    #contact {
-      border-top: 1px solid var(--border);
+    .about-favorites-grid {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: clamp(28px, 5vw, 48px);
+      align-items: flex-start;
     }
 
-    .contact-inner {
-      max-width: 600px;
+    .about-favorite {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+      min-width: 0;
     }
 
-    .contact-inner .section-heading {
+    /* Matches Clients `.cv-role-logo` sizing */
+    .about-app-icon {
+      flex-shrink: 0;
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: var(--accent-light);
+      border: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .about-app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-app-icon:has(img) {
+      background: transparent;
+      border: none;
+    }
+
+    .about-app-name {
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      line-height: 1.35;
+      max-width: 12ch;
+    }
+
+    /* ── CONTACT / FOOTER (editorial) ─────────────── */
+    .site-footer {
+      --footer-bg: #865f66;
+      --footer-text: #ede9e1;
+      --footer-muted: rgba(237, 233, 225, 0.55);
+      --footer-faint: rgba(237, 233, 225, 0.14);
+      background: var(--footer-bg);
+      color: var(--footer-text);
+      padding: clamp(72px, 11vw, 140px) var(--page-inline) clamp(40px, 6vw, 56px);
+    }
+
+    .site-footer-inner {
+      max-width: 72rem;
+      margin: 0 auto;
+    }
+
+    .site-footer-editorial {
+      margin-bottom: clamp(48px, 7vw, 72px);
+    }
+
+    .site-footer-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--footer-muted);
       margin-bottom: 16px;
     }
 
-    .contact-blurb {
-      font-size: 1rem;
+    .site-footer-heading {
+      font-family: 'Stack Sans Notch', sans-serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--footer-text);
+      margin-bottom: 16px;
+      max-width: 16ch;
+    }
+
+    .site-footer-lede {
+      font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
       font-weight: 300;
-      color: var(--ink-soft);
+      color: var(--footer-muted);
       line-height: 1.75;
-      margin-bottom: 48px;
-      max-width: 40ch;
+      max-width: 42ch;
+      margin-bottom: clamp(20px, 3vw, 28px);
     }
 
-    .contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .field label {
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-    }
-
-    .field input,
-    .field textarea,
-    .field select {
-      width: 100%;
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid var(--border);
-      padding: 10px 0;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.9375rem;
-      font-weight: 300;
-      color: var(--ink);
-      outline: none;
-      transition: border-color 0.2s;
-      appearance: none;
-    }
-
-    .field input::placeholder,
-    .field textarea::placeholder {
-      color: var(--ink-muted);
-    }
-
-    .field input:focus,
-    .field textarea:focus,
-    .field select:focus {
-      border-color: var(--ink);
-    }
-
-    .field textarea {
-      resize: none;
-      height: 120px;
-    }
-
-    .btn-submit {
+    /* Primary CTA — replace href when you have your LinkedIn message URL */
+    .site-footer-linkedin-btn {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      margin-top: 12px;
-      padding: 14px 32px;
-      background: var(--ink);
-      color: var(--cream);
-      border: none;
-      border-radius: 4px;
+      justify-content: center;
       font-family: 'Inter', sans-serif;
-      font-size: 0.8125rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
+      color: var(--footer-bg);
+      background: var(--footer-text);
+      border: 1px solid var(--footer-text);
+      border-radius: 9999px;
+      padding: 15px 32px;
+      text-decoration: none;
       cursor: pointer;
-      transition: background 0.2s, transform 0.2s;
-      align-self: flex-start;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
+      margin-bottom: clamp(28px, 4vw, 40px);
     }
 
-    .btn-submit:hover {
-      background: var(--ink-soft);
-      transform: translateY(-1px);
+    .site-footer-linkedin-btn:hover {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: var(--footer-bg);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 36px rgba(0, 0, 0, 0.22);
     }
 
-    .btn-submit svg {
-      transition: transform 0.2s;
+    .site-footer-linkedin-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
     }
 
-    .btn-submit:hover svg {
-      transform: translateX(3px);
+    @media (prefers-reduced-motion: reduce) {
+      .site-footer-linkedin-btn:hover {
+        transform: none;
+      }
     }
 
-    /* ── FOOTER ───────────────────────────────────── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 48px;
+    .site-footer-email-row {
       display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 16px;
+    }
+
+    .site-footer-email {
+      font-size: clamp(1rem, 0.95rem + 0.35vw, 1.1875rem);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: var(--footer-text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--footer-faint);
+      padding-bottom: 2px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .site-footer-email:hover {
+      border-bottom-color: var(--footer-muted);
+      color: #ffffff;
+    }
+
+    .site-footer-copy-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--footer-bg);
+      background: var(--footer-text);
+      border: 1px solid var(--footer-text);
+      border-radius: 9999px;
+      padding: 10px 18px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+
+    .site-footer-copy-btn:hover {
+      background: transparent;
+      color: var(--footer-text);
+    }
+
+    .site-footer-copy-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .site-footer-copy-feedback {
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      min-height: 1.2em;
+    }
+
+    .site-footer-copy-feedback[hidden] {
+      display: none;
+    }
+
+    .site-footer-sitemap {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(40px, 8vw, 80px);
+      margin-bottom: clamp(48px, 8vw, 72px);
+    }
+
+    .site-footer-sitemap-title {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--footer-muted);
+      margin-bottom: 20px;
+    }
+
+    .site-footer-sitemap ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .site-footer-sitemap a {
+      font-size: 0.9375rem;
+      font-weight: 400;
+      color: var(--footer-text);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      width: fit-content;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .site-footer-sitemap a:hover {
+      color: #ffffff;
+      border-bottom-color: var(--footer-faint);
+    }
+
+    .site-footer-meta {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
+      gap: 20px;
+      padding-top: clamp(28px, 4vw, 40px);
+      border-top: 1px solid var(--footer-faint);
     }
 
-    .footer-links {
-      display: flex;
-      gap: 32px;
-      list-style: none;
+    .site-footer-brand {
+      font-size: 0.8125rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--footer-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .site-footer-brand:hover {
+      color: var(--footer-text);
+    }
+
+    .site-footer-year {
+      font-size: 0.8125rem;
+      color: var(--footer-muted);
+      letter-spacing: 0.04em;
     }
 
     /* ── FADE-IN ANIMATION ────────────────────────── */
@@ -630,12 +969,79 @@
     /* ── RESPONSIVE ───────────────────────────────── */
     @media (max-width: 1024px) {
       .cv-roles {
-        grid-template-columns: 1fr;
         gap: 0;
       }
 
       .cv-role + .cv-role {
         margin-top: clamp(40px, 6vw, 56px);
+      }
+
+      .cv-role {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .cv-role-gallery {
+        grid-column: unset;
+        width: 100%;
+        min-height: unset;
+        margin-bottom: 0;
+      }
+
+      .cv-role--etsy > .cv-role-gallery--etsy {
+        grid-column: unset;
+        grid-row: unset;
+      }
+
+      /* Match Mercari `.cv-role-projects .cv-project-card-visual` framing */
+      .cv-role-gallery--etsy .cv-gallery-item--single {
+        aspect-ratio: 16 / 10;
+        min-height: min(180px, 42vw);
+        max-height: none;
+      }
+
+      .cv-role--etsy {
+        gap: clamp(24px, 4vw, 36px);
+      }
+
+      .cv-role-projects {
+        grid-template-columns: 1fr;
+        gap: clamp(28px, 5vw, 40px);
+        width: 100%;
+      }
+
+      .cv-role--mercari .cv-role-copy,
+      .cv-role--etsy .cv-role-copy {
+        width: 100%;
+        max-width: none;
+        align-self: stretch;
+      }
+
+      .cv-role-projects .cv-project-card {
+        width: 100%;
+        max-width: none;
+      }
+
+      .cv-role-projects .cv-project-card-visual {
+        width: 100%;
+        min-height: min(180px, 42vw);
+      }
+
+      .cv-role-projects .cv-project-card-caption {
+        max-width: none;
+      }
+
+      .cv-role-copy {
+        grid-column: unset;
+      }
+
+      /* Extra space below role header only when it isn’t paired with blurb via `.cv-role-copy` gap */
+      .cv-role-top {
+        margin-bottom: clamp(28px, 4vw, 40px);
+      }
+
+      .cv-role-copy .cv-role-top {
+        margin-bottom: 0;
       }
 
       .about-grid {
@@ -646,10 +1052,20 @@
     @media (max-width: 768px) {
       :root {
         --section-gap: 96px;
+        --page-inline: 24px;
       }
 
-      nav {
-        padding: 0 24px;
+      .nav {
+        padding: 16px 16px 0;
+      }
+
+      .nav--expanded {
+        padding: 0;
+      }
+
+      .nav--expanded .nav-shell {
+        padding-left: var(--page-inline);
+        padding-right: var(--page-inline);
       }
 
       .nav-links {
@@ -658,11 +1074,11 @@
       }
 
       #hero {
-        padding: var(--nav-h) 24px 64px;
+        padding: var(--nav-h) var(--page-inline) 64px;
       }
 
       section {
-        padding: var(--section-gap) 24px;
+        padding: var(--section-gap) var(--page-inline);
       }
 
       .about-grid {
@@ -674,37 +1090,38 @@
         aspect-ratio: 4 / 3;
       }
 
-      .about-stats {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
+      .about-favorites-grid {
+        gap: 28px 32px;
       }
 
-      .form-row {
+      .site-footer-sitemap {
         grid-template-columns: 1fr;
+        gap: 36px;
       }
 
-      footer {
-        padding: 36px 24px;
+      .site-footer-meta {
         flex-direction: column;
         align-items: flex-start;
-        gap: 20px;
-      }
-
-      .footer-links {
-        gap: 20px;
-        flex-wrap: wrap;
       }
     }
 
     @media (max-width: 480px) {
-      .nav-links { display: none; }
-
-      .about-stats {
-        grid-template-columns: 1fr 1fr;
+      /* Landing pill keeps links; expanded bar stays logo-only like before */
+      .nav--expanded .nav-links {
+        display: none;
       }
 
-      .stat-number {
-        font-size: 2rem;
+      .nav--landing .nav-shell {
+        padding-left: 18px;
+        padding-right: 18px;
+        gap: 18px;
+      }
+
+      .about-favorites-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 24px;
+        justify-items: center;
       }
     }
   </style>
@@ -712,13 +1129,15 @@
 <body>
 
   <!-- NAV -->
-  <nav id="nav">
-    <a href="#hero" class="nav-logo">Kaeley Lenard</a>
-    <ul class="nav-links">
-      <li><a href="#work">Experience</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+  <nav id="nav" class="nav nav--landing">
+    <div class="nav-shell">
+      <a href="#hero" class="nav-logo" id="nav-logo" aria-hidden="true" tabindex="-1">Kaeley Lenard ⋆˙⟡</a>
+      <ul class="nav-links">
+        <li><a href="#work">Clients</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
   </nav>
 
   <!-- HERO -->
@@ -730,7 +1149,7 @@
         <img src="kale.svg" alt="" width="1075" height="1677" decoding="async" />
       </div>
       <h1 class="hero-tagline reveal reveal-delay-1">
-        Whimiscal processes <em>and</em> craft.
+        i'm kale
       </h1>
       <p class="hero-subtext reveal reveal-delay-2">
         I build predictable systems to rapidly ship feel good designs.
@@ -750,11 +1169,11 @@
     <div class="hero-divider" aria-hidden="true"></div>
   </section>
 
-  <!-- EXPERIENCE -->
+  <!-- CLIENTS -->
   <section id="work" aria-labelledby="experience-heading">
     <header class="cv-header reveal">
-      <p class="section-label">Experience</p>
-      <h2 id="experience-heading" class="cv-section-heading">Designing for eCommerce.</h2>
+      <p class="section-label">Clients</p>
+      <h2 id="experience-heading" class="cv-section-heading">Designing for eCommerce</h2>
       <p class="cv-intro">
         I specialize in multi-sided marketplaces.
       </p>
@@ -762,44 +1181,70 @@
 
     <div class="cv-roles">
 
-      <article class="cv-role reveal" aria-labelledby="role-a-heading">
-        <div class="cv-role-hero">
-          <!-- Hero image: remove the span below and add e.g.
-          <img src="company-a-hero.jpg" alt="Describe the project or workspace" width="1200" height="600" decoding="async" />
-          -->
-          <span class="cv-role-hero-placeholder" aria-hidden="true">Hero image</span>
-        </div>
-        <div class="cv-role-top">
-          <div class="cv-role-logo">
-            <img src="assets/etsy-app-icon.png" alt="" width="64" height="64" decoding="async" />
+      <article class="cv-role cv-role--etsy reveal" aria-labelledby="role-a-heading">
+        <div class="cv-role-copy">
+          <div class="cv-role-top">
+            <div class="cv-role-logo">
+              <img src="assets/etsy-app-icon.png" alt="" width="64" height="64" decoding="async" />
+            </div>
+            <div class="cv-role-titles">
+              <h3 id="role-a-heading" class="cv-role-company">Etsy</h3>
+              <p class="cv-role-job">Senior Product Designer</p>
+              <p class="cv-role-dates">2024 — Present</p>
+            </div>
           </div>
-          <div class="cv-role-titles">
-            <h3 id="role-a-heading" class="cv-role-company">Etsy</h3>
-            <p class="cv-role-job">Senior Product Designer</p>
-            <p class="cv-role-dates">2024 — Present</p>
+          <p class="cv-role-blurb">
+            Etsy is a global marketplace for unique and creative goods with 95M active buyers in nearly every country in the world.
+          </p>
+          <p class="cv-role-blurb">
+            Rebuild component library for an AI design system, platform specific Liquid Glass vision. Sync with buyer and seller domains for Universe of Special rebrand.
+          </p>
+        </div>
+        <div class="cv-role-gallery cv-role-gallery--etsy" role="group" aria-label="Etsy — selected work">
+          <div class="cv-gallery-item cv-gallery-item--single">
+            <!-- <img src="etsy-hero.jpg" alt="" width="1600" height="1000" decoding="async" /> -->
+            <span class="cv-gallery-placeholder">Showcase image</span>
           </div>
         </div>
-        <p class="cv-role-blurb">Etsy impact blurb</p>
       </article>
 
-      <article class="cv-role reveal reveal-delay-1" aria-labelledby="role-b-heading">
-        <div class="cv-role-hero">
-          <!-- Hero image: remove the span below and add e.g.
-          <img src="company-b-hero.jpg" alt="Describe the project or workspace" width="1200" height="600" decoding="async" />
-          -->
-          <span class="cv-role-hero-placeholder" aria-hidden="true">Hero image</span>
-        </div>
-        <div class="cv-role-top">
-          <div class="cv-role-logo">
-            <img src="assets/mercari-app-icon.png" alt="" width="64" height="64" decoding="async" />
+      <article class="cv-role cv-role--mercari reveal reveal-delay-1" aria-labelledby="role-b-heading">
+        <div class="cv-role-copy">
+          <div class="cv-role-top">
+            <div class="cv-role-logo">
+              <img src="assets/mercari-app-icon.png" alt="" width="64" height="64" decoding="async" />
+            </div>
+            <div class="cv-role-titles">
+              <h3 id="role-b-heading" class="cv-role-company">Mercari</h3>
+              <p class="cv-role-job">UX Designer II</p>
+              <p class="cv-role-dates">2022 — 2024</p>
+            </div>
           </div>
-          <div class="cv-role-titles">
-            <h3 id="role-b-heading" class="cv-role-company">Mercari</h3>
-            <p class="cv-role-job">UX Designer II</p>
-            <p class="cv-role-dates">2022 — 2024</p>
+          <p class="cv-role-blurb">
+            Mercari is the largest mobile marketplace in Japan, expanding to the US with 5M monthly active users.
+          </p>
+          <div class="cv-role-projects" role="group" aria-label="Mercari — notable projects">
+            <article class="cv-project-card">
+              <div class="cv-project-card-visual">
+                <!-- <img src="project-a.jpg" alt="" width="1600" height="1000" decoding="async" /> -->
+                <span class="cv-gallery-placeholder">Project image</span>
+              </div>
+              <p class="cv-project-card-caption">High volume seller compliance flow: 92.3% completion rate</p>
+            </article>
+            <article class="cv-project-card">
+              <div class="cv-project-card-visual">
+                <span class="cv-gallery-placeholder">Project image</span>
+              </div>
+              <p class="cv-project-card-caption">Modular home feed: 65% user session growth in joined interest communities</p>
+            </article>
+            <article class="cv-project-card">
+              <div class="cv-project-card-visual">
+                <span class="cv-gallery-placeholder">Project image</span>
+              </div>
+              <p class="cv-project-card-caption">Mercari's first design tokens: color for dark mode, and typography for a conceptual system.</p>
+            </article>
           </div>
         </div>
-        <p class="cv-role-blurb">Mercari impact blurb</p>
       </article>
 
     </div>
@@ -816,70 +1261,143 @@
             <path d="M10 56c0-12.15 9.85-22 22-22s22 9.85 22 22" stroke="#1a1814" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
         </div>
-        <p class="about-caption">Photo — [Your name], [City]</p>
       </div>
 
       <div class="about-content">
         <p class="section-label reveal">About</p>
-        <h2 class="section-heading reveal reveal-delay-1">[Tagline].</h2>
+        <h2 class="section-heading reveal reveal-delay-1">The fun facts</h2>
 
         <div class="about-body reveal reveal-delay-2">
           <p>
-            ...
+            My earliest design memory is messing around with WordArt on Microsoft Publisher 2003.
+            Other design things that fascinated me while growing up: the transition from iOS 6 to iOS 7, the eInk interface on my Kindle, and tweaking the HTML on my Tumblr blog.
           </p>
           <p>
-            ...
+            I studied Informatics, a blend of software engineering and human computer interaction, at UC Irvine.
           </p>
+          <p>
+            Ask me about: making stickers on my Cricut, top roping (+ <em>some</em> bouldering), reading memoirs, and snapping pics on disposable cameras.
+          </p>
+          <p>Currently back in Southern California after a postgrad stint in the Bay Area. And the occasional Brooklyn visit.</p>
         </div>
 
-        <div class="about-stats reveal reveal-delay-3">
-          <div>
-            <p class="stat-number">00+</p>
-            <p class="stat-label">Metric</p>
-          </div>
-          <div>
-            <p class="stat-number">0+</p>
-            <p class="stat-label">Metric</p>
-          </div>
-          <div>
-            <p class="stat-number">0+</p>
-            <p class="stat-label">Metric</p>
-          </div>
+        <div class="about-favorites reveal reveal-delay-3">
+          <p class="about-favorites-label">Current favorites</p>
+          <ul class="about-favorites-grid">
+            <li class="about-favorite">
+              <div class="about-app-icon">
+                <img src="assets/flighty-app-icon.png" alt="" width="64" height="64" decoding="async" />
+              </div>
+              <span class="about-app-name">Flighty</span>
+            </li>
+            <li class="about-favorite">
+              <div class="about-app-icon">
+                <img src="assets/snapseed-app-icon.png" alt="" width="64" height="64" decoding="async" />
+              </div>
+              <span class="about-app-name">Snapseed</span>
+            </li>
+            <li class="about-favorite">
+              <div class="about-app-icon">
+                <img src="assets/partiful-app-icon.png" alt="" width="64" height="64" decoding="async" />
+              </div>
+              <span class="about-app-name">Partiful</span>
+            </li>
+            <li class="about-favorite">
+              <div class="about-app-icon">
+                <img src="assets/find-my-app-icon.png" alt="" width="64" height="64" decoding="async" />
+              </div>
+              <span class="about-app-name">Find My</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="about-body reveal reveal-delay-2">
+          <p>
+            Hot take: Find My is better than social media.
+          </p>
         </div>
       </div>
 
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="contact-inner">
-      <p class="section-label reveal">To be continued</p>
-      <h2 class="section-heading reveal reveal-delay-1">Contact.</h2>
-      <p class="contact-blurb reveal reveal-delay-2">
-        ...
-      </p>
-    </div>
-  </section>
+  <footer id="contact" class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-editorial reveal">
+        <p class="site-footer-eyebrow">Contact</p>
+        <h2 class="site-footer-heading">To be continued</h2>
+        <p class="site-footer-lede">
+          Let's talk design systems.
+        </p>
+        <!-- TODO: set href to your LinkedIn message URL -->
+        <a class="site-footer-linkedin-btn" id="linkedin-message-link" href="#" target="_blank" rel="noopener noreferrer">Message me on LinkedIn</a>
+      </div>
 
-  <!-- FOOTER -->
-  <footer>
-    <a href="#hero" class="footer-logo">Made with 🥬</a>
-    <ul class="footer-links">
-      <li><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="https://dribbble.com" target="_blank" rel="noopener">Dribbble</a></li>
-      <li><a href="https://read.cv" target="_blank" rel="noopener">Read.cv</a></li>
-      <li><a href="mailto:hello@example.com">Email</a></li>
-    </ul>
-    <span class="footer-copy">&copy; 2026 Kaeley Lenard</span>
+      <div class="site-footer-meta reveal reveal-delay-2">
+        <a href="#hero" class="site-footer-brand">Made with 🥬</a>
+        <span class="site-footer-year">&copy; 2026 Kaeley Lenard</span>
+      </div>
+    </div>
   </footer>
 
   <script>
-    // Nav scroll effect
+    // Nav: landing pill ↔ full bar when #work reaches the header zone
     const nav = document.getElementById('nav');
-    window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 40);
-    }, { passive: true });
+    const workSection = document.getElementById('work');
+    const navLogo = document.getElementById('nav-logo');
+
+    function syncNavLayout() {
+      const threshold = 96;
+      const expand = workSection.getBoundingClientRect().top <= threshold;
+      nav.classList.toggle('nav--expanded', expand);
+      nav.classList.toggle('nav--landing', !expand);
+      if (navLogo) {
+        navLogo.setAttribute('aria-hidden', expand ? 'false' : 'true');
+        navLogo.setAttribute('tabindex', expand ? '0' : '-1');
+      }
+    }
+
+    window.addEventListener('scroll', syncNavLayout, { passive: true });
+    window.addEventListener('resize', syncNavLayout, { passive: true });
+    syncNavLayout();
+
+    const COPY_EMAIL = 'kaeleylenard@gmail.com';
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    const copyEmailFeedback = document.getElementById('copy-email-feedback');
+    let copyEmailHideTimer;
+
+    function showCopyFeedback(message) {
+      if (!copyEmailFeedback) return;
+      copyEmailFeedback.hidden = false;
+      copyEmailFeedback.textContent = message;
+      clearTimeout(copyEmailHideTimer);
+      copyEmailHideTimer = setTimeout(() => {
+        copyEmailFeedback.textContent = '';
+        copyEmailFeedback.hidden = true;
+      }, 2200);
+    }
+
+    copyEmailBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(COPY_EMAIL);
+        showCopyFeedback('Copied to clipboard');
+      } catch {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = COPY_EMAIL;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showCopyFeedback('Copied to clipboard');
+        } catch {
+          showCopyFeedback('Copy unavailable — tap the email link');
+        }
+      }
+    });
 
     // Scroll reveal
     const revealEls = document.querySelectorAll('.reveal');
