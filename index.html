@@ -17,7 +17,7 @@
     :root {
       --page-inline: clamp(56px, 8vw, 144px);
       --hero-stack-gap: clamp(16px, 2.25vw, 24px);
-      --cream: #f5f2ed;
+      --cream: #fcfcfc;
       --ink: #1a1814;
       --ink-soft: #4a4640;
       --ink-muted: #9a9490;
@@ -83,9 +83,9 @@
       border-radius: 9999px;
       background: linear-gradient(
         145deg,
-        rgba(255, 255, 255, 0.42) 0%,
-        rgba(255, 255, 255, 0.12) 45%,
-        rgba(245, 242, 237, 0.28) 100%
+        color-mix(in srgb, white 42%, transparent) 0%,
+        color-mix(in srgb, white 12%, transparent) 45%,
+        color-mix(in srgb, var(--cream) 28%, transparent) 100%
       );
       backdrop-filter: blur(28px) saturate(200%);
       -webkit-backdrop-filter: blur(28px) saturate(200%);
@@ -116,7 +116,7 @@
       border-radius: 0;
       justify-content: space-between;
       gap: 40px;
-      background: rgba(245, 242, 237, 0.62);
+      background: color-mix(in srgb, var(--cream) 62%, transparent);
       backdrop-filter: blur(22px) saturate(160%);
       -webkit-backdrop-filter: blur(22px) saturate(160%);
       border: none;
@@ -168,6 +168,64 @@
       gap: clamp(24px, 4vw, 40px);
       list-style: none;
       flex-shrink: 0;
+    }
+
+    .nav-tray {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      position: relative;
+    }
+
+    .nav-menu-toggle {
+      display: none;
+      appearance: none;
+      margin: 0;
+      padding: 10px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--ink-soft);
+      cursor: pointer;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .nav-menu-toggle:hover {
+      color: var(--ink);
+      background: color-mix(in srgb, var(--ink) 6%, transparent);
+    }
+
+    .nav-menu-toggle:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .nav-menu-toggle-bars {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 22px;
+      height: 14px;
+    }
+
+    .nav-menu-toggle-bars span {
+      display: block;
+      height: 2px;
+      border-radius: 1px;
+      background: currentColor;
+    }
+
+    @media (min-width: 1025px) {
+      .nav-menu-toggle {
+        display: none !important;
+      }
+
+      .nav-menu-panel {
+        display: contents;
+      }
     }
 
     .nav-logo,
@@ -222,10 +280,10 @@
 
     @keyframes heroKaleIntroTilt {
       0% { transform: rotate(0deg); }
-      20% { transform: rotate(-10deg); }
-      40% { transform: rotate(10deg); }
-      60% { transform: rotate(-10deg); }
-      80% { transform: rotate(10deg); }
+      20% { transform: rotate(-5deg); }
+      40% { transform: rotate(5deg); }
+      60% { transform: rotate(-5deg); }
+      80% { transform: rotate(5deg); }
       100% { transform: rotate(0deg); }
     }
 
@@ -277,8 +335,100 @@
       text-align: center;
     }
 
-    .hero-tagline em {
-      font-style: italic;
+    /* Inline width = “i’m kale” only; annotation is out of flow so headline centering is unchanged */
+    .hero-tagline-inner {
+      display: inline-block;
+    }
+
+    /* Positioning context for annotation — matches frame height so the pill stays vertically centered on the blue box */
+    .hero-tagline-kale-with-note {
+      position: relative;
+      display: inline-block;
+    }
+
+    @media (max-width: 500px) {
+      .hero-tagline-split-first {
+        display: block;
+      }
+
+      .hero-tagline-kale-with-note {
+        display: block;
+        width: fit-content;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    .hero-tagline-annotate {
+      position: absolute;
+      left: 100%;
+      top: 50%;
+      transform: translateY(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-left: 7px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .hero-tagline-annotate-connector {
+      width: 12px;
+      height: 0;
+      flex-shrink: 0;
+      border: none;
+      border-top: 1px dashed color-mix(in srgb, var(--ink) 50%, transparent);
+    }
+
+    .hero-tagline-annotate-pill {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(0.73125rem, 0.624rem + 0.455vw, 0.89375rem);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+      color: var(--white);
+      background: var(--ink);
+      padding: 8px;
+      border-radius: 999px;
+      box-shadow: 0 2px 10px rgba(26, 24, 20, 0.14);
+    }
+
+    /* Design-tool style bounding box (Figma-like selection) */
+    .hero-tagline-frame {
+      position: relative;
+      display: inline-block;
+      border: 1px solid #3b82f6;
+      padding: 0 2px;
+      margin: 0;
+    }
+
+    .hero-tagline-frame-corner {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #3b82f6;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-tagline-frame-corner--nw {
+      left: -3px;
+      top: -3px;
+    }
+
+    .hero-tagline-frame-corner--ne {
+      right: -3px;
+      top: -3px;
+    }
+
+    .hero-tagline-frame-corner--sw {
+      left: -3px;
+      bottom: -3px;
+    }
+
+    .hero-tagline-frame-corner--se {
+      right: -3px;
+      bottom: -3px;
     }
 
     .hero-subtext {
@@ -306,7 +456,7 @@
     .hero-scroll-arrow {
       display: flex;
       line-height: 0;
-      animation: heroScrollArrowPulse 2.4s ease-in-out infinite;
+      animation: heroScrollArrowPulse 1.75s ease-in-out infinite;
     }
 
     .hero-scroll-arrow svg {
@@ -335,9 +485,6 @@
         transition-duration: 0.01ms !important;
       }
 
-      .cv-gallery-item:hover {
-        transform: none;
-      }
     }
 
     .hero-divider {
@@ -359,7 +506,7 @@
       font-weight: 500;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--ink-muted);
+      color: var(--ink);
       margin-bottom: 16px;
     }
 
@@ -375,6 +522,10 @@
 
     /* ── CLIENTS (CV) ─────────────────────────────── */
     #work {
+      border-top: 1px solid var(--border);
+    }
+
+    #stickers {
       border-top: 1px solid var(--border);
     }
 
@@ -406,7 +557,7 @@
       font-weight: 300;
       color: var(--ink-soft);
       line-height: 1.75;
-      max-width: 64ch;
+      max-width: 96ch;
     }
 
     .cv-project-card-caption {
@@ -435,32 +586,10 @@
       min-width: 0;
     }
 
-    .cv-role-gallery {
-      grid-column: 2;
-      width: 100%;
-      min-height: min(400px, 50vw);
-      display: grid;
-      gap: clamp(10px, 1.1vw, 14px);
-      align-content: start;
-    }
-
-    /* Etsy — single image in column 2; title + blurb grouped in `.cv-role-copy` like Mercari */
-    .cv-role--etsy > .cv-role-gallery--etsy {
-      grid-column: 2;
-      grid-row: 1;
-      align-self: stretch;
-      display: block;
-      min-height: unset;
-    }
-
-    .cv-role-gallery--etsy .cv-gallery-item--single {
-      width: 100%;
-      min-height: min(320px, 38vw);
-      aspect-ratio: 16 / 10;
-    }
-
-    /* Mercari — three projects inline under role heading */
-    .cv-role--mercari {
+    /* Roles with no sidebar gallery: full-width copy (+ optional project grid) */
+    .cv-role--mercari,
+    .cv-role--etsy,
+    .cv-role--cvs {
       grid-template-columns: minmax(0, 1fr);
     }
 
@@ -475,12 +604,22 @@
     .cv-project-card {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: clamp(22px, 2.8vw, 36px);
       min-width: 0;
     }
 
+    .cv-project-card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cv-project-card-body .section-label {
+      margin-bottom: 0;
+    }
+
     .cv-project-card-visual {
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 4 / 3;
       min-height: clamp(96px, 12vw, 160px);
       border-radius: clamp(6px, 0.5vw, 10px);
       background: var(--accent-light);
@@ -510,31 +649,6 @@
         transform: none;
         box-shadow: none;
       }
-    }
-
-    .cv-gallery-item {
-      border-radius: clamp(6px, 0.5vw, 10px);
-      background: var(--accent-light);
-      border: 1px dashed var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      position: relative;
-      min-height: 0;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .cv-gallery-item:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 36px rgba(26, 24, 20, 0.08);
-    }
-
-    .cv-gallery-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
     }
 
     .cv-gallery-placeholder {
@@ -616,13 +730,15 @@
 
     .about-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, clamp(200px, 26vw, 280px)) minmax(0, 1fr);
       gap: 80px;
       align-items: start;
     }
 
     .about-image-wrap {
       position: relative;
+      width: 100%;
+      justify-self: start;
     }
 
     .about-img-placeholder {
@@ -637,12 +753,6 @@
 
     .about-img-placeholder svg {
       opacity: 0.18;
-    }
-
-    .about-caption {
-      margin-top: 16px;
-      font-size: 0.8125rem;
-      color: var(--ink-muted);
     }
 
     .about-content {
@@ -743,11 +853,6 @@
       padding: clamp(72px, 11vw, 140px) var(--page-inline) clamp(40px, 6vw, 56px);
     }
 
-    .site-footer-inner {
-      max-width: 72rem;
-      margin: 0 auto;
-    }
-
     .site-footer-editorial {
       margin-bottom: clamp(48px, 7vw, 72px);
     }
@@ -822,104 +927,6 @@
       }
     }
 
-    .site-footer-email-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px 16px;
-    }
-
-    .site-footer-email {
-      font-size: clamp(1rem, 0.95rem + 0.35vw, 1.1875rem);
-      font-weight: 400;
-      letter-spacing: 0.02em;
-      color: var(--footer-text);
-      text-decoration: none;
-      border-bottom: 1px solid var(--footer-faint);
-      padding-bottom: 2px;
-      transition: border-color 0.2s, color 0.2s;
-    }
-
-    .site-footer-email:hover {
-      border-bottom-color: var(--footer-muted);
-      color: #ffffff;
-    }
-
-    .site-footer-copy-btn {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.6875rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--footer-bg);
-      background: var(--footer-text);
-      border: 1px solid var(--footer-text);
-      border-radius: 9999px;
-      padding: 10px 18px;
-      cursor: pointer;
-      transition: background 0.2s, color 0.2s, transform 0.2s;
-    }
-
-    .site-footer-copy-btn:hover {
-      background: transparent;
-      color: var(--footer-text);
-    }
-
-    .site-footer-copy-btn:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-    }
-
-    .site-footer-copy-feedback {
-      font-size: 0.75rem;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      min-height: 1.2em;
-    }
-
-    .site-footer-copy-feedback[hidden] {
-      display: none;
-    }
-
-    .site-footer-sitemap {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(40px, 8vw, 80px);
-      margin-bottom: clamp(48px, 8vw, 72px);
-    }
-
-    .site-footer-sitemap-title {
-      font-size: 0.6875rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--footer-muted);
-      margin-bottom: 20px;
-    }
-
-    .site-footer-sitemap ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .site-footer-sitemap a {
-      font-size: 0.9375rem;
-      font-weight: 400;
-      color: var(--footer-text);
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      padding-bottom: 2px;
-      width: fit-content;
-      transition: color 0.2s, border-color 0.2s;
-    }
-
-    .site-footer-sitemap a:hover {
-      color: #ffffff;
-      border-bottom-color: var(--footer-faint);
-    }
-
     .site-footer-meta {
       display: flex;
       flex-wrap: wrap;
@@ -942,12 +949,6 @@
 
     .site-footer-brand:hover {
       color: var(--footer-text);
-    }
-
-    .site-footer-year {
-      font-size: 0.8125rem;
-      color: var(--footer-muted);
-      letter-spacing: 0.04em;
     }
 
     /* ── FADE-IN ANIMATION ────────────────────────── */
@@ -981,29 +982,6 @@
         flex-direction: column;
       }
 
-      .cv-role-gallery {
-        grid-column: unset;
-        width: 100%;
-        min-height: unset;
-        margin-bottom: 0;
-      }
-
-      .cv-role--etsy > .cv-role-gallery--etsy {
-        grid-column: unset;
-        grid-row: unset;
-      }
-
-      /* Match Mercari `.cv-role-projects .cv-project-card-visual` framing */
-      .cv-role-gallery--etsy .cv-gallery-item--single {
-        aspect-ratio: 16 / 10;
-        min-height: min(180px, 42vw);
-        max-height: none;
-      }
-
-      .cv-role--etsy {
-        gap: clamp(24px, 4vw, 36px);
-      }
-
       .cv-role-projects {
         grid-template-columns: 1fr;
         gap: clamp(28px, 5vw, 40px);
@@ -1011,7 +989,8 @@
       }
 
       .cv-role--mercari .cv-role-copy,
-      .cv-role--etsy .cv-role-copy {
+      .cv-role--etsy .cv-role-copy,
+      .cv-role--cvs .cv-role-copy {
         width: 100%;
         max-width: none;
         align-self: stretch;
@@ -1047,6 +1026,82 @@
       .about-grid {
         gap: 48px;
       }
+
+      .nav-menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-tray {
+        flex: 0 0 auto;
+      }
+
+      .nav--landing .nav-shell {
+        justify-content: center;
+      }
+
+      .nav--expanded .nav-shell {
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        min-height: var(--nav-h);
+        padding-top: 0;
+        padding-bottom: 0;
+        padding-left: var(--page-inline);
+        padding-right: var(--page-inline);
+      }
+
+      .nav--expanded .nav-logo {
+        flex: 0 1 auto;
+        max-width: min(320px, 55vw);
+      }
+
+      .nav-menu-panel {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        z-index: 110;
+        min-width: min(220px, calc(100vw - 2 * var(--page-inline)));
+        padding: 8px 0;
+        border-radius: clamp(10px, 1.2vw, 14px);
+        background: color-mix(in srgb, var(--cream) 88%, transparent);
+        backdrop-filter: blur(22px) saturate(160%);
+        -webkit-backdrop-filter: blur(22px) saturate(160%);
+        border: 1px solid var(--border);
+        box-shadow: 0 16px 40px rgba(26, 24, 20, 0.1);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-6px);
+        pointer-events: none;
+        transition:
+          opacity 0.22s ease,
+          visibility 0.22s ease,
+          transform 0.22s ease;
+      }
+
+      .nav--menu-open .nav-menu-panel {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      .nav-menu-panel .nav-links {
+        flex-direction: column;
+        gap: 0;
+        align-items: stretch;
+      }
+
+      .nav-menu-panel .nav-links a {
+        display: block;
+        padding: 12px 18px;
+        text-align: left;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .nav-menu-panel {
+          transition-duration: 0.01ms !important;
+        }
+      }
     }
 
     @media (max-width: 768px) {
@@ -1063,16 +1118,6 @@
         padding: 0;
       }
 
-      .nav--expanded .nav-shell {
-        padding-left: var(--page-inline);
-        padding-right: var(--page-inline);
-      }
-
-      .nav-links {
-        gap: 24px;
-
-      }
-
       #hero {
         padding: var(--nav-h) var(--page-inline) 64px;
       }
@@ -1086,17 +1131,13 @@
         gap: 48px;
       }
 
-      .about-img-placeholder {
-        aspect-ratio: 4 / 3;
+      .about-image-wrap {
+        max-width: min(240px, 88vw);
+        margin-inline: auto;
       }
 
       .about-favorites-grid {
         gap: 28px 32px;
-      }
-
-      .site-footer-sitemap {
-        grid-template-columns: 1fr;
-        gap: 36px;
       }
 
       .site-footer-meta {
@@ -1106,11 +1147,6 @@
     }
 
     @media (max-width: 480px) {
-      /* Landing pill keeps links; expanded bar stays logo-only like before */
-      .nav--expanded .nav-links {
-        display: none;
-      }
-
       .nav--landing .nav-shell {
         padding-left: 18px;
         padding-right: 18px;
@@ -1132,11 +1168,23 @@
   <nav id="nav" class="nav nav--landing">
     <div class="nav-shell">
       <a href="#hero" class="nav-logo" id="nav-logo" aria-hidden="true" tabindex="-1">Kaeley Lenard ⋆˙⟡</a>
-      <ul class="nav-links">
-        <li><a href="#work">Clients</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+      <div class="nav-tray">
+        <button type="button" class="nav-menu-toggle" id="nav-menu-toggle" aria-expanded="false" aria-controls="nav-menu-panel" aria-label="Open site menu">
+          <span class="nav-menu-toggle-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+        <div class="nav-menu-panel" id="nav-menu-panel" role="navigation" aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="#work">Clients</a></li>
+            <li><a href="#stickers">Craft</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </nav>
 
@@ -1149,7 +1197,21 @@
         <img src="kale.svg" alt="" width="1075" height="1677" decoding="async" />
       </div>
       <h1 class="hero-tagline reveal reveal-delay-1">
-        i'm kale
+        <span class="hero-tagline-inner">
+          <span class="hero-tagline-split-first">i'm </span><span class="hero-tagline-kale-with-note">
+            <span class="hero-tagline-frame">
+            <span class="hero-tagline-frame-corner hero-tagline-frame-corner--nw" aria-hidden="true"></span>
+            <span class="hero-tagline-frame-corner hero-tagline-frame-corner--ne" aria-hidden="true"></span>
+            <span class="hero-tagline-frame-corner hero-tagline-frame-corner--sw" aria-hidden="true"></span>
+            <span class="hero-tagline-frame-corner hero-tagline-frame-corner--se" aria-hidden="true"></span>
+            kale
+          </span>
+          <span class="hero-tagline-annotate" role="note">
+            <span class="hero-tagline-annotate-connector" aria-hidden="true"></span>
+            <span class="hero-tagline-annotate-pill">(Kaeley)</span>
+          </span>
+          </span>
+        </span>
       </h1>
       <p class="hero-subtext reveal reveal-delay-2">
         I build predictable systems to rapidly ship feel good designs.
@@ -1194,16 +1256,43 @@
             </div>
           </div>
           <p class="cv-role-blurb">
-            Etsy is a global marketplace for unique and creative goods with 95M active buyers in nearly every country in the world.
+            My dream job of keeping commerce human <3
           </p>
-          <p class="cv-role-blurb">
-            Rebuild component library for an AI design system, platform specific Liquid Glass vision. Sync with buyer and seller domains for Universe of Special rebrand.
-          </p>
-        </div>
-        <div class="cv-role-gallery cv-role-gallery--etsy" role="group" aria-label="Etsy — selected work">
-          <div class="cv-gallery-item cv-gallery-item--single">
-            <!-- <img src="etsy-hero.jpg" alt="" width="1600" height="1000" decoding="async" /> -->
-            <span class="cv-gallery-placeholder">Showcase image</span>
+          <div class="cv-role-projects" role="group" aria-label="Etsy — notable projects">
+            <article class="cv-project-card">
+              <div class="cv-project-card-visual">
+                <!-- <img src="etsy-project-1.jpg" alt="" width="1600" height="1200" decoding="async" /> -->
+                <span class="cv-gallery-placeholder">Project image</span>
+              </div>
+              <div class="cv-project-card-body">
+                <p class="section-label">Component library</p>
+                <p class="cv-project-card-caption">
+                  Previously separate web + native libraries, rebuilding / stabilizing to meet highest quality and accessibility standards to be AI ready. Industry standards Liquid Glass.
+                </p>
+              </div>
+            </article>
+            <article class="cv-project-card">
+              <div class="cv-project-card-visual">
+                <span class="cv-gallery-placeholder">Project image</span>
+              </div>
+              <div class="cv-project-card-body">
+                <p class="section-label">Buyer and seller cohesion</p>
+                <p class="cv-project-card-caption">
+                  Hundreds and hundreds of resolved support requests. Supported teams: Personalization, Checkout, etc.
+                </p>
+              </div>
+            </article>
+            <article class="cv-project-card">
+              <div class="cv-project-card-visual">
+                <span class="cv-gallery-placeholder">Project image</span>
+              </div>
+              <div class="cv-project-card-body">
+                <p class="section-label">Universe of Special brand refresh</p>
+                <p class="cv-project-card-caption">
+                  Run critiques and working sessions that keep design, engineering, and product pointed at the same outcomes for high-traffic flows.
+                </p>
+              </div>
+            </article>
           </div>
         </div>
       </article>
@@ -1226,28 +1315,67 @@
           <div class="cv-role-projects" role="group" aria-label="Mercari — notable projects">
             <article class="cv-project-card">
               <div class="cv-project-card-visual">
-                <!-- <img src="project-a.jpg" alt="" width="1600" height="1000" decoding="async" /> -->
+                <!-- <img src="project-a.jpg" alt="" width="1600" height="1200" decoding="async" /> -->
                 <span class="cv-gallery-placeholder">Project image</span>
               </div>
-              <p class="cv-project-card-caption">High volume seller compliance flow: 92.3% completion rate</p>
+              <div class="cv-project-card-body">
+                <p class="section-label">Seller vertification</p>
+                <p class="cv-project-card-caption">High volume seller compliance flow: 92.3% completion rate</p>
+              </div>
             </article>
             <article class="cv-project-card">
               <div class="cv-project-card-visual">
                 <span class="cv-gallery-placeholder">Project image</span>
               </div>
-              <p class="cv-project-card-caption">Modular home feed: 65% user session growth in joined interest communities</p>
+              <div class="cv-project-card-body">
+                <p class="section-label">Home feed &amp; communities</p>
+                <p class="cv-project-card-caption">Modular home feed: 65% user session growth in joined interest communities</p>
+              </div>
             </article>
             <article class="cv-project-card">
               <div class="cv-project-card-visual">
                 <span class="cv-gallery-placeholder">Project image</span>
               </div>
-              <p class="cv-project-card-caption">Mercari's first design tokens: color for dark mode, and typography for a conceptual system.</p>
+              <div class="cv-project-card-body">
+                <p class="section-label">Design tokens</p>
+                <p class="cv-project-card-caption">Mercari's first design tokens: color for dark mode, and typography for a conceptual system.</p>
+              </div>
             </article>
           </div>
         </div>
       </article>
 
+      <article class="cv-role cv-role--cvs reveal reveal-delay-2" aria-labelledby="role-cvs-heading">
+        <div class="cv-role-copy">
+          <div class="cv-role-top">
+            <div class="cv-role-logo">
+              <img src="assets/cvs-health-app-icon.png" alt="" width="64" height="64" decoding="async" />
+            </div>
+            <div class="cv-role-titles">
+              <h3 id="role-cvs-heading" class="cv-role-company">CVS Health</h3>
+              <p class="cv-role-job">UX Design Intern</p>
+              <p class="cv-role-dates">2021</p>
+            </div>
+          </div>
+          <p class="cv-role-blurb">
+            A moment for my first design gig. Assembled Aetna Better Health sites for a number of states. My first introduction to design systems. Built the page hero.
+            Throwback to Sketch and Photoshop.
+          </p>
+        </div>
+      </article>
+
     </div>
+  </section>
+
+  <!-- STICKERS -->
+  <section id="stickers" aria-labelledby="stickers-heading">
+    <header class="cv-header reveal">
+      <p class="section-label">Craft</p>
+      <h2 id="stickers-heading" class="cv-section-heading">Stickers, prints, and lì xì</h2>
+      <p class="cv-intro">
+        A home for die cuts, vinyl, and paper experiments—mostly Cricut chaos with occasional moments of clarity.
+      </p>
+    </header>
   </section>
 
   <!-- ABOUT -->
@@ -1311,11 +1439,6 @@
           </ul>
         </div>
 
-        <div class="about-body reveal reveal-delay-2">
-          <p>
-            Hot take: Find My is better than social media.
-          </p>
-        </div>
       </div>
 
     </div>
@@ -1327,7 +1450,7 @@
         <p class="site-footer-eyebrow">Contact</p>
         <h2 class="site-footer-heading">To be continued</h2>
         <p class="site-footer-lede">
-          Let's talk design systems.
+          la la la
         </p>
         <!-- TODO: set href to your LinkedIn message URL -->
         <a class="site-footer-linkedin-btn" id="linkedin-message-link" href="#" target="_blank" rel="noopener noreferrer">Message me on LinkedIn</a>
@@ -1335,7 +1458,7 @@
 
       <div class="site-footer-meta reveal reveal-delay-2">
         <a href="#hero" class="site-footer-brand">Made with 🥬</a>
-        <span class="site-footer-year">&copy; 2026 Kaeley Lenard</span>
+        <span class="site-footer-brand">&copy; 2026 Kaeley Lenard</span>
       </div>
     </div>
   </footer>
@@ -1345,10 +1468,49 @@
     const nav = document.getElementById('nav');
     const workSection = document.getElementById('work');
     const navLogo = document.getElementById('nav-logo');
+    const navMenuToggle = document.getElementById('nav-menu-toggle');
+    const navMenuPanel = document.getElementById('nav-menu-panel');
+
+    function navMenuIsCompact() {
+      return window.matchMedia('(max-width: 1024px)').matches;
+    }
+
+    function applyNavMenuInert() {
+      if (!navMenuPanel) return;
+      if (navMenuIsCompact() && !nav.classList.contains('nav--menu-open')) {
+        navMenuPanel.setAttribute('inert', '');
+      } else {
+        navMenuPanel.removeAttribute('inert');
+      }
+    }
+
+    function closeNavMenu() {
+      nav.classList.remove('nav--menu-open');
+      if (navMenuToggle) {
+        navMenuToggle.setAttribute('aria-expanded', 'false');
+        navMenuToggle.setAttribute('aria-label', 'Open site menu');
+      }
+      applyNavMenuInert();
+    }
+
+    function openNavMenu() {
+      nav.classList.add('nav--menu-open');
+      if (navMenuToggle) {
+        navMenuToggle.setAttribute('aria-expanded', 'true');
+        navMenuToggle.setAttribute('aria-label', 'Close site menu');
+      }
+      applyNavMenuInert();
+    }
+
+    let navWasExpanded = false;
 
     function syncNavLayout() {
       const threshold = 96;
-      const expand = workSection.getBoundingClientRect().top <= threshold;
+      const expand = (workSection?.getBoundingClientRect().top ?? 0) <= threshold;
+      if (expand !== navWasExpanded) {
+        closeNavMenu();
+      }
+      navWasExpanded = expand;
       nav.classList.toggle('nav--expanded', expand);
       nav.classList.toggle('nav--landing', !expand);
       if (navLogo) {
@@ -1360,6 +1522,33 @@
     window.addEventListener('scroll', syncNavLayout, { passive: true });
     window.addEventListener('resize', syncNavLayout, { passive: true });
     syncNavLayout();
+
+    navMenuToggle?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!navMenuIsCompact()) return;
+      if (nav.classList.contains('nav--menu-open')) closeNavMenu();
+      else openNavMenu();
+    });
+
+    navMenuPanel?.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => closeNavMenu());
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!nav.classList.contains('nav--menu-open') || !navMenuIsCompact()) return;
+      if (!nav.contains(e.target)) closeNavMenu();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeNavMenu();
+    });
+
+    window.matchMedia('(max-width: 1024px)').addEventListener('change', () => {
+      if (!navMenuIsCompact()) closeNavMenu();
+      applyNavMenuInert();
+    });
+
+    applyNavMenuInert();
 
     const COPY_EMAIL = 'kaeleylenard@gmail.com';
     const copyEmailBtn = document.getElementById('copy-email-btn');
