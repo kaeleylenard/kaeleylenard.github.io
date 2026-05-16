@@ -553,7 +553,7 @@
     .cv-role-blurb,
     .cv-project-card-caption {
       font-family: 'Inter', sans-serif;
-      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem);
+      font-size: 14px;
       font-weight: 300;
       color: var(--ink-soft);
       line-height: 1.75;
@@ -1027,8 +1027,13 @@
         gap: 48px;
       }
 
-      .nav-menu-toggle {
+      /* Hamburger only on the full-width expanded bar; landing pill keeps inline links */
+      .nav--expanded .nav-menu-toggle {
         display: inline-flex;
+      }
+
+      .nav--landing .nav-menu-toggle {
+        display: none;
       }
 
       .nav-tray {
@@ -1095,6 +1100,39 @@
         display: block;
         padding: 12px 18px;
         text-align: left;
+      }
+
+      /* Must follow generic `.nav-menu-panel` rules so landing pill wins the cascade */
+      .nav--landing .nav-menu-panel {
+        position: static;
+        top: auto;
+        right: auto;
+        z-index: auto;
+        min-width: 0;
+        padding: 0;
+        border-radius: 0;
+        background: transparent;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        border: none;
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        pointer-events: auto;
+      }
+
+      .nav--landing .nav-menu-panel .nav-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: clamp(10px, 2.5vw, 20px);
+        align-items: center;
+      }
+
+      .nav--landing .nav-menu-panel .nav-links a {
+        padding: 8px 6px;
+        text-align: center;
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -1252,11 +1290,11 @@
             <div class="cv-role-titles">
               <h3 id="role-a-heading" class="cv-role-company">Etsy</h3>
               <p class="cv-role-job">Senior Product Designer</p>
-              <p class="cv-role-dates">2024 — Present</p>
+              <p class="cv-role-dates">2024 — PRESENT</p>
             </div>
           </div>
           <p class="cv-role-blurb">
-            My dream job of keeping commerce human <3
+            Pioneering an AI-ready design system that keeps commerce human.
           </p>
           <div class="cv-role-projects" role="group" aria-label="Etsy — notable projects">
             <article class="cv-project-card">
@@ -1267,7 +1305,20 @@
               <div class="cv-project-card-body">
                 <p class="section-label">Component library</p>
                 <p class="cv-project-card-caption">
-                  Previously separate web + native libraries, rebuilding / stabilizing to meet highest quality and accessibility standards to be AI ready. Industry standards Liquid Glass.
+                  I'm rebuilding <b> alerts, containers, forms, and navigational elements </b> to meet Etsy's elevated quality standards for component accessibility and composition.
+                  Our new library consolidates two previously distinct Web and Native systems and provides variants for platform-specific nuances such as iOS 26 Liquid Glass.
+              </div>
+            </article>
+            <article class="cv-project-card">
+              <div class="cv-project-card-visual">
+                <span class="cv-gallery-placeholder">Project image</span>
+              </div>
+              <div class="cv-project-card-body">
+                <p class="section-label">Universe of Special brand refresh</p>
+                <p class="cv-project-card-caption">
+                  Making Etsy more Etsy. While rebuilding components, I've shaped foundational guidance for <b> color, typography and spacing. </b>
+                  I worked with leadership to develop a rollout strategy that ensures component support for both legacy and refresh modes.
+                  I'm now applying the refresh to larger product surfaces including the buyer web footer and data tables for sellers.
                 </p>
               </div>
             </article>
@@ -1278,18 +1329,9 @@
               <div class="cv-project-card-body">
                 <p class="section-label">Buyer and seller cohesion</p>
                 <p class="cv-project-card-caption">
-                  Hundreds and hundreds of resolved support requests. Supported teams: Personalization, Checkout, etc.
-                </p>
-              </div>
-            </article>
-            <article class="cv-project-card">
-              <div class="cv-project-card-visual">
-                <span class="cv-gallery-placeholder">Project image</span>
-              </div>
-              <div class="cv-project-card-body">
-                <p class="section-label">Universe of Special brand refresh</p>
-                <p class="cv-project-card-caption">
-                  Run critiques and working sessions that keep design, engineering, and product pointed at the same outcomes for high-traffic flows.
+                  Your friendly Office Hours facilitator. 
+                  Every day I advise designers and engineers on shared principles, component usage, and brand expression in product contexts.
+                  Recently I've been partnering most frequently with <b> Item Personalization, Search, Checkout, and Shop Manager </b> surfaces.
                 </p>
               </div>
             </article>
@@ -1310,9 +1352,21 @@
             </div>
           </div>
           <p class="cv-role-blurb">
-            Mercari is the largest mobile marketplace in Japan, expanding to the US with 5M monthly active users.
+            The largest mobile marketplace in Japan, expanding to the US in 2014.
+            I embraced the startup spirit with both quick wins and longer system initiatives.
           </p>
           <div class="cv-role-projects" role="group" aria-label="Mercari — notable projects">
+            <article class="cv-project-card">
+              <div class="cv-project-card-visual">
+                <span class="cv-gallery-placeholder">Project image</span>
+              </div>
+              <div class="cv-project-card-body">
+                <p class="section-label">Home feed communities</p>
+                <p class="cv-project-card-caption">Mercari's home page was once an endless feed of scrambled listings.
+                  My modular design resulted in <b>65% user session growth</b> in joined interest communities.
+                </p>
+              </div>
+            </article>
             <article class="cv-project-card">
               <div class="cv-project-card-visual">
                 <!-- <img src="project-a.jpg" alt="" width="1600" height="1200" decoding="async" /> -->
@@ -1320,16 +1374,9 @@
               </div>
               <div class="cv-project-card-body">
                 <p class="section-label">Seller vertification</p>
-                <p class="cv-project-card-caption">High volume seller compliance flow: 92.3% completion rate</p>
-              </div>
-            </article>
-            <article class="cv-project-card">
-              <div class="cv-project-card-visual">
-                <span class="cv-gallery-placeholder">Project image</span>
-              </div>
-              <div class="cv-project-card-body">
-                <p class="section-label">Home feed &amp; communities</p>
-                <p class="cv-project-card-caption">Modular home feed: 65% user session growth in joined interest communities</p>
+                <p class="cv-project-card-caption">In compliance with the 2023 INFORM Act, I integrated a flow that boasted a <b>92.3% completion rate</b>
+                  and averted $7.3M in fines.
+                </p>
               </div>
             </article>
             <article class="cv-project-card">
@@ -1338,7 +1385,10 @@
               </div>
               <div class="cv-project-card-body">
                 <p class="section-label">Design tokens</p>
-                <p class="cv-project-card-caption">Mercari's first design tokens: color for dark mode, and typography for a conceptual system.</p>
+                <p class="cv-project-card-caption">
+                  I shifted my team to a <b>conceptual typography system,</b> improving designer comprehension through pattern recognition.
+                  I also implemented Mercari's first <b>color tokens for dark mode.</b>
+                </p>
               </div>
             </article>
           </div>
@@ -1358,8 +1408,10 @@
             </div>
           </div>
           <p class="cv-role-blurb">
-            A moment for my first design gig. Assembled Aetna Better Health sites for a number of states. My first introduction to design systems. Built the page hero.
-            Throwback to Sketch and Photoshop.
+            A moment for my first design gig.
+            Here I was introduced to design systems, pulling components out of the box to craft <a href="https://www.aetnabetterhealth.com/index.html">Aetna Better Health</a> Medicaid sites for 16 US states.
+            I shipped a <b>responsive hero image dropdown component</b> for these landing pages.
+            Throwback to the Sketch and Photoshop days :")
           </p>
         </div>
       </article>
@@ -1477,7 +1529,10 @@
 
     function applyNavMenuInert() {
       if (!navMenuPanel) return;
-      if (navMenuIsCompact() && !nav.classList.contains('nav--menu-open')) {
+      const compact = navMenuIsCompact();
+      const expandedBar = nav.classList.contains('nav--expanded');
+      /* Compact + expanded bar + closed drawer: panel is off-canvas — inert. Landing pill links stay interactive. */
+      if (compact && expandedBar && !nav.classList.contains('nav--menu-open')) {
         navMenuPanel.setAttribute('inert', '');
       } else {
         navMenuPanel.removeAttribute('inert');
@@ -1517,6 +1572,7 @@
         navLogo.setAttribute('aria-hidden', expand ? 'false' : 'true');
         navLogo.setAttribute('tabindex', expand ? '0' : '-1');
       }
+      applyNavMenuInert();
     }
 
     window.addEventListener('scroll', syncNavLayout, { passive: true });
@@ -1525,7 +1581,7 @@
 
     navMenuToggle?.addEventListener('click', (e) => {
       e.stopPropagation();
-      if (!navMenuIsCompact()) return;
+      if (!navMenuIsCompact() || !nav.classList.contains('nav--expanded')) return;
       if (nav.classList.contains('nav--menu-open')) closeNavMenu();
       else openNavMenu();
     });
@@ -1535,7 +1591,7 @@
     });
 
     document.addEventListener('click', (e) => {
-      if (!nav.classList.contains('nav--menu-open') || !navMenuIsCompact()) return;
+      if (!nav.classList.contains('nav--menu-open') || !navMenuIsCompact() || !nav.classList.contains('nav--expanded')) return;
       if (!nav.contains(e.target)) closeNavMenu();
     });
 
