@@ -25,6 +25,7 @@
       --accent-light: #e8ddd0;
       --white: #ffffff;
       --border: rgba(26, 24, 20, 0.1);
+      --section-divider: 1px solid var(--border);
       --nav-h: 80px;
       --section-gap: 140px;
     }
@@ -522,11 +523,69 @@
 
     /* ── CLIENTS (CV) ─────────────────────────────── */
     #work {
-      border-top: 1px solid var(--border);
+      border-top: var(--section-divider);
     }
 
     #stickers {
-      border-top: 1px solid var(--border);
+      border-top: var(--section-divider);
+    }
+
+    .craft-gallery {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: clamp(20px, 2.5vw, 32px) clamp(12px, 1.5vw, 20px);
+      align-items: start;
+    }
+
+    .craft-gallery-item {
+      min-width: 0;
+    }
+
+    .craft-gallery-visual {
+      aspect-ratio: 1 / 1;
+      border: var(--section-divider);
+      border-radius: clamp(4px, 0.4vw, 8px);
+      background: var(--accent-light);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: clamp(10px, 1.2vw, 14px);
+    }
+
+    .craft-gallery-visual:has(img) {
+      background: var(--cream);
+    }
+
+    .craft-gallery-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .craft-gallery-caption {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .craft-gallery-title {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .craft-gallery-subtitle {
+      font-size: 0.75rem;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      line-height: 1.4;
     }
 
     .cv-header {
@@ -623,13 +682,17 @@
       min-height: clamp(96px, 12vw, 160px);
       border-radius: clamp(6px, 0.5vw, 10px);
       background: var(--accent-light);
-      border: 1px dashed var(--border);
+      border: var(--section-divider);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       position: relative;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .cv-project-card-visual:has(img) {
+      background: var(--cream);
     }
 
     .cv-project-card-visual img {
@@ -725,7 +788,7 @@
 
     /* ── ABOUT ────────────────────────────────────── */
     #about {
-      border-top: 1px solid var(--border);
+      border-top: var(--section-divider);
     }
 
     .about-grid {
@@ -776,7 +839,7 @@
     }
 
     .about-favorites {
-      border-top: 1px solid var(--border);
+      border-top: var(--section-divider);
       padding-top: 40px;
     }
 
@@ -1025,6 +1088,10 @@
 
       .about-grid {
         gap: 48px;
+      }
+
+      .craft-gallery {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
 
       /* Hamburger only on the full-width expanded bar; landing pill keeps inline links */
@@ -1316,7 +1383,7 @@
               <div class="cv-project-card-body">
                 <p class="section-label">Universe of Special brand refresh</p>
                 <p class="cv-project-card-caption">
-                  Making Etsy more Etsy. While rebuilding components, I've shaped foundational guidance for <b> color, typography and spacing. </b>
+                  Making Etsy more Etsy. While rebuilding components, I've shaped foundational guidance for <b> color, typography, and spacing. </b>
                   I worked with leadership to develop a rollout strategy that ensures component support for both legacy and refresh modes.
                   I'm now applying the refresh to larger product surfaces including the buyer web footer and data tables for sellers.
                 </p>
@@ -1358,7 +1425,7 @@
           <div class="cv-role-projects" role="group" aria-label="Mercari — notable projects">
             <article class="cv-project-card">
               <div class="cv-project-card-visual">
-                <span class="cv-gallery-placeholder">Project image</span>
+                <img src="assets/Mercari/Mercari_Modular_Home.png" alt="Mercari modular home feed communities" width="1600" height="1200" decoding="async" />
               </div>
               <div class="cv-project-card-body">
                 <p class="section-label">Home feed communities</p>
@@ -1369,8 +1436,7 @@
             </article>
             <article class="cv-project-card">
               <div class="cv-project-card-visual">
-                <!-- <img src="project-a.jpg" alt="" width="1600" height="1200" decoding="async" /> -->
-                <span class="cv-gallery-placeholder">Project image</span>
+                <img src="assets/Mercari/Mercari_Seller_Verification.png" alt="Mercari seller verification flow" width="1600" height="1200" decoding="async" />
               </div>
               <div class="cv-project-card-body">
                 <p class="section-label">Seller vertification</p>
@@ -1381,7 +1447,7 @@
             </article>
             <article class="cv-project-card">
               <div class="cv-project-card-visual">
-                <span class="cv-gallery-placeholder">Project image</span>
+                <img src="assets/Mercari/Mercari_Design_System.png" alt="Mercari design system tokens" width="1600" height="1200" decoding="async" />
               </div>
               <div class="cv-project-card-body">
                 <p class="section-label">Design tokens</p>
@@ -1423,11 +1489,201 @@
   <section id="stickers" aria-labelledby="stickers-heading">
     <header class="cv-header reveal">
       <p class="section-label">Craft</p>
-      <h2 id="stickers-heading" class="cv-section-heading">Stickers, prints, and lì xì</h2>
+      <h2 id="stickers-heading" class="cv-section-heading">Stickers, prints, lì xì, etc.</h2>
       <p class="cv-intro">
-        A home for die cuts, vinyl, and paper experiments—mostly Cricut chaos with occasional moments of clarity.
+        A home for my side quests. No AI!
       </p>
     </header>
+
+    <ul class="craft-gallery" role="list" aria-label="Craft projects">
+      <li class="craft-gallery-item reveal">
+        <article>
+          <div class="craft-gallery-visual">
+            <img src="assets/Craft/%5B2026%5D%20UX%20AI%20and%20Design%20Systems%20Onsite.png" alt="UX AI and design systems onsite craft" width="2400" height="2400" decoding="async" />
+          </div>
+          <div class="craft-gallery-caption">
+            <p class="craft-gallery-title">UX AI</p>
+            <p class="craft-gallery-subtitle">event · onsite</p>
+          </div>
+        </article>
+      </li>
+      <li class="craft-gallery-item reveal reveal-delay-1">
+        <article>
+          <div class="craft-gallery-visual">
+            <img src="assets/Craft/%5B2026%5D%20Lucky%20Year%20of%20the%20Horse.png" alt="Lucky Year of the Horse lì xì" width="2400" height="2400" decoding="async" />
+          </div>
+          <div class="craft-gallery-caption">
+            <p class="craft-gallery-title">Lucky Horse</p>
+            <p class="craft-gallery-subtitle">lì xì · red envelope</p>
+          </div>
+        </article>
+      </li>
+      <li class="craft-gallery-item reveal reveal-delay-2">
+        <article>
+          <div class="craft-gallery-visual">
+            <img src="assets/Craft/%5B2026%5D%20Grip%20Guide.png" alt="Grip Guide sticker sheet" width="2400" height="2400" decoding="async" />
+          </div>
+          <div class="craft-gallery-caption">
+            <p class="craft-gallery-title">Grip Guide</p>
+            <p class="craft-gallery-subtitle">sticker · sheet</p>
+          </div>
+        </article>
+      </li>
+      <li class="craft-gallery-item reveal reveal-delay-3">
+        <article>
+          <div class="craft-gallery-visual">
+            <img src="assets/Craft/%5B2026%5D%20Li%20Xi%20for%20Friends.png" alt="Lì xì envelopes for friends" width="2400" height="2400" decoding="async" />
+          </div>
+          <div class="craft-gallery-caption">
+            <p class="craft-gallery-title">Li Xi for Friends</p>
+            <p class="craft-gallery-subtitle">lì xì · red envelope</p>
+          </div>
+        </article>
+      </li>
+      <li class="craft-gallery-item reveal">
+        <article>
+          <div class="craft-gallery-visual">
+            <img src="assets/Craft/%5B2025%5D%20Hot%20Pot%20Night.png" alt="Hot pot night craft" width="2400" height="2400" decoding="async" />
+          </div>
+          <div class="craft-gallery-caption">
+            <p class="craft-gallery-title">Hot Pot</p>
+            <p class="craft-gallery-subtitle">sticker · event</p>
+          </div>
+        </article>
+      </li>
+      <li class="craft-gallery-item reveal reveal-delay-1">
+        <article>
+          <div class="craft-gallery-visual">
+            <img src="assets/Craft/%5B2025%5D%20Etsy%20Design%20Conference.png" alt="Etsy design conference craft" width="2400" height="2400" decoding="async" />
+          </div>
+          <div class="craft-gallery-caption">
+            <p class="craft-gallery-title">Design Conference</p>
+            <p class="craft-gallery-subtitle">event · swag</p>
+          </div>
+        </article>
+      </li>
+      <li class="craft-gallery-item reveal reveal-delay-1">
+        <article>
+          <div class="craft-gallery-visual">
+            <img src="assets/Craft/%5B2025%5D%20Design%20is%20Fun.png" alt="Design is Fun Sticker" width="2400" height="2400" decoding="async" />
+          </div>
+          <div class="craft-gallery-caption">
+            <p class="craft-gallery-title">Design is Fun</p>
+            <p class="craft-gallery-subtitle">print · riso</p>
+          </div>
+        </article>
+      </li>
+      <li class="craft-gallery-item reveal reveal-delay-2">
+        <article>
+          <div class="craft-gallery-visual">
+            <img src="assets/Craft/%5B2025%5D%20Scarlet%20and%20Violet%20TCG%20Dividers.png" alt="Scarlet and Violet TCG dividers" width="2400" height="2400" decoding="async" />
+          </div>
+          <div class="craft-gallery-caption">
+            <p class="craft-gallery-title">Scarlet and Violet</p>
+            <p class="craft-gallery-subtitle">TCG · dividers</p>
+          </div>
+        </article>
+      </li>
+      <li class="craft-gallery-item reveal reveal-delay-1">
+        <article>
+          <div class="craft-gallery-visual">
+            <img src="assets/Craft/%5B2025%5D%20Corgi%20Lychee%20Snack.png" alt="Corgi lychee snack craft" width="2400" height="2400" decoding="async" />
+          </div>
+          <div class="craft-gallery-caption">
+            <p class="craft-gallery-title">Corgi</p>
+            <p class="craft-gallery-subtitle">sticker · die cut</p>
+          </div>
+        </article>
+      </li>
+      <li class="craft-gallery-item reveal">
+        <article>
+          <div class="craft-gallery-visual">
+            <img src="assets/Craft/%5B2025%5D%20Trinkets%20v1.png" alt="Trinkets sticker sheet" width="2400" height="2400" decoding="async" />
+          </div>
+          <div class="craft-gallery-caption">
+            <p class="craft-gallery-title">Trinkets</p>
+            <p class="craft-gallery-subtitle">sticker · sheet</p>
+          </div>
+        </article>
+      </li>
+      <li class="craft-gallery-item reveal reveal-delay-3">
+        <article>
+          <div class="craft-gallery-visual">
+            <img src="assets/Craft/%5B2025%5D%20Housewarming.png" alt="Housewarming craft" width="2400" height="2400" decoding="async" />
+          </div>
+          <div class="craft-gallery-caption">
+            <p class="craft-gallery-title">Housewarming</p>
+            <p class="craft-gallery-subtitle">card · celebration</p>
+          </div>
+        </article>
+      </li>
+      <li class="craft-gallery-item reveal reveal-delay-2">
+        <article>
+          <div class="craft-gallery-visual">
+            <img src="assets/Craft/%5B2025%5D%20Etsy%20Product%20Org.png" alt="Etsy product organization craft" width="2400" height="2400" decoding="async" />
+          </div>
+          <div class="craft-gallery-caption">
+            <p class="craft-gallery-title">Etsy Product Org</p>
+            <p class="craft-gallery-subtitle">sticker · workplace</p>
+          </div>
+        </article>
+      </li>
+      <li class="craft-gallery-item reveal reveal-delay-3">
+        <article>
+          <div class="craft-gallery-visual">
+            <img src="assets/Craft/%5B2025%5D%20Etsy%20Year%20of%20the%20Snake.png" alt="Etsy Year of the Snake lì xì" width="2400" height="2400" decoding="async" />
+          </div>
+          <div class="craft-gallery-caption">
+            <p class="craft-gallery-title">Etsy Year of the Snake</p>
+            <p class="craft-gallery-subtitle">lì xì · red envelope</p>
+          </div>
+        </article>
+      </li>
+      <li class="craft-gallery-item reveal">
+        <article>
+          <div class="craft-gallery-visual">
+            <img src="assets/Craft/%5B2024%5D%20Sea%20Creatures.png" alt="Sea creatures sticker sheet" width="2400" height="2400" decoding="async" />
+          </div>
+          <div class="craft-gallery-caption">
+            <p class="craft-gallery-title">Sea creatures</p>
+            <p class="craft-gallery-subtitle">sticker · sheet</p>
+          </div>
+        </article>
+      </li>
+      <li class="craft-gallery-item reveal reveal-delay-1">
+        <article>
+          <div class="craft-gallery-visual">
+            <img src="assets/Craft/%5B2024%5D%20Mercari%20Year%20of%20the%20Dragon.png" alt="Year of the Dragon lì xì envelopes" width="2400" height="2400" decoding="async" />
+          </div>
+          <div class="craft-gallery-caption">
+            <p class="craft-gallery-title">Year of the Dragon</p>
+            <p class="craft-gallery-subtitle">lì xì · red envelope</p>
+          </div>
+        </article>
+      </li>
+      <li class="craft-gallery-item reveal reveal-delay-2">
+        <article>
+          <div class="craft-gallery-visual">
+            <img src="assets/Craft/%5B2023%5D%20Mercari%20Halloween.png" alt="Mercari Halloween craft" width="2400" height="2400" decoding="async" />
+          </div>
+          <div class="craft-gallery-caption">
+            <p class="craft-gallery-title">Halloween</p>
+            <p class="craft-gallery-subtitle">sticker · seasonal</p>
+          </div>
+        </article>
+      </li>
+      <li class="craft-gallery-item reveal reveal-delay-3">
+        <article>
+          <div class="craft-gallery-visual">
+            <img src="assets/Craft/%5B2023%5D%20Mercari%20US%20Offsite.png" alt="Mercari US offsite craft" width="2400" height="2400" decoding="async" />
+          </div>
+          <div class="craft-gallery-caption">
+            <p class="craft-gallery-title">Offsite</p>
+            <p class="craft-gallery-subtitle">event · swag</p>
+          </div>
+        </article>
+      </li>
+    </ul>
   </section>
 
   <!-- ABOUT -->
@@ -1481,12 +1737,6 @@
                 <img src="assets/partiful-app-icon.png" alt="" width="64" height="64" decoding="async" />
               </div>
               <span class="about-app-name">Partiful</span>
-            </li>
-            <li class="about-favorite">
-              <div class="about-app-icon">
-                <img src="assets/find-my-app-icon.png" alt="" width="64" height="64" decoding="async" />
-              </div>
-              <span class="about-app-name">Find My</span>
             </li>
           </ul>
         </div>
