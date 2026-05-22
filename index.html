@@ -802,20 +802,164 @@
       position: relative;
       width: 100%;
       justify-self: start;
+      padding: 6px 14px 18px 6px;
+      overflow: visible;
     }
 
-    .about-img-placeholder {
+    .about-polaroid-stack {
+      position: relative;
       width: 100%;
-      aspect-ratio: 3 / 4;
-      background: var(--accent-light);
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      padding: 0 14px 28px 0;
+      cursor: pointer;
     }
 
-    .about-img-placeholder svg {
-      opacity: 0.18;
+    .about-polaroid-stack:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 6px;
+      border-radius: 4px;
+    }
+
+    .about-polaroid {
+      margin: 0;
+      width: 100%;
+      background: var(--white);
+      padding: clamp(11px, 1.4vw, 14px) clamp(11px, 1.4vw, 14px) clamp(32px, 4.2vw, 44px);
+      border: 1px solid rgba(26, 24, 20, 0.06);
+      box-shadow:
+        0 1px 2px rgba(26, 24, 20, 0.05),
+        0 10px 28px rgba(26, 24, 20, 0.1),
+        0 24px 48px rgba(26, 24, 20, 0.06);
+      transition: transform 0.4s ease, box-shadow 0.35s ease;
+    }
+
+    .about-polaroid--front,
+    .about-polaroid--mid,
+    .about-polaroid--deep {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      pointer-events: none;
+    }
+
+    .about-polaroid-stack[data-stack-index="0"] .about-polaroid--front,
+    .about-polaroid-stack[data-stack-index="1"] .about-polaroid--mid,
+    .about-polaroid-stack[data-stack-index="2"] .about-polaroid--deep {
+      position: relative;
+      pointer-events: auto;
+    }
+
+    .about-polaroid-stack[data-stack-index="0"] .about-polaroid--front {
+      z-index: 3;
+      transform: rotate(-2.75deg);
+    }
+
+    .about-polaroid-stack[data-stack-index="0"] .about-polaroid--mid {
+      z-index: 2;
+      transform: rotate(2.25deg) translate(10px, 14px);
+    }
+
+    .about-polaroid-stack[data-stack-index="0"] .about-polaroid--deep {
+      z-index: 1;
+      transform: rotate(4.25deg) translate(18px, 26px);
+    }
+
+    .about-polaroid-stack[data-stack-index="1"] .about-polaroid--mid {
+      z-index: 3;
+      transform: rotate(-2.75deg);
+    }
+
+    .about-polaroid-stack[data-stack-index="1"] .about-polaroid--front {
+      z-index: 2;
+      transform: rotate(2.25deg) translate(10px, 14px);
+    }
+
+    .about-polaroid-stack[data-stack-index="1"] .about-polaroid--deep {
+      z-index: 1;
+      transform: rotate(4.25deg) translate(18px, 26px);
+    }
+
+    .about-polaroid-stack[data-stack-index="2"] .about-polaroid--deep {
+      z-index: 3;
+      transform: rotate(-2.75deg);
+    }
+
+    .about-polaroid-stack[data-stack-index="2"] .about-polaroid--mid {
+      z-index: 2;
+      transform: rotate(2.25deg) translate(10px, 14px);
+    }
+
+    .about-polaroid-stack[data-stack-index="2"] .about-polaroid--front {
+      z-index: 1;
+      transform: rotate(4.25deg) translate(18px, 26px);
+    }
+
+    .about-polaroid-stack[data-stack-index="0"]:hover .about-polaroid--front,
+    .about-polaroid-stack[data-stack-index="1"]:hover .about-polaroid--mid,
+    .about-polaroid-stack[data-stack-index="2"]:hover .about-polaroid--deep {
+      transform: rotate(-1.25deg) translateY(-2px);
+      box-shadow:
+        0 2px 4px rgba(26, 24, 20, 0.06),
+        0 14px 36px rgba(26, 24, 20, 0.12),
+        0 28px 56px rgba(26, 24, 20, 0.08);
+    }
+
+    .about-polaroid-photo {
+      width: 100%;
+      overflow: hidden;
+      background: var(--accent-light);
+    }
+
+    .about-polaroid--front .about-polaroid-photo {
+      aspect-ratio: 2902 / 3869;
+    }
+
+    .about-polaroid--mid .about-polaroid-photo {
+      aspect-ratio: 1024 / 768;
+    }
+
+    .about-polaroid--deep .about-polaroid-photo {
+      aspect-ratio: 2409 / 3209;
+    }
+
+    .about-polaroid-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .about-polaroid {
+        transition: none;
+      }
+
+      .about-polaroid-stack[data-stack-index="0"] .about-polaroid--front,
+      .about-polaroid-stack[data-stack-index="1"] .about-polaroid--mid,
+      .about-polaroid-stack[data-stack-index="2"] .about-polaroid--deep {
+        transform: rotate(-2.75deg);
+      }
+
+      .about-polaroid-stack[data-stack-index="0"] .about-polaroid--mid,
+      .about-polaroid-stack[data-stack-index="1"] .about-polaroid--front,
+      .about-polaroid-stack[data-stack-index="2"] .about-polaroid--mid {
+        transform: rotate(2.25deg) translate(10px, 14px);
+      }
+
+      .about-polaroid-stack[data-stack-index="0"] .about-polaroid--deep,
+      .about-polaroid-stack[data-stack-index="1"] .about-polaroid--deep,
+      .about-polaroid-stack[data-stack-index="2"] .about-polaroid--front {
+        transform: rotate(4.25deg) translate(18px, 26px);
+      }
+
+      .about-polaroid-stack[data-stack-index="0"]:hover .about-polaroid--front,
+      .about-polaroid-stack[data-stack-index="1"]:hover .about-polaroid--mid,
+      .about-polaroid-stack[data-stack-index="2"]:hover .about-polaroid--deep {
+        box-shadow:
+          0 1px 2px rgba(26, 24, 20, 0.05),
+          0 10px 28px rgba(26, 24, 20, 0.1),
+          0 24px 48px rgba(26, 24, 20, 0.06);
+      }
     }
 
     .about-content {
@@ -907,13 +1051,9 @@
 
     /* ── CONTACT / FOOTER (editorial) ─────────────── */
     .site-footer {
-      --footer-bg: #865f66;
-      --footer-text: #ede9e1;
-      --footer-muted: rgba(237, 233, 225, 0.55);
-      --footer-faint: rgba(237, 233, 225, 0.14);
-      background: var(--footer-bg);
-      color: var(--footer-text);
-      padding: clamp(72px, 11vw, 140px) var(--page-inline) clamp(40px, 6vw, 56px);
+      border-top: var(--section-divider);
+      color: var(--ink);
+      padding: clamp(72px, 11vw, 140px) var(--page-inline) max(clamp(40px, 6vw, 56px), env(safe-area-inset-bottom, 0px));
     }
 
     .site-footer-editorial {
@@ -923,9 +1063,9 @@
     .site-footer-eyebrow {
       font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--footer-muted);
+      color: var(--ink);
       margin-bottom: 16px;
     }
 
@@ -935,7 +1075,7 @@
       font-size: clamp(2rem, 4vw, 3rem);
       line-height: 1.08;
       letter-spacing: -0.02em;
-      color: var(--footer-text);
+      color: var(--ink);
       margin-bottom: 16px;
       max-width: 16ch;
     }
@@ -943,7 +1083,7 @@
     .site-footer-lede {
       font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
       font-weight: 300;
-      color: var(--footer-muted);
+      color: var(--ink-soft);
       line-height: 1.75;
       max-width: 42ch;
       margin-bottom: clamp(20px, 3vw, 28px);
@@ -959,24 +1099,24 @@
       font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--footer-bg);
-      background: var(--footer-text);
-      border: 1px solid var(--footer-text);
+      color: var(--cream);
+      background: var(--ink);
+      border: 1px solid var(--ink);
       border-radius: 9999px;
       padding: 15px 32px;
       text-decoration: none;
       cursor: pointer;
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 4px 24px rgba(26, 24, 20, 0.08);
       transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
       margin-bottom: clamp(28px, 4vw, 40px);
     }
 
     .site-footer-linkedin-btn:hover {
-      background: #ffffff;
-      border-color: #ffffff;
-      color: var(--footer-bg);
+      background: var(--ink-soft);
+      border-color: var(--ink-soft);
+      color: var(--cream);
       transform: translateY(-2px);
-      box-shadow: 0 10px 36px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 10px 36px rgba(26, 24, 20, 0.1);
     }
 
     .site-footer-linkedin-btn:focus-visible {
@@ -997,7 +1137,7 @@
       justify-content: space-between;
       gap: 20px;
       padding-top: clamp(28px, 4vw, 40px);
-      border-top: 1px solid var(--footer-faint);
+      border-top: var(--section-divider);
     }
 
     .site-footer-brand {
@@ -1005,13 +1145,13 @@
       font-weight: 400;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--footer-muted);
+      color: var(--ink-muted);
       text-decoration: none;
       transition: color 0.2s;
     }
 
     .site-footer-brand:hover {
-      color: var(--footer-text);
+      color: var(--ink);
     }
 
     /* ── FADE-IN ANIMATION ────────────────────────── */
@@ -1245,9 +1385,14 @@
         gap: 28px 32px;
       }
 
+      .site-footer-editorial {
+        margin-bottom: clamp(32px, 5vw, 48px);
+      }
+
       .site-footer-meta {
         flex-direction: column;
         align-items: flex-start;
+        gap: 12px;
       }
     }
 
@@ -1385,7 +1530,7 @@
                 <p class="cv-project-card-caption">
                   Making Etsy more Etsy. While rebuilding components, I've shaped foundational guidance for <b> color, typography, and spacing. </b>
                   I worked with leadership to develop a rollout strategy that ensures component support for both legacy and refresh modes.
-                  I'm now applying the refresh to larger product surfaces including the buyer web footer and data tables for sellers.
+                  I'm now applying the refresh to larger product surfaces including the buyer web footer and seller data tables.
                 </p>
               </div>
             </article>
@@ -1397,7 +1542,7 @@
                 <p class="section-label">Buyer and seller cohesion</p>
                 <p class="cv-project-card-caption">
                   Your friendly Office Hours facilitator. 
-                  Every day I advise designers and engineers on shared principles, component usage, and brand expression in product contexts.
+                  Every day (really!) I advise designers and engineers on shared principles, component usage, and brand expression in product contexts.
                   Recently I've been partnering most frequently with <b> Item Personalization, Search, Checkout, and Shop Manager </b> surfaces.
                 </p>
               </div>
@@ -1425,18 +1570,18 @@
           <div class="cv-role-projects" role="group" aria-label="Mercari — notable projects">
             <article class="cv-project-card">
               <div class="cv-project-card-visual">
-                <img src="assets/Mercari/Mercari_Modular_Home.png" alt="Mercari modular home feed communities" width="1600" height="1200" decoding="async" />
+                <img src="assets/Mercari/Mercari_Modular_Home.png" alt="Modular home feed with two interest communities. Each interest community features a Join CTA and a carousel of curated listings." width="1600" height="1200" decoding="async" />
               </div>
               <div class="cv-project-card-body">
                 <p class="section-label">Home feed communities</p>
                 <p class="cv-project-card-caption">Mercari's home page was once an endless feed of scrambled listings.
-                  My modular design resulted in <b>65% user session growth</b> in joined interest communities.
+                  My modular design resulted in <b>65% user session growth</b> within joined interest communities.
                 </p>
               </div>
             </article>
             <article class="cv-project-card">
               <div class="cv-project-card-visual">
-                <img src="assets/Mercari/Mercari_Seller_Verification.png" alt="Mercari seller verification flow" width="1600" height="1200" decoding="async" />
+                <img src="assets/Mercari/Mercari_Seller_Verification.png" alt="Web and mobile views of the INFORM Act completion workflow." width="1600" height="1200" decoding="async" />
               </div>
               <div class="cv-project-card-body">
                 <p class="section-label">Seller vertification</p>
@@ -1447,7 +1592,7 @@
             </article>
             <article class="cv-project-card">
               <div class="cv-project-card-visual">
-                <img src="assets/Mercari/Mercari_Design_System.png" alt="Mercari design system tokens" width="1600" height="1200" decoding="async" />
+                <img src="assets/Mercari/Mercari_Design_System.png" alt="Conceptual typography map consisting of headings, titles, body text, and captions." width="1600" height="1200" decoding="async" />
               </div>
               <div class="cv-project-card-body">
                 <p class="section-label">Design tokens</p>
@@ -1580,7 +1725,7 @@
           </div>
           <div class="craft-gallery-caption">
             <p class="craft-gallery-title">Scarlet and Violet</p>
-            <p class="craft-gallery-subtitle">TCG Dividers · 2025s</p>
+            <p class="craft-gallery-subtitle">TCG Dividers · 2025</p>
           </div>
         </article>
       </li>
@@ -1691,11 +1836,28 @@
     <div class="about-grid">
 
       <div class="about-image-wrap reveal">
-        <div class="about-img-placeholder">
-          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="32" cy="24" r="10" stroke="#1a1814" stroke-width="1.5"/>
-            <path d="M10 56c0-12.15 9.85-22 22-22s22 9.85 22 22" stroke="#1a1814" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
+        <div
+          class="about-polaroid-stack"
+          data-stack-index="0"
+          role="button"
+          tabindex="0"
+          aria-label="Cycle profile photos"
+        >
+          <figure class="about-polaroid about-polaroid--deep">
+            <div class="about-polaroid-photo">
+              <img src="assets/about/lychee.jpg" alt="Lychee" width="2409" height="3209" decoding="async" />
+            </div>
+          </figure>
+          <figure class="about-polaroid about-polaroid--mid">
+            <div class="about-polaroid-photo">
+              <img src="assets/about/etsy-team.jpeg" alt="Kaeley with the Etsy design team" width="1024" height="768" decoding="async" />
+            </div>
+          </figure>
+          <figure class="about-polaroid about-polaroid--front">
+            <div class="about-polaroid-photo">
+              <img src="assets/about/kaeley.jpg" alt="Kaeley Lenard" width="2902" height="3869" decoding="async" />
+            </div>
+          </figure>
         </div>
       </div>
 
@@ -1709,7 +1871,7 @@
 
             Other transformative events that sparked my interest in design include:
             surfing the web on an eInk Kindle;
-            watching the world update from iOS 6 to iOS7;
+            watching the world update from iOS 6 to iOS 7;
             tweaking the HTML on my Tumblr blog; 
             and imagining new phone screen layouts in my sketchbook way before I knew that the discipline of interaction design existed.
           </p>
@@ -1717,9 +1879,9 @@
             I studied Informatics, a blend of software engineering and human computer interaction, at UC Irvine.
           </p>
           <p>
-            Ask me about: wrangling my Cricut, top roping at my local climbing gym (better than bouldering IMO), reading memoirs, and snapping pics on disposable cameras.
+            Ask me about my latest Cricut endeavors, top roping at my local climbing gym (better than bouldering IMO), reading memoirs, and snapping pics on disposable cameras.
           </p>
-          <p>I'm currently back in Southern California after a postgrad stint in the Bay Area. You can also find me in Brooklyn on the occasional work trip.</p>
+          <p>I'm back in Southern California after a postgrad stint in the Bay Area. You can also find me in Brooklyn on the occasional work trip.</p>
         </div>
 
         <div class="about-favorites reveal reveal-delay-3">
@@ -1757,13 +1919,14 @@
         <p class="site-footer-eyebrow">Contact</p>
         <h2 class="site-footer-heading">To be continued</h2>
         <p class="site-footer-lede">
-          It freaks me out when you don't tell me where you found my email.
+          LinkedIn messages are preferred! 
+          Cold emails to my personal inbox spook me otherwise :p
         </p>
         <!-- TODO: set href to your LinkedIn message URL -->
         <a class="site-footer-linkedin-btn" id="linkedin-message-link" href="#" target="_blank" rel="noopener noreferrer">Message me on LinkedIn</a>
       </div>
 
-      <div class="site-footer-meta reveal reveal-delay-2">
+      <div class="site-footer-meta">
         <a href="#hero" class="site-footer-brand">Made with 🥬</a>
         <span class="site-footer-brand">&copy; 2026 Kaeley Lenard</span>
       </div>
@@ -1912,10 +2075,40 @@
 
     revealEls.forEach(el => observer.observe(el));
 
+    // Footer: reveal all blocks once the section enters view (meta row is easy to miss at 12% threshold on narrow screens)
+    const siteFooter = document.querySelector('.site-footer');
+    if (siteFooter) {
+      const footerRevealObserver = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          siteFooter.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
+          footerRevealObserver.disconnect();
+        },
+        { threshold: 0, rootMargin: '0px 0px 48px 0px' }
+      );
+      footerRevealObserver.observe(siteFooter);
+    }
+
     // Trigger hero reveals immediately
     document.querySelectorAll('#hero .reveal').forEach(el => {
       setTimeout(() => el.classList.add('visible'), 100);
     });
+
+    // About: polaroid stack — click cycles front → mid → deep → front
+    const polaroidStack = document.querySelector('.about-polaroid-stack');
+    if (polaroidStack) {
+      const cyclePolaroidStack = () => {
+        const step = (parseInt(polaroidStack.dataset.stackIndex || '0', 10) + 1) % 3;
+        polaroidStack.dataset.stackIndex = String(step);
+      };
+      polaroidStack.addEventListener('click', cyclePolaroidStack);
+      polaroidStack.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          cyclePolaroidStack();
+        }
+      });
+    }
   </script>
 
 </body>
