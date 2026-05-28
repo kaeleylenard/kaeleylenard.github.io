@@ -4,9 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kaeley Lenard</title>
+  <link rel="icon" href="assets/brand/kale.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Notch:wght@200..700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Stack+Sans+Notch:wght@200..700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -61,7 +62,7 @@
     }
 
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'DM Sans', sans-serif;
       background-color: var(--cream);
       color: var(--ink);
       line-height: 1.6;
@@ -257,7 +258,7 @@
     .nav-logo,
     .nav-links a,
     .hero-scroll {
-      font-size: 0.8125rem;
+      font-size: 14px;
       font-weight: 400;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -407,7 +408,7 @@
     }
 
     .hero-tagline-annotate-pill {
-      font-family: 'Inter', sans-serif;
+      font-family: 'DM Sans', sans-serif;
       font-size: clamp(0.73125rem, 0.624rem + 0.455vw, 0.89375rem);
       font-weight: 500;
       letter-spacing: 0.04em;
@@ -513,15 +514,6 @@
 
     }
 
-    .hero-divider {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: var(--border);
-    }
-
     /* ── SECTION BASE ─────────────────────────────── */
     section {
       position: relative;
@@ -529,8 +521,8 @@
     }
 
     /* Inset section dividers (respect `--page-inline`) */
-    #work::before,
-    #stickers::before,
+    #clients::before,
+    #craft::before,
     #about::before,
     .site-footer::before {
       content: "";
@@ -544,8 +536,8 @@
 
     .section-label {
       font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--ink);
       margin-bottom: var(--section-label-gap);
@@ -561,15 +553,31 @@
       margin-bottom: var(--section-heading-gap);
     }
 
-    /* ── CLIENTS (CV) ─────────────────────────────── */
-    #work {
-      border-top: none;
+    /* ── CLIENTS ──────────────────────────────────── */
+    .clients-header,
+    .craft-header {
+      max-width: 42rem;
+      margin-bottom: var(--section-heading-gap);
     }
 
-    #stickers {
-      border-top: none;
+    .clients-header .section-label,
+    .craft-header .section-label {
+      margin-bottom: var(--title-subtitle-gap);
     }
 
+    .clients-section-heading,
+    .craft-section-heading {
+      font-family: 'Stack Sans Notch', sans-serif;
+      font-weight: 700;
+      font-size: var(--space-6);
+      line-height: 1.03;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      max-width: 19ch;
+      margin-bottom: var(--section-intro-gap);
+    }
+
+    /* ── CRAFT ────────────────────────────────────── */
     .craft-gallery {
       list-style: none;
       display: grid;
@@ -692,56 +700,46 @@
       text-wrap: balance;
     }
 
-    .cv-header {
-      max-width: 42rem;
-      margin-bottom: var(--section-heading-gap);
-    }
-
-    .cv-header .section-label {
-      margin-bottom: var(--title-subtitle-gap);
-    }
-
-    .cv-section-heading {
-      font-family: 'Stack Sans Notch', sans-serif;
-      font-weight: 700;
-      font-size: var(--space-6);
-      line-height: 1.03;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      max-width: 19ch;
-      margin-bottom: var(--section-intro-gap);
-    }
-
-    .cv-intro,
-    .cv-role-blurb,
-    .cv-project-card-caption {
-      font-family: 'Inter', sans-serif;
+    .clients-intro,
+    .craft-intro,
+    .clients-role-blurb,
+    .clients-project-card-caption {
+      font-family: 'DM Sans', sans-serif;
       font-size: 16px;
       font-weight: 300;
       color: var(--ink-soft);
       line-height: 1.75;
-      max-width: 96ch;
+      max-width: 64ch;
     }
 
-    .cv-project-card-caption {
+    .clients-project-card-caption {
       margin: 0;
     }
 
-    .cv-roles {
+    .clients-intro b,
+    .craft-intro b,
+    .clients-role-blurb b,
+    .clients-project-card-caption b,
+    .about-body b,
+    .about-body strong {
+      font-weight: 500;
+    }
+
+    .clients-roles {
       display: flex;
       flex-direction: column;
       gap: clamp(var(--space-7), 8vw, var(--space-12));
       align-items: stretch;
     }
 
-    .cv-role {
+    .clients-role {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(clamp(300px, 48vw, 780px), 1.45fr);
       column-gap: clamp(var(--space-6), 6vw, var(--space-12));
       align-items: start;
     }
 
-    .cv-role-copy {
+    .clients-role-copy {
       display: flex;
       flex-direction: column;
       gap: clamp(var(--space-2), 2vw, var(--space-4));
@@ -750,13 +748,13 @@
     }
 
     /* Roles with no sidebar gallery: full-width copy (+ optional project grid) */
-    .cv-role--mercari,
-    .cv-role--etsy,
-    .cv-role--cvs {
+    .clients-role--mercari,
+    .clients-role--etsy,
+    .clients-role--cvs {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .cv-role-projects {
+    .clients-role-projects {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: clamp(var(--space-2), 3vw, var(--space-4));
@@ -764,24 +762,24 @@
       width: 100%;
     }
 
-    .cv-project-card {
+    .clients-project-card {
       display: flex;
       flex-direction: column;
       gap: clamp(var(--space-3), 2.8vw, var(--space-4));
       min-width: 0;
     }
 
-    .cv-project-card-body {
+    .clients-project-card-body {
       display: flex;
       flex-direction: column;
       gap: var(--space-0);
     }
 
-    .cv-project-card-body .section-label {
+    .clients-project-card-body .section-label {
       margin-bottom: 0;
     }
 
-    .cv-project-card-visual {
+    .clients-project-card-visual {
       aspect-ratio: 4 / 3;
       min-height: clamp(96px, 12vw, 160px);
       border-radius: clamp(var(--space-1), 0.5vw, var(--space-2));
@@ -794,12 +792,12 @@
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .cv-project-card-visual:has(img) {
+    .clients-project-card-visual:has(img) {
       background: var(--cream);
       cursor: zoom-in;
     }
 
-    .cv-project-card-visual img {
+    .clients-project-card-visual img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -807,19 +805,19 @@
       pointer-events: none;
     }
 
-    .cv-project-card:hover .cv-project-card-visual {
+    .clients-project-card:hover .clients-project-card-visual {
       transform: translateY(-2px);
       box-shadow: 0 12px 36px rgba(26, 24, 20, 0.08);
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .cv-project-card:hover .cv-project-card-visual {
+      .clients-project-card:hover .clients-project-card-visual {
         transform: none;
         box-shadow: none;
       }
     }
 
-    .cv-gallery-placeholder {
+    .clients-gallery-placeholder {
       font-size: clamp(0.5625rem, 0.5rem + 0.2vw, 0.6875rem);
       font-weight: 500;
       letter-spacing: 0.1em;
@@ -830,13 +828,13 @@
       line-height: 1.35;
     }
 
-    .cv-role-top {
+    .clients-role-top {
       display: flex;
       align-items: center;
       gap: var(--space-3);
     }
 
-    .cv-role-logo {
+    .clients-role-logo {
       flex-shrink: 0;
       width: var(--space-8);
       height: var(--space-8);
@@ -849,53 +847,49 @@
       overflow: hidden;
     }
 
-    .cv-role-logo img {
+    .clients-role-logo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .cv-role-logo:has(img) {
+    .clients-role-logo:has(img) {
       background: transparent;
       border: none;
     }
 
-    .cv-role-titles {
+    .clients-role-titles {
       min-width: 0;
       flex: 1;
     }
 
-    .cv-role-company {
+    .clients-role-company {
       font-size: 1rem;
       font-weight: 700;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--ink-soft);
       margin-bottom: var(--space-0);
     }
 
-    .cv-role-job {
+    .clients-role-job {
       font-size: 12px;
       font-weight: 500;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--ink-soft);
       margin-bottom: var(--title-subtitle-gap);
     }
 
-    .cv-role-dates {
+    .clients-role-dates {
       font-size: 12px;
       font-weight: 400;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.1em;
       color: var(--ink-muted);
     }
 
     /* ── ABOUT ────────────────────────────────────── */
-    #about {
-      border-top: none;
-    }
-
     .about-grid {
       display: grid;
       grid-template-columns: minmax(0, clamp(200px, 26vw, 280px)) minmax(0, 1fr);
@@ -1020,11 +1014,11 @@
     }
 
     .about-polaroid--mid .about-polaroid-photo {
-      aspect-ratio: 1024 / 768;
+      aspect-ratio: 2902 / 3869;
     }
 
     .about-polaroid--deep .about-polaroid-photo {
-      aspect-ratio: 2409 / 3209;
+      aspect-ratio: 2902 / 3869;
     }
 
     .about-polaroid-photo img {
@@ -1106,7 +1100,7 @@
     .about-favorites-label {
       font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--ink-muted);
       margin-bottom: var(--section-intro-gap);
@@ -1115,7 +1109,7 @@
     .about-favorites-grid {
       list-style: none;
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       gap: clamp(var(--space-4), 5vw, var(--space-6));
       align-items: flex-start;
     }
@@ -1126,10 +1120,10 @@
       align-items: center;
       gap: var(--space-2);
       text-align: center;
-      min-width: 0;
+      flex-shrink: 0;
     }
 
-    /* Matches Clients `.cv-role-logo` sizing */
+    /* Matches Clients `.clients-role-logo` sizing */
     .about-app-icon {
       flex-shrink: 0;
       width: var(--space-8);
@@ -1141,6 +1135,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      text-decoration: none;
     }
 
     .about-app-icon img {
@@ -1168,7 +1163,6 @@
     /* ── CONTACT / FOOTER (editorial) ─────────────── */
     .site-footer {
       position: relative;
-      border-top: none;
       color: var(--ink);
       padding: clamp(var(--space-9), 11vw, var(--space-18)) var(--page-inline) max(clamp(var(--space-5), 6vw, var(--space-7)), env(safe-area-inset-bottom, 0px));
     }
@@ -1180,7 +1174,7 @@
     .site-footer-eyebrow {
       font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--ink);
       margin-bottom: var(--section-label-gap);
@@ -1211,10 +1205,10 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Inter', sans-serif;
+      font-family: 'DM Sans', sans-serif;
       font-size: 0.75rem;
       font-weight: 600;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--cream);
       background: var(--ink);
@@ -1260,7 +1254,7 @@
     .site-footer-brand {
       font-size: 0.8125rem;
       font-weight: 400;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--ink-muted);
       text-decoration: none;
@@ -1289,57 +1283,57 @@
 
     /* ── RESPONSIVE ───────────────────────────────── */
     @media (max-width: 1024px) {
-      .cv-roles {
+      .clients-roles {
         gap: 0;
       }
 
-      .cv-role + .cv-role {
+      .clients-role + .clients-role {
         margin-top: clamp(var(--space-5), 6vw, var(--space-7));
       }
 
-      .cv-role {
+      .clients-role {
         display: flex;
         flex-direction: column;
       }
 
-      .cv-role-projects {
+      .clients-role-projects {
         grid-template-columns: 1fr;
         gap: clamp(var(--space-4), 5vw, var(--space-5));
         width: 100%;
       }
 
-      .cv-role--mercari .cv-role-copy,
-      .cv-role--etsy .cv-role-copy,
-      .cv-role--cvs .cv-role-copy {
+      .clients-role--mercari .clients-role-copy,
+      .clients-role--etsy .clients-role-copy,
+      .clients-role--cvs .clients-role-copy {
         width: 100%;
         max-width: none;
         align-self: stretch;
       }
 
-      .cv-role-projects .cv-project-card {
+      .clients-role-projects .clients-project-card {
         width: 100%;
         max-width: none;
       }
 
-      .cv-role-projects .cv-project-card-visual {
+      .clients-role-projects .clients-project-card-visual {
         width: 100%;
         min-height: min(180px, 42vw);
       }
 
-      .cv-role-projects .cv-project-card-caption {
+      .clients-role-projects .clients-project-card-caption {
         max-width: none;
       }
 
-      .cv-role-copy {
+      .clients-role-copy {
         grid-column: unset;
       }
 
-      /* Extra space below role header only when it isn’t paired with blurb via `.cv-role-copy` gap */
-      .cv-role-top {
+      /* Extra space below role header only when it isn’t paired with blurb via `.clients-role-copy` gap */
+      .clients-role-top {
         margin-bottom: clamp(var(--space-4), 4vw, var(--space-5));
       }
 
-      .cv-role-copy .cv-role-top {
+      .clients-role-copy .clients-role-top {
         margin-bottom: 0;
       }
 
@@ -1357,7 +1351,7 @@
       }
 
       .craft-gallery-title {
-        letter-spacing: 0.08em;
+        letter-spacing: 0.1em;
       }
 
       /* Hamburger only on the full-width expanded bar; landing pill keeps inline links */
@@ -1508,7 +1502,7 @@
       }
 
       .about-favorites-grid {
-        gap: var(--space-4) var(--space-4);
+        gap: var(--space-4);
       }
 
       .craft-gallery {
@@ -1532,6 +1526,12 @@
       }
     }
 
+    @media (max-width: 499px) {
+      .nav--landing .nav-links li:has(a[href="#contact"]) {
+        display: none;
+      }
+    }
+
     @media (max-width: 480px) {
       .nav--landing .nav-shell {
         padding-left: var(--space-3);
@@ -1540,10 +1540,12 @@
       }
 
       .about-favorites-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: var(--space-4) var(--space-3);
-        justify-items: center;
+        gap: var(--space-2);
+      }
+
+      .about-app-icon {
+        width: var(--space-6);
+        height: var(--space-6);
       }
     }
   </style>
@@ -1564,8 +1566,8 @@
         </button>
         <div class="nav-menu-panel" id="nav-menu-panel" role="navigation" aria-label="Primary">
           <ul class="nav-links">
-            <li><a href="#work">Clients</a></li>
-            <li><a href="#stickers">Craft</a></li>
+            <li><a href="#clients">Clients</a></li>
+            <li><a href="#craft">Craft</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
@@ -1580,7 +1582,7 @@
 
     <div class="hero-center">
       <div class="hero-kale reveal" aria-hidden="true">
-        <img src="kale.svg" alt="" width="1075" height="1677" decoding="async" />
+        <img src="assets/brand/kale.svg" alt="" width="1075" height="1677" decoding="async" />
       </div>
       <h1 class="hero-tagline reveal reveal-delay-1">
         <span class="hero-tagline-inner">
@@ -1600,12 +1602,12 @@
         </span>
       </h1>
       <p class="hero-subtext reveal reveal-delay-2">
-        I build predictable systems to rapidly ship feel good designs.
+        Design is a feel good activity. <br />
         Currently evolving Etsy's cross-platform design system.
       </p>
     </div>
 
-    <a href="#work" class="hero-scroll reveal reveal-delay-3">
+    <a href="#clients" class="hero-scroll reveal reveal-delay-3">
       Design with Kale
       <span class="hero-scroll-arrow" aria-hidden="true">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1614,71 +1616,70 @@
       </span>
     </a>
 
-    <div class="hero-divider" aria-hidden="true"></div>
   </section>
 
   <!-- CLIENTS -->
-  <section id="work" aria-labelledby="experience-heading">
-    <header class="cv-header reveal">
+  <section id="clients" aria-labelledby="clients-heading">
+    <header class="clients-header reveal">
       <p class="section-label">Clients</p>
-      <h2 id="experience-heading" class="cv-section-heading">Designing for eCommerce</h2>
-      <p class="cv-intro">
+      <h2 id="clients-heading" class="clients-section-heading">Designing for eCommerce</h2>
+      <p class="clients-intro">
         I specialize in multi-sided marketplaces.
       </p>
     </header>
 
-    <div class="cv-roles">
+    <div class="clients-roles">
 
-      <article class="cv-role cv-role--etsy reveal" aria-labelledby="role-a-heading">
-        <div class="cv-role-copy">
-          <div class="cv-role-top">
-            <a class="cv-role-logo" href="https://www.etsy.com" target="_blank" rel="noopener noreferrer" aria-label="Open Etsy in a new tab">
-              <img src="assets/etsy-app-icon.png" alt="" width="64" height="64" decoding="async" />
+      <article class="clients-role clients-role--etsy reveal" aria-labelledby="role-a-heading">
+        <div class="clients-role-copy">
+          <div class="clients-role-top">
+            <a class="clients-role-logo" href="https://www.etsy.com" target="_blank" rel="noopener noreferrer" aria-label="Open Etsy in a new tab">
+              <img src="assets/clients/etsy-app-icon.png" alt="" width="64" height="64" decoding="async" />
             </a>
-            <div class="cv-role-titles">
-              <h3 id="role-a-heading" class="cv-role-company">Etsy</h3>
-              <p class="cv-role-job">Senior Product Designer (2024 — Current)</p>
+            <div class="clients-role-titles">
+              <h3 id="role-a-heading" class="clients-role-company">Etsy</h3>
+              <p class="clients-role-job">Senior Product Designer (2024 — Current)</p>
             </div>
           </div>
-          <p class="cv-role-blurb">
+          <p class="clients-role-blurb">
             Pioneering an AI-ready design system that keeps commerce human.
           </p>
-          <div class="cv-role-projects" role="group" aria-label="Etsy — notable projects">
-            <article class="cv-project-card">
-              <div class="cv-project-card-visual">
+          <div class="clients-role-projects" role="group" aria-label="Etsy — notable projects">
+            <article class="clients-project-card">
+              <div class="clients-project-card-visual">
                 <!-- <img src="etsy-project-1.jpg" alt="" width="1600" height="1200" decoding="async" /> -->
-                <span class="cv-gallery-placeholder">Project image</span>
+                <span class="clients-gallery-placeholder">Project image</span>
               </div>
-              <div class="cv-project-card-body">
+              <div class="clients-project-card-body">
                 <p class="section-label">Component library</p>
-                <p class="cv-project-card-caption">
-                  I'm rebuilding <b> alerts, containers, forms, and navigational elements </b> to meet Etsy's elevated quality standards for component accessibility and composition.
-                  Our new library consolidates two previously distinct Web and Native systems and provides variants for platform-specific nuances such as iOS 26 Liquid Glass.
+                <p class="clients-project-card-caption">
+                  I'm rebuilding <b> alerts, containers, forms, and navigation </b> to meet elevated quality standards for component accessibility and composition.
+                  Our new library consolidates two previously distinct Web and Native systems and provides variants for platform-specific nuances such as <b>iOS 26 Liquid Glass.</b>
               </div>
             </article>
-            <article class="cv-project-card">
-              <div class="cv-project-card-visual">
-                <span class="cv-gallery-placeholder">Project image</span>
+            <article class="clients-project-card">
+              <div class="clients-project-card-visual">
+                <span class="clients-gallery-placeholder">Project image</span>
               </div>
-              <div class="cv-project-card-body">
+              <div class="clients-project-card-body">
                 <p class="section-label">Universe of Special brand refresh</p>
-                <p class="cv-project-card-caption">
-                  Making Etsy more Etsy. While rebuilding components, I've shaped foundational guidance for <b> color, typography, and spacing. </b>
-                  I worked with leadership to develop a rollout strategy that ensures component support for both legacy and refresh modes.
-                  I'm now applying the refresh to larger product surfaces including the buyer web footer and seller data tables.
+                <p class="clients-project-card-caption">
+                  Making Etsy more Etsy. While rebuilding components, I've shaped foundations for <b> color, typography, and spacing. </b>
+                  I contributed to a rollout strategy that ensures support for both legacy and refresh modes.
+                  I'm now applying the new identity to larger surfaces including the buyer web footer and seller data tables.
                 </p>
               </div>
             </article>
-            <article class="cv-project-card">
-              <div class="cv-project-card-visual">
-                <span class="cv-gallery-placeholder">Project image</span>
+            <article class="clients-project-card">
+              <div class="clients-project-card-visual">
+                <span class="clients-gallery-placeholder">Project image</span>
               </div>
-              <div class="cv-project-card-body">
+              <div class="clients-project-card-body">
                 <p class="section-label">Buyer and seller cohesion</p>
-                <p class="cv-project-card-caption">
+                <p class="clients-project-card-caption">
                   Your friendly Office Hours facilitator. 
                   Every day (really!) I advise designers and engineers on shared principles, component usage, and brand expression in product contexts.
-                  Recently I've been partnering most frequently with <b> Item Personalization, Search, Checkout, and Shop Manager </b> surfaces.
+                  I've been partnering most frequently with <b> Item Personalization, Search, Checkout, and Shop Manager </b> surfaces.
                 </p>
               </div>
             </article>
@@ -1686,51 +1687,51 @@
         </div>
       </article>
 
-      <article class="cv-role cv-role--mercari reveal reveal-delay-1" aria-labelledby="role-b-heading">
-        <div class="cv-role-copy">
-          <div class="cv-role-top">
-            <a class="cv-role-logo" href="https://www.mercari.com" target="_blank" rel="noopener noreferrer" aria-label="Open Mercari in a new tab">
-              <img src="assets/mercari-app-icon.png" alt="" width="64" height="64" decoding="async" />
+      <article class="clients-role clients-role--mercari reveal reveal-delay-1" aria-labelledby="role-b-heading">
+        <div class="clients-role-copy">
+          <div class="clients-role-top">
+            <a class="clients-role-logo" href="https://www.mercari.com" target="_blank" rel="noopener noreferrer" aria-label="Open Mercari in a new tab">
+              <img src="assets/clients/mercari-app-icon.png" alt="" width="64" height="64" decoding="async" />
             </a>
-            <div class="cv-role-titles">
-              <h3 id="role-b-heading" class="cv-role-company">Mercari</h3>
-              <p class="cv-role-job">UX Designer II (2022 – 2024)</p>
+            <div class="clients-role-titles">
+              <h3 id="role-b-heading" class="clients-role-company">Mercari</h3>
+              <p class="clients-role-job">UX Designer II (2022 – 2024)</p>
             </div>
           </div>
-          <p class="cv-role-blurb">
-            The largest mobile marketplace in Japan, expanding to the US in 2014.
+          <p class="clients-role-blurb">
+            The largest mobile marketplace in Japan, expanding to the US in 2014. <br />
             I embraced the startup spirit with both quick wins and longer system initiatives.
           </p>
-          <div class="cv-role-projects" role="group" aria-label="Mercari — notable projects">
-            <article class="cv-project-card">
-              <div class="cv-project-card-visual">
-                <img src="assets/Mercari/Mercari_Modular_Home.png" alt="Modular home feed with two interest communities. Each interest community features a Join CTA and a carousel of curated listings." width="1600" height="1200" decoding="async" />
+          <div class="clients-role-projects" role="group" aria-label="Mercari — notable projects">
+            <article class="clients-project-card">
+              <div class="clients-project-card-visual">
+                <img src="assets/clients/mercari/modular-home.png" alt="Modular home feed with two interest communities. Each interest community features a Join CTA and a carousel of curated listings." width="1600" height="1200" decoding="async" />
               </div>
-              <div class="cv-project-card-body">
+              <div class="clients-project-card-body">
                 <p class="section-label">Home feed communities</p>
-                <p class="cv-project-card-caption">Mercari's home page was once an endless feed of scrambled listings.
+                <p class="clients-project-card-caption">Mercari's home page was once an endless feed of scrambled listings.
                   My modular design resulted in <b>65% user session growth</b> within joined interest communities.
                 </p>
               </div>
             </article>
-            <article class="cv-project-card">
-              <div class="cv-project-card-visual">
-                <img src="assets/Mercari/Mercari_Seller_Verification.png" alt="Web and mobile views of the INFORM Act completion workflow." width="1600" height="1200" decoding="async" />
+            <article class="clients-project-card">
+              <div class="clients-project-card-visual">
+                <img src="assets/clients/mercari/seller-verification.png" alt="Web and mobile views of the INFORM Act completion workflow." width="1600" height="1200" decoding="async" />
               </div>
-              <div class="cv-project-card-body">
+              <div class="clients-project-card-body">
                 <p class="section-label">Seller vertification</p>
-                <p class="cv-project-card-caption">In compliance with the 2023 INFORM Act, I integrated a flow that boasted a <b>92.3% completion rate</b>
+                <p class="clients-project-card-caption">In compliance with the 2023 INFORM Act, I integrated a flow that boasted a <b>92.3% completion rate</b>
                   and averted $7.3M in fines.
                 </p>
               </div>
             </article>
-            <article class="cv-project-card">
-              <div class="cv-project-card-visual">
-                <img src="assets/Mercari/Mercari_Design_System.png" alt="Conceptual typography map consisting of headings, titles, body text, and captions." width="1600" height="1200" decoding="async" />
+            <article class="clients-project-card">
+              <div class="clients-project-card-visual">
+                <img src="assets/clients/mercari/design-system.png" alt="Conceptual typography map consisting of headings, titles, body text, and captions." width="1600" height="1200" decoding="async" />
               </div>
-              <div class="cv-project-card-body">
+              <div class="clients-project-card-body">
                 <p class="section-label">Design tokens</p>
-                <p class="cv-project-card-caption">
+                <p class="clients-project-card-caption">
                   I shifted my team to a <b>conceptual typography system,</b> improving designer comprehension through pattern recognition.
                   I also implemented Mercari's first <b>color tokens for dark mode.</b>
                 </p>
@@ -1740,18 +1741,18 @@
         </div>
       </article>
 
-      <article class="cv-role cv-role--cvs reveal reveal-delay-2" aria-labelledby="role-cvs-heading">
-        <div class="cv-role-copy">
-          <div class="cv-role-top">
-            <a class="cv-role-logo" href="https://www.aetnabetterhealth.com/index.html" target="_blank" rel="noopener noreferrer" aria-label="Open Aetna Better Health in a new tab">
-              <img src="assets/cvs-health-app-icon.png" alt="" width="64" height="64" decoding="async" />
+      <article class="clients-role clients-role--cvs reveal reveal-delay-2" aria-labelledby="role-cvs-heading">
+        <div class="clients-role-copy">
+          <div class="clients-role-top">
+            <a class="clients-role-logo" href="https://www.aetnabetterhealth.com/index.html" target="_blank" rel="noopener noreferrer" aria-label="Open Aetna Better Health in a new tab">
+              <img src="assets/clients/cvs-health-app-icon.png" alt="" width="64" height="64" decoding="async" />
             </a>
-            <div class="cv-role-titles">
-              <h3 id="role-cvs-heading" class="cv-role-company">CVS Health</h3>
-              <p class="cv-role-job">UX Design Intern (2021)</p>
+            <div class="clients-role-titles">
+              <h3 id="role-cvs-heading" class="clients-role-company">CVS Health</h3>
+              <p class="clients-role-job">UX Design Intern (2021)</p>
             </div>
           </div>
-          <p class="cv-role-blurb">
+          <p class="clients-role-blurb">
             A moment for my first design gig.
             Here I was introduced to design systems, pulling components out of the box to craft Aetna Better Health Medicaid sites for 16 US states.
             I shipped a <b>responsive hero image dropdown component</b> for these landing pages.
@@ -1763,12 +1764,12 @@
     </div>
   </section>
 
-  <!-- STICKERS -->
-  <section id="stickers" aria-labelledby="stickers-heading">
-    <header class="cv-header reveal">
+  <!-- CRAFT -->
+  <section id="craft" aria-labelledby="craft-heading">
+    <header class="craft-header reveal">
       <p class="section-label">Craft</p>
-      <h2 id="stickers-heading" class="cv-section-heading">Stickers, prints, lì xì, etc.</h2>
-      <p class="cv-intro">
+      <h2 id="craft-heading" class="craft-section-heading">Stickers, prints, lì xì, etc.</h2>
+      <p class="craft-intro">
         I love a good visual design side quest. No AI here, ever.
       </p>
     </header>
@@ -1777,7 +1778,7 @@
       <li class="craft-gallery-item reveal">
         <article>
           <div class="craft-gallery-visual">
-            <img src="assets/Craft/%5B2026%5D%20UX%20AI%20and%20Design%20Systems%20Onsite.png" alt="Claude mascot in a game cartridge. Text reads 'Besties.'" width="2400" height="2400" decoding="async" />
+            <img src="assets/craft/2026-ux-ai-design-systems-onsite.png" alt="Claude mascot in a game cartridge. Text reads 'Besties.'" width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
             <p class="craft-gallery-title">UX AI & Design Systems Onsite</p>
@@ -1787,7 +1788,7 @@
       <li class="craft-gallery-item reveal reveal-delay-1">
         <article>
           <div class="craft-gallery-visual">
-            <img src="assets/Craft/%5B2026%5D%20Lucky%20Year%20of%20the%20Horse.png" alt="Red and gold envelope featuring a horse holding a coin. Text reads 'Lucky 2026' and the Chinese character for happiness." width="2400" height="2400" decoding="async" />
+            <img src="assets/craft/2026-lucky-year-of-the-horse.png" alt="Red and gold envelope featuring a horse holding a coin. Text reads 'Lucky 2026' and the Chinese character for happiness." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
             <p class="craft-gallery-title">Lucky Year of the Horse</p>
@@ -1797,7 +1798,7 @@
       <li class="craft-gallery-item reveal reveal-delay-2">
         <article>
           <div class="craft-gallery-visual">
-            <img src="assets/Craft/%5B2026%5D%20Grip%20Guide.png" alt="9 colorful and smiling rock climbing holds." width="2400" height="2400" decoding="async" />
+            <img src="assets/craft/2026-grip-guide.png" alt="9 colorful and smiling rock climbing holds." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
             <p class="craft-gallery-title">Climbing Grip Guide</p>
@@ -1807,7 +1808,7 @@
       <li class="craft-gallery-item reveal reveal-delay-3">
         <article>
           <div class="craft-gallery-visual">
-            <img src="assets/Craft/%5B2026%5D%20Li%20Xi%20for%20Friends.png" alt="Red and gold envelope featuring a Rayquaza Pokémon in a party hat. Text reads 'Happy birthday Sean.'" width="2400" height="2400" decoding="async" />
+            <img src="assets/craft/2026-li-xi-for-friends.png" alt="Red and gold envelope featuring a Rayquaza Pokémon in a party hat. Text reads 'Happy birthday Sean.'" width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
             <p class="craft-gallery-title">Misc. friendship envelopes</p>
@@ -1817,7 +1818,7 @@
       <li class="craft-gallery-item reveal">
         <article>
           <div class="craft-gallery-visual">
-            <img src="assets/Craft/%5B2025%5D%20Hot%20Pot%20Night.png" alt="A smiling set of beef slices, a shiitake mushroom, a Yakult bottle, and a bok choy. Text reads 'Hot Pot.'" width="2400" height="2400" decoding="async" />
+            <img src="assets/craft/2025-hot-pot-night.png" alt="A smiling set of beef slices, a shiitake mushroom, a Yakult bottle, and a bok choy. Text reads 'Hot Pot.'" width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
             <p class="craft-gallery-title">Hot Pot Invitation</p>
@@ -1827,7 +1828,7 @@
       <li class="craft-gallery-item reveal reveal-delay-1">
         <article>
           <div class="craft-gallery-visual">
-            <img src="assets/Craft/%5B2025%5D%20Etsy%20Design%20Conference.png" alt="Mix & Mingle icebreaker postcard with slots for three names" width="2400" height="2400" decoding="async" />
+            <img src="assets/craft/2025-etsy-design-conference.png" alt="Mix & Mingle icebreaker postcard with slots for three names" width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
             <p class="craft-gallery-title">Etsy Design Conference</p>
@@ -1837,7 +1838,7 @@
       <li class="craft-gallery-item reveal reveal-delay-1">
         <article>
           <div class="craft-gallery-visual">
-            <img src="assets/Craft/%5B2025%5D%20Design%20is%20Fun.png" alt="A smiling creature in a MS Paint window. Text reads 'Design is fun!'" width="2400" height="2400" decoding="async" />
+            <img src="assets/craft/2025-design-is-fun.png" alt="A smiling creature in a MS Paint window. Text reads 'Design is fun!'" width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
             <p class="craft-gallery-title">Design is Fun</p>
@@ -1847,7 +1848,7 @@
       <li class="craft-gallery-item reveal reveal-delay-2">
         <article>
           <div class="craft-gallery-visual">
-            <img src="assets/Craft/%5B2025%5D%20Scarlet%20and%20Violet%20TCG%20Dividers.png" alt="Deck of 18 multicolored trading cards, each representing a set of Pokémon cards." width="2400" height="2400" decoding="async" />
+            <img src="assets/craft/2025-scarlet-violet-tcg-dividers.png" alt="Deck of 18 multicolored trading cards, each representing a set of Pokémon cards." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
             <p class="craft-gallery-title">Scarlet and Violet TCG Dividers</p>
@@ -1857,7 +1858,7 @@
       <li class="craft-gallery-item reveal reveal-delay-1">
         <article>
           <div class="craft-gallery-visual">
-            <img src="assets/Craft/%5B2025%5D%20Corgi%20Lychee%20Snack.png" alt="A corgi peeking out of a Pocky snack box. Text reads 'Lychee'." width="2400" height="2400" decoding="async" />
+            <img src="assets/craft/2025-corgi-lychee-snack.png" alt="A corgi peeking out of a Pocky snack box. Text reads 'Lychee'." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
             <p class="craft-gallery-title">Corgi in Lychee Snack</p>
@@ -1867,7 +1868,7 @@
       <li class="craft-gallery-item reveal">
         <article>
           <div class="craft-gallery-visual">
-            <img src="assets/Craft/%5B2025%5D%20Trinkets%20v1.png" alt="A smiling cat on a field of flowers, an axolotl in a bouquet, a Pikmin in a gashapon capsule, a Smiski figure in a Tamagotchi, and a Miffy bunny juice box." width="2400" height="2400" decoding="async" />
+            <img src="assets/craft/2025-trinkets-v1.png" alt="A smiling cat on a field of flowers, an axolotl in a bouquet, a Pikmin in a gashapon capsule, a Smiski figure in a Tamagotchi, and a Miffy bunny juice box." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
             <p class="craft-gallery-title">Trinkets v1</p>
@@ -1877,7 +1878,7 @@
       <li class="craft-gallery-item reveal reveal-delay-3">
         <article>
           <div class="craft-gallery-visual">
-            <img src="assets/Craft/%5B2025%5D%20Housewarming.png" alt="Retro style design with a smiley house illustration. Text reads 'This house is warmed' and 'Thank you for celebrating with us.'" width="2400" height="2400" decoding="async" />
+            <img src="assets/craft/2025-housewarming.png" alt="Retro style design with a smiley house illustration. Text reads 'This house is warmed' and 'Thank you for celebrating with us.'" width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
             <p class="craft-gallery-title">Housewarming Welcome</p>
@@ -1887,7 +1888,7 @@
       <li class="craft-gallery-item reveal reveal-delay-2">
         <article>
           <div class="craft-gallery-visual">
-            <img src="assets/Craft/%5B2025%5D%20Etsy%20Product%20Org.png" alt="Black and white line art design. Text reads 'Crafting the future of commerce' and 'Product at Etsy.'" width="2400" height="2400" decoding="async" />
+            <img src="assets/craft/2025-etsy-product-org.png" alt="Black and white line art design. Text reads 'Crafting the future of commerce' and 'Product at Etsy.'" width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
             <p class="craft-gallery-title">Etsy Product Org</p>
@@ -1897,7 +1898,7 @@
       <li class="craft-gallery-item reveal reveal-delay-3">
         <article>
           <div class="craft-gallery-visual">
-            <img src="assets/Craft/%5B2025%5D%20Etsy%20Year%20of%20the%20Snake.png" alt="Red and gold envelopes featuring designs of a traditional string of firecrackers, a cartoonish snake, and drawing pencils with clouds." width="2400" height="2400" decoding="async" />
+            <img src="assets/craft/2025-etsy-year-of-the-snake.png" alt="Red and gold envelopes featuring designs of a traditional string of firecrackers, a cartoonish snake, and drawing pencils with clouds." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
             <p class="craft-gallery-title">Etsy Year of the Snake</p>
@@ -1907,7 +1908,7 @@
       <li class="craft-gallery-item reveal">
         <article>
           <div class="craft-gallery-visual">
-            <img src="assets/Craft/%5B2024%5D%20Sea%20Creatures.png" alt="A blue whale, a yellow octopus, a green jellyfish, and a pink snail in a cute illustration style." width="2400" height="2400" decoding="async" />
+            <img src="assets/craft/2024-sea-creatures.png" alt="A blue whale, a yellow octopus, a green jellyfish, and a pink snail in a cute illustration style." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
             <p class="craft-gallery-title">Sea creatures</p>
@@ -1917,7 +1918,7 @@
       <li class="craft-gallery-item reveal reveal-delay-1">
         <article>
           <div class="craft-gallery-visual">
-            <img src="assets/Craft/%5B2024%5D%20Mercari%20Year%20of%20the%20Dragon.png" alt="Red and gold envelopes featuring designs of a citrus fruit, a diamond pattern, and a cartoonish dragon." width="2400" height="2400" decoding="async" />
+            <img src="assets/craft/2024-mercari-year-of-the-dragon.png" alt="Red and gold envelopes featuring designs of a citrus fruit, a diamond pattern, and a cartoonish dragon." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
             <p class="craft-gallery-title">Mercari Year of the Dragon</p>
@@ -1927,7 +1928,7 @@
       <li class="craft-gallery-item reveal reveal-delay-2">
         <article>
           <div class="craft-gallery-visual">
-            <img src="assets/Craft/%5B2023%5D%20Mercari%20Halloween.png" alt="A Halloween candy pile, a bubbling cauldron, and a cartoonish trick-or-treater." width="2400" height="2400" decoding="async" />
+            <img src="assets/craft/2023-mercari-halloween.png" alt="A Halloween candy pile, a bubbling cauldron, and a cartoonish trick-or-treater." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
             <p class="craft-gallery-title">Mercari Halloween</p>
@@ -1937,7 +1938,7 @@
       <li class="craft-gallery-item reveal reveal-delay-3">
         <article>
           <div class="craft-gallery-visual">
-            <img src="assets/Craft/%5B2023%5D%20Mercari%20US%20Offsite.png" alt="Purple stamp with blue waves. Text reads 'Coastal Connections' and '2023 US Offsite.' "and width="2400" height="2400" decoding="async" />
+            <img src="assets/craft/2023-mercari-us-offsite.png" alt="Purple stamp with blue waves. Text reads 'Coastal Connections' and '2023 US Offsite.' "and width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
             <p class="craft-gallery-title">Mercari US Offsite</p>
@@ -1973,17 +1974,17 @@
         >
           <figure class="about-polaroid about-polaroid--deep">
             <div class="about-polaroid-photo">
-              <img src="assets/about/lychee.jpg" alt="Lychee" width="2409" height="3209" decoding="async" />
+              <img src="assets/about/lychee.jpg" alt="Kaeley's pomchi, Lychee, on a seesaw." width="2409" height="3209" decoding="async" />
             </div>
           </figure>
           <figure class="about-polaroid about-polaroid--mid">
             <div class="about-polaroid-photo">
-              <img src="assets/about/etsy-team.jpeg" alt="Kaeley with the Etsy design team" width="1024" height="768" decoding="async" />
+              <img src="assets/about/etsy-team.jpeg" alt="Kaeley with the Etsy design team." width="2409" height="3209" decoding="async" />
             </div>
           </figure>
           <figure class="about-polaroid about-polaroid--front">
             <div class="about-polaroid-photo">
-              <img src="assets/about/kaeley.jpg" alt="Kaeley Lenard" width="2902" height="3869" decoding="async" />
+              <img src="assets/about/kaeley.jpg" alt="Kaeley in Shenzhen, China at night." width="2409" height="3209" decoding="async" />
             </div>
           </figure>
         </div>
@@ -1995,7 +1996,7 @@
 
         <div class="about-body reveal reveal-delay-2">
           <p>
-            My earliest design memory is messing around with WordArt on Microsoft Publisher 2003.
+            My <b>earliest design memory</b> is messing around with WordArt on Microsoft Publisher 2003.
 
             Other transformative events that sparked my interest in design include:
             surfing the web on an eInk Kindle;
@@ -2004,33 +2005,33 @@
             and imagining new phone screen layouts in my sketchbook way before I knew that the discipline of interaction design existed.
           </p>
           <p>
-            I studied Informatics, a blend of software engineering and human computer interaction, at UC Irvine.
+            I studied <b>Informatics,</b> a blend of software engineering and human computer interaction, at UC Irvine.
           </p>
           <p>
             Ask me about my latest Cricut endeavors, top roping at my local climbing gym (better than bouldering IMO), reading memoirs, slicing fruit for Lychee (my pomchi), and snapping pics on disposable cameras.
           </p>
-          <p>I'm back in Southern California after a postgrad stint in the Bay Area. You can also find me in Brooklyn on the occasional work trip.</p>
+          <p>I'm back in <b>Southern California</b> after a postgrad stint in the Bay Area. You can also find me in <b>Brooklyn</b> on the occasional work trip.</p>
         </div>
 
         <div class="about-favorites reveal reveal-delay-3">
           <p class="about-favorites-label">Current favorites</p>
           <ul class="about-favorites-grid">
             <li class="about-favorite">
-              <div class="about-app-icon">
-                <img src="assets/flighty-app-icon.png" alt="" width="64" height="64" decoding="async" />
-              </div>
+              <a class="about-app-icon" href="https://apps.apple.com/us/app/flighty-live-flight-tracker/id1358823008" target="_blank" rel="noopener noreferrer" aria-label="Open Flighty on the App Store in a new tab">
+                <img src="assets/about/flighty-app-icon.png" alt="" width="64" height="64" decoding="async" />
+              </a>
               <span class="about-app-name">Flighty</span>
             </li>
             <li class="about-favorite">
-              <div class="about-app-icon">
-                <img src="assets/snapseed-app-icon.png" alt="" width="64" height="64" decoding="async" />
-              </div>
+              <a class="about-app-icon" href="https://apps.apple.com/us/app/snapseed-photo-editor/id439438619" target="_blank" rel="noopener noreferrer" aria-label="Open Snapseed on the App Store in a new tab">
+                <img src="assets/about/snapseed-app-icon.png" alt="" width="64" height="64" decoding="async" />
+              </a>
               <span class="about-app-name">Snapseed</span>
             </li>
             <li class="about-favorite">
-              <div class="about-app-icon">
-                <img src="assets/partiful-app-icon.png" alt="" width="64" height="64" decoding="async" />
-              </div>
+              <a class="about-app-icon" href="https://apps.apple.com/us/app/partiful-party-invite-maker/id1662982304" target="_blank" rel="noopener noreferrer" aria-label="Open Partiful on the App Store in a new tab">
+                <img src="assets/about/partiful-app-icon.png" alt="" width="64" height="64" decoding="async" />
+              </a>
               <span class="about-app-name">Partiful</span>
             </li>
           </ul>
@@ -2047,24 +2048,24 @@
         <p class="site-footer-eyebrow">Contact</p>
         <h2 class="site-footer-heading">To be continued</h2>
         <p class="site-footer-lede">
-          LinkedIn messages are preferred! 
-          Cold emails to my personal inbox spook me otherwise :p
+          LinkedIn messages are preferred;<br />
+          cold emails to my personal inbox spook me 👻
         </p>
         <!-- TODO: set href to your LinkedIn message URL -->
-        <a class="site-footer-linkedin-btn" id="linkedin-message-link" href="#" target="_blank" rel="noopener noreferrer">Message me on LinkedIn</a>
+        <a class="site-footer-linkedin-btn" id="linkedin-message-link" href="https://www.linkedin.com/in/kaeleylenard/" target="_blank" rel="noopener noreferrer">Message me on LinkedIn</a>
       </div>
 
       <div class="site-footer-meta">
-        <a href="#hero" class="site-footer-brand">Made with 🥬</a>
         <span class="site-footer-brand">&copy; 2026 Kaeley Lenard</span>
+        <span class="site-footer-brand">(˶˃ ᵕ ˂˶) .ᐟ.ᐟ</span>
       </div>
     </div>
   </footer>
 
   <script>
-    // Nav: landing pill ↔ full bar when #work reaches the header zone
+    // Nav: landing pill ↔ full bar when #clients reaches the header zone
     const nav = document.getElementById('nav');
-    const workSection = document.getElementById('work');
+    const clientsSection = document.getElementById('clients');
     const navLogo = document.getElementById('nav-logo');
     const navMenuToggle = document.getElementById('nav-menu-toggle');
     const navMenuPanel = document.getElementById('nav-menu-panel');
@@ -2107,7 +2108,7 @@
 
     function syncNavLayout() {
       const threshold = 96;
-      const expand = (workSection?.getBoundingClientRect().top ?? 0) <= threshold;
+      const expand = (clientsSection?.getBoundingClientRect().top ?? 0) <= threshold;
       if (expand !== navWasExpanded) {
         closeNavMenu();
       }
@@ -2270,14 +2271,14 @@
     }
 
     function handleEnlargeableVisualClick(e) {
-      const visual = e.target.closest('.craft-gallery-visual, .cv-project-card-visual');
+      const visual = e.target.closest('.craft-gallery-visual, .clients-project-card-visual');
       const img = visual?.querySelector('img');
       if (!img) return;
       openCraftLightbox(img);
     }
 
     document.querySelector('.craft-gallery')?.addEventListener('click', handleEnlargeableVisualClick);
-    document.getElementById('work')?.addEventListener('click', handleEnlargeableVisualClick);
+    document.getElementById('clients')?.addEventListener('click', handleEnlargeableVisualClick);
 
     craftLightbox?.addEventListener('click', closeCraftLightbox);
 
