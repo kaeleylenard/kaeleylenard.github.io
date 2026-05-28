@@ -15,8 +15,34 @@
     }
 
     :root {
-      --page-inline: clamp(56px, 8vw, 144px);
-      --hero-stack-gap: clamp(16px, 2.25vw, 24px);
+      /* 8px base spacing scale */
+      --space-0: 4px;
+      --space-1: 8px;
+      --space-2: 16px;
+      --space-3: 24px;
+      --space-4: 32px;
+      --space-5: 40px;
+      --space-6: 48px;
+      --space-7: 56px;
+      --space-8: 64px;
+      --space-9: 72px;
+      --space-10: 80px;
+      --space-12: 96px;
+      --space-14: 112px;
+      --space-16: 128px;
+      --space-18: 144px;
+
+      /* Semantic spacing */
+      --page-inline: clamp(var(--space-7), 8vw, var(--space-18));
+      --hero-stack-gap: clamp(var(--space-2), 2.25vw, var(--space-3));
+      --section-gap: var(--space-18);
+      --section-label-gap: var(--space-2);
+      --section-heading-gap: var(--space-8);
+      --section-intro-gap: var(--space-3);
+      --text-block-gap: var(--space-3);
+      --title-subtitle-gap: var(--space-1);
+      --nav-h: var(--space-10);
+
       --cream: #fcfcfc;
       --ink: #1a1814;
       --ink-soft: #4a4640;
@@ -26,13 +52,12 @@
       --white: #ffffff;
       --border: rgba(26, 24, 20, 0.1);
       --section-divider: 1px solid var(--border);
-      --nav-h: 80px;
-      --section-gap: 140px;
     }
 
     html {
       scroll-behavior: smooth;
       font-size: 16px;
+      scrollbar-gutter: stable;
     }
 
     body {
@@ -59,7 +84,7 @@
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      padding: 18px var(--page-inline) 0;
+      padding: var(--space-2) var(--page-inline) 0;
       mix-blend-mode: normal;
       pointer-events: none;
       transition: padding 0.55s cubic-bezier(0.32, 0.72, 0, 1);
@@ -76,9 +101,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(28px, 5vw, 40px);
-      min-height: 48px;
-      padding: 11px clamp(22px, 4vw, 36px);
+      gap: clamp(var(--space-3), 5vw, var(--space-5));
+      min-height: var(--space-6);
+      padding: var(--space-2) clamp(var(--space-3), 4vw, var(--space-4));
       width: max-content;
       max-width: calc(100vw - 2 * var(--page-inline));
       border-radius: 9999px;
@@ -116,7 +141,7 @@
       padding: 0 var(--page-inline);
       border-radius: 0;
       justify-content: space-between;
-      gap: 40px;
+      gap: var(--space-5);
       background: color-mix(in srgb, var(--cream) 62%, transparent);
       backdrop-filter: blur(22px) saturate(160%);
       -webkit-backdrop-filter: blur(22px) saturate(160%);
@@ -160,13 +185,13 @@
       width: auto;
       height: auto;
       max-width: min(320px, 45vw);
-      padding-right: 8px;
+      padding-right: var(--space-1);
       pointer-events: auto;
     }
 
     .nav-links {
       display: flex;
-      gap: clamp(24px, 4vw, 40px);
+      gap: clamp(var(--space-3), 4vw, var(--space-5));
       list-style: none;
       flex-shrink: 0;
     }
@@ -182,9 +207,9 @@
       display: none;
       appearance: none;
       margin: 0;
-      padding: 10px;
+      padding: var(--space-2);
       border: 0;
-      border-radius: 10px;
+      border-radius: var(--space-2);
       background: transparent;
       color: var(--ink-soft);
       cursor: pointer;
@@ -253,7 +278,7 @@
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      padding: var(--nav-h) var(--page-inline) 80px;
+      padding: var(--nav-h) var(--page-inline) var(--space-10);
       position: relative;
       overflow: hidden;
     }
@@ -367,8 +392,8 @@
       transform: translateY(-50%);
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      margin-left: 7px;
+      gap: var(--space-1);
+      margin-left: var(--space-1);
       white-space: nowrap;
       pointer-events: none;
     }
@@ -389,7 +414,7 @@
       line-height: 1.2;
       color: var(--white);
       background: var(--ink);
-      padding: 8px;
+      padding: var(--space-1);
       border-radius: 999px;
       box-shadow: 0 2px 10px rgba(26, 24, 20, 0.14);
     }
@@ -448,10 +473,10 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: var(--space-2);
       flex-shrink: 0;
       align-self: center;
-      margin-top: 48px;
+      margin-top: var(--space-6);
     }
 
     .hero-scroll-arrow {
@@ -499,7 +524,22 @@
 
     /* ── SECTION BASE ─────────────────────────────── */
     section {
+      position: relative;
       padding: var(--section-gap) var(--page-inline);
+    }
+
+    /* Inset section dividers (respect `--page-inline`) */
+    #work::before,
+    #stickers::before,
+    #about::before,
+    .site-footer::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: var(--page-inline);
+      right: var(--page-inline);
+      height: 1px;
+      background: var(--border);
     }
 
     .section-label {
@@ -508,33 +548,33 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--ink);
-      margin-bottom: 16px;
+      margin-bottom: var(--section-label-gap);
     }
 
     .section-heading {
       font-family: 'Stack Sans Notch', sans-serif;
       font-weight: 700;
       font-size: clamp(2rem, 4vw, 3.5rem);
-      line-height: 1.;
+      line-height: 1.08;
       letter-spacing: -0.02em;
       color: var(--ink);
-      margin-bottom: 64px;
+      margin-bottom: var(--section-heading-gap);
     }
 
     /* ── CLIENTS (CV) ─────────────────────────────── */
     #work {
-      border-top: var(--section-divider);
+      border-top: none;
     }
 
     #stickers {
-      border-top: var(--section-divider);
+      border-top: none;
     }
 
     .craft-gallery {
       list-style: none;
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: clamp(20px, 2.5vw, 32px) clamp(12px, 1.5vw, 20px);
+      gap: clamp(var(--space-2), 2.5vw, var(--space-4)) clamp(var(--space-2), 1.5vw, var(--space-3));
       align-items: start;
     }
 
@@ -542,20 +582,27 @@
       min-width: 0;
     }
 
+    .craft-gallery-item article {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      height: 100%;
+    }
+
     .craft-gallery-visual {
       aspect-ratio: 1 / 1;
-      border: var(--section-divider);
-      border-radius: clamp(4px, 0.4vw, 8px);
+      border-radius: clamp(var(--space-0), 0.4vw, var(--space-1));
       background: var(--accent-light);
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: clamp(10px, 1.2vw, 14px);
+      margin-bottom: var(--space-2);
     }
 
     .craft-gallery-visual:has(img) {
       background: var(--cream);
+      cursor: zoom-in;
     }
 
     .craft-gallery-visual img {
@@ -563,56 +610,113 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      pointer-events: none;
+    }
+
+    /* ── CRAFT LIGHTBOX ───────────────────────────── */
+    body.has-craft-lightbox {
+      overflow: hidden;
+    }
+
+    .craft-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(var(--space-2), 3vw, var(--space-4));
+      cursor: zoom-out;
+    }
+
+    .craft-lightbox[hidden] {
+      display: none !important;
+    }
+
+    .craft-lightbox-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(252, 252, 252, 0.45);
+      backdrop-filter: blur(24px) saturate(140%);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+
+    .craft-lightbox.is-active .craft-lightbox-backdrop {
+      opacity: 1;
+    }
+
+    .craft-lightbox-image {
+      position: relative;
+      z-index: 1;
+      max-width: min(92vw, 1400px);
+      max-height: 90vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: clamp(var(--space-0), 0.4vw, var(--space-1));
+      transform: translate(0, 0) scale(1);
+      transition:
+        transform 0.55s cubic-bezier(0.32, 0.72, 0, 1),
+        opacity 0.35s ease;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .craft-lightbox-image {
+        transition: opacity 0.25s ease;
+      }
+
+      .craft-lightbox-backdrop {
+        transition: opacity 0.25s ease;
+      }
     }
 
     .craft-gallery-caption {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
+      min-width: 0;
+      min-height: calc(0.75rem * 1.35 * 2);
     }
 
     .craft-gallery-title {
       font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--ink);
       line-height: 1.35;
-    }
-
-    .craft-gallery-subtitle {
-      font-size: 0.75rem;
-      font-weight: 300;
-      letter-spacing: 0.04em;
-      color: var(--ink-muted);
-      line-height: 1.4;
+      max-width: 100%;
+      overflow-wrap: break-word;
+      hyphens: auto;
+      text-wrap: balance;
     }
 
     .cv-header {
       max-width: 42rem;
-      margin-bottom: clamp(56px, 8vw, 88px);
+      margin-bottom: var(--section-heading-gap);
     }
 
     .cv-header .section-label {
-      margin-bottom: 20px;
+      margin-bottom: var(--title-subtitle-gap);
     }
 
     .cv-section-heading {
       font-family: 'Stack Sans Notch', sans-serif;
       font-weight: 700;
-      font-size: 48px;
+      font-size: var(--space-6);
       line-height: 1.03;
       letter-spacing: -0.02em;
       color: var(--ink);
       max-width: 19ch;
-      margin-bottom: 24px;
+      margin-bottom: var(--section-intro-gap);
     }
 
     .cv-intro,
     .cv-role-blurb,
     .cv-project-card-caption {
       font-family: 'Inter', sans-serif;
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 300;
       color: var(--ink-soft);
       line-height: 1.75;
@@ -626,21 +730,21 @@
     .cv-roles {
       display: flex;
       flex-direction: column;
-      gap: clamp(56px, 8vw, 104px);
+      gap: clamp(var(--space-7), 8vw, var(--space-12));
       align-items: stretch;
     }
 
     .cv-role {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(clamp(300px, 48vw, 780px), 1.45fr);
-      column-gap: clamp(48px, 6vw, 96px);
+      column-gap: clamp(var(--space-6), 6vw, var(--space-12));
       align-items: start;
     }
 
     .cv-role-copy {
       display: flex;
       flex-direction: column;
-      gap: clamp(16px, 2vw, 28px);
+      gap: clamp(var(--space-2), 2vw, var(--space-4));
       grid-column: 1;
       min-width: 0;
     }
@@ -655,7 +759,7 @@
     .cv-role-projects {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(16px, 3vw, 28px);
+      gap: clamp(var(--space-2), 3vw, var(--space-4));
       align-items: start;
       width: 100%;
     }
@@ -663,14 +767,14 @@
     .cv-project-card {
       display: flex;
       flex-direction: column;
-      gap: clamp(22px, 2.8vw, 36px);
+      gap: clamp(var(--space-3), 2.8vw, var(--space-4));
       min-width: 0;
     }
 
     .cv-project-card-body {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: var(--space-0);
     }
 
     .cv-project-card-body .section-label {
@@ -680,9 +784,8 @@
     .cv-project-card-visual {
       aspect-ratio: 4 / 3;
       min-height: clamp(96px, 12vw, 160px);
-      border-radius: clamp(6px, 0.5vw, 10px);
+      border-radius: clamp(var(--space-1), 0.5vw, var(--space-2));
       background: var(--accent-light);
-      border: var(--section-divider);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -693,6 +796,7 @@
 
     .cv-project-card-visual:has(img) {
       background: var(--cream);
+      cursor: zoom-in;
     }
 
     .cv-project-card-visual img {
@@ -700,6 +804,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      pointer-events: none;
     }
 
     .cv-project-card:hover .cv-project-card-visual {
@@ -721,21 +826,21 @@
       text-transform: uppercase;
       color: var(--ink-muted);
       text-align: center;
-      padding: 8px;
+      padding: var(--space-1);
       line-height: 1.35;
     }
 
     .cv-role-top {
       display: flex;
-      align-items: flex-start;
-      gap: 20px;
+      align-items: center;
+      gap: var(--space-3);
     }
 
     .cv-role-logo {
       flex-shrink: 0;
-      width: 64px;
-      height: 64px;
-      border-radius: 16px;
+      width: var(--space-8);
+      height: var(--space-8);
+      border-radius: var(--space-2);
       background: var(--accent-light);
       border: 1px dashed var(--border);
       display: flex;
@@ -767,20 +872,20 @@
       letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--ink-soft);
-      margin-bottom: 8px;
+      margin-bottom: var(--space-0);
     }
 
     .cv-role-job {
-      font-size: 0.6875rem;
+      font-size: 12px;
       font-weight: 500;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--ink-soft);
-      margin-bottom: 10px;
+      margin-bottom: var(--title-subtitle-gap);
     }
 
     .cv-role-dates {
-      font-size: 0.8125rem;
+      font-size: 12px;
       font-weight: 400;
       letter-spacing: 0.06em;
       color: var(--ink-muted);
@@ -788,13 +893,13 @@
 
     /* ── ABOUT ────────────────────────────────────── */
     #about {
-      border-top: var(--section-divider);
+      border-top: none;
     }
 
     .about-grid {
       display: grid;
       grid-template-columns: minmax(0, clamp(200px, 26vw, 280px)) minmax(0, 1fr);
-      gap: 80px;
+      gap: var(--space-10);
       align-items: start;
     }
 
@@ -802,14 +907,14 @@
       position: relative;
       width: 100%;
       justify-self: start;
-      padding: 6px 14px 18px 6px;
+      padding: var(--space-1) var(--space-2) var(--space-2) var(--space-1);
       overflow: visible;
     }
 
     .about-polaroid-stack {
       position: relative;
       width: 100%;
-      padding: 0 14px 28px 0;
+      padding: 0 var(--space-2) var(--space-4) 0;
       cursor: pointer;
     }
 
@@ -823,7 +928,7 @@
       margin: 0;
       width: 100%;
       background: var(--white);
-      padding: clamp(11px, 1.4vw, 14px) clamp(11px, 1.4vw, 14px) clamp(32px, 4.2vw, 44px);
+      padding: clamp(var(--space-2), 1.4vw, var(--space-2)) clamp(var(--space-2), 1.4vw, var(--space-2)) clamp(var(--space-4), 4.2vw, var(--space-6));
       border: 1px solid rgba(26, 24, 20, 0.06);
       box-shadow:
         0 1px 2px rgba(26, 24, 20, 0.05),
@@ -856,12 +961,12 @@
 
     .about-polaroid-stack[data-stack-index="0"] .about-polaroid--mid {
       z-index: 2;
-      transform: rotate(2.25deg) translate(10px, 14px);
+      transform: rotate(2.25deg) translate(var(--space-2), var(--space-2));
     }
 
     .about-polaroid-stack[data-stack-index="0"] .about-polaroid--deep {
       z-index: 1;
-      transform: rotate(4.25deg) translate(18px, 26px);
+      transform: rotate(4.25deg) translate(var(--space-3), var(--space-4));
     }
 
     .about-polaroid-stack[data-stack-index="1"] .about-polaroid--mid {
@@ -871,12 +976,12 @@
 
     .about-polaroid-stack[data-stack-index="1"] .about-polaroid--front {
       z-index: 2;
-      transform: rotate(2.25deg) translate(10px, 14px);
+      transform: rotate(2.25deg) translate(var(--space-2), var(--space-2));
     }
 
     .about-polaroid-stack[data-stack-index="1"] .about-polaroid--deep {
       z-index: 1;
-      transform: rotate(4.25deg) translate(18px, 26px);
+      transform: rotate(4.25deg) translate(var(--space-3), var(--space-4));
     }
 
     .about-polaroid-stack[data-stack-index="2"] .about-polaroid--deep {
@@ -886,12 +991,12 @@
 
     .about-polaroid-stack[data-stack-index="2"] .about-polaroid--mid {
       z-index: 2;
-      transform: rotate(2.25deg) translate(10px, 14px);
+      transform: rotate(2.25deg) translate(var(--space-2), var(--space-2));
     }
 
     .about-polaroid-stack[data-stack-index="2"] .about-polaroid--front {
       z-index: 1;
-      transform: rotate(4.25deg) translate(18px, 26px);
+      transform: rotate(4.25deg) translate(var(--space-3), var(--space-4));
     }
 
     .about-polaroid-stack[data-stack-index="0"]:hover .about-polaroid--front,
@@ -943,13 +1048,13 @@
       .about-polaroid-stack[data-stack-index="0"] .about-polaroid--mid,
       .about-polaroid-stack[data-stack-index="1"] .about-polaroid--front,
       .about-polaroid-stack[data-stack-index="2"] .about-polaroid--mid {
-        transform: rotate(2.25deg) translate(10px, 14px);
+        transform: rotate(2.25deg) translate(var(--space-2), var(--space-2));
       }
 
       .about-polaroid-stack[data-stack-index="0"] .about-polaroid--deep,
       .about-polaroid-stack[data-stack-index="1"] .about-polaroid--deep,
       .about-polaroid-stack[data-stack-index="2"] .about-polaroid--front {
-        transform: rotate(4.25deg) translate(18px, 26px);
+        transform: rotate(4.25deg) translate(var(--space-3), var(--space-4));
       }
 
       .about-polaroid-stack[data-stack-index="0"]:hover .about-polaroid--front,
@@ -963,11 +1068,11 @@
     }
 
     .about-content {
-      padding-top: 12px;
+      padding-top: var(--space-2);
     }
 
     .about-content .section-heading {
-      margin-bottom: 32px;
+      margin-bottom: var(--space-4);
     }
 
     .about-body {
@@ -975,16 +1080,27 @@
       font-weight: 300;
       color: var(--ink-soft);
       line-height: 1.85;
-      margin-bottom: 48px;
+      margin-bottom: var(--space-6);
+      max-width: 96ch;
     }
 
     .about-body p + p {
-      margin-top: 20px;
+      margin-top: var(--text-block-gap);
     }
 
     .about-favorites {
-      border-top: var(--section-divider);
-      padding-top: 40px;
+      position: relative;
+      padding-top: var(--space-5);
+    }
+
+    .about-favorites::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: min(100%, 96ch);
+      height: 1px;
+      background: var(--border);
     }
 
     .about-favorites-label {
@@ -993,14 +1109,14 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--ink-muted);
-      margin-bottom: 24px;
+      margin-bottom: var(--section-intro-gap);
     }
 
     .about-favorites-grid {
       list-style: none;
       display: flex;
       flex-wrap: wrap;
-      gap: clamp(28px, 5vw, 48px);
+      gap: clamp(var(--space-4), 5vw, var(--space-6));
       align-items: flex-start;
     }
 
@@ -1008,7 +1124,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: var(--space-2);
       text-align: center;
       min-width: 0;
     }
@@ -1016,9 +1132,9 @@
     /* Matches Clients `.cv-role-logo` sizing */
     .about-app-icon {
       flex-shrink: 0;
-      width: 64px;
-      height: 64px;
-      border-radius: 16px;
+      width: var(--space-8);
+      height: var(--space-8);
+      border-radius: var(--space-2);
       background: var(--accent-light);
       border: 1px dashed var(--border);
       display: flex;
@@ -1051,13 +1167,14 @@
 
     /* ── CONTACT / FOOTER (editorial) ─────────────── */
     .site-footer {
-      border-top: var(--section-divider);
+      position: relative;
+      border-top: none;
       color: var(--ink);
-      padding: clamp(72px, 11vw, 140px) var(--page-inline) max(clamp(40px, 6vw, 56px), env(safe-area-inset-bottom, 0px));
+      padding: clamp(var(--space-9), 11vw, var(--space-18)) var(--page-inline) max(clamp(var(--space-5), 6vw, var(--space-7)), env(safe-area-inset-bottom, 0px));
     }
 
     .site-footer-editorial {
-      margin-bottom: clamp(48px, 7vw, 72px);
+      margin-bottom: clamp(var(--space-6), 7vw, var(--space-9));
     }
 
     .site-footer-eyebrow {
@@ -1066,7 +1183,7 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--ink);
-      margin-bottom: 16px;
+      margin-bottom: var(--section-label-gap);
     }
 
     .site-footer-heading {
@@ -1076,7 +1193,7 @@
       line-height: 1.08;
       letter-spacing: -0.02em;
       color: var(--ink);
-      margin-bottom: 16px;
+      margin-bottom: var(--section-label-gap);
       max-width: 16ch;
     }
 
@@ -1086,7 +1203,7 @@
       color: var(--ink-soft);
       line-height: 1.75;
       max-width: 42ch;
-      margin-bottom: clamp(20px, 3vw, 28px);
+      margin-bottom: clamp(var(--space-3), 3vw, var(--space-4));
     }
 
     /* Primary CTA — replace href when you have your LinkedIn message URL */
@@ -1103,12 +1220,12 @@
       background: var(--ink);
       border: 1px solid var(--ink);
       border-radius: 9999px;
-      padding: 15px 32px;
+      padding: var(--space-2) var(--space-4);
       text-decoration: none;
       cursor: pointer;
       box-shadow: 0 4px 24px rgba(26, 24, 20, 0.08);
       transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
-      margin-bottom: clamp(28px, 4vw, 40px);
+      margin-bottom: clamp(var(--space-4), 4vw, var(--space-5));
     }
 
     .site-footer-linkedin-btn:hover {
@@ -1135,8 +1252,8 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-      padding-top: clamp(28px, 4vw, 40px);
+      gap: var(--space-3);
+      padding-top: clamp(var(--space-4), 4vw, var(--space-5));
       border-top: var(--section-divider);
     }
 
@@ -1157,7 +1274,7 @@
     /* ── FADE-IN ANIMATION ────────────────────────── */
     .reveal {
       opacity: 0;
-      transform: translateY(28px);
+      transform: translateY(var(--space-4));
       transition: opacity 0.7s ease, transform 0.7s ease;
     }
 
@@ -1177,7 +1294,7 @@
       }
 
       .cv-role + .cv-role {
-        margin-top: clamp(40px, 6vw, 56px);
+        margin-top: clamp(var(--space-5), 6vw, var(--space-7));
       }
 
       .cv-role {
@@ -1187,7 +1304,7 @@
 
       .cv-role-projects {
         grid-template-columns: 1fr;
-        gap: clamp(28px, 5vw, 40px);
+        gap: clamp(var(--space-4), 5vw, var(--space-5));
         width: 100%;
       }
 
@@ -1219,7 +1336,7 @@
 
       /* Extra space below role header only when it isn’t paired with blurb via `.cv-role-copy` gap */
       .cv-role-top {
-        margin-bottom: clamp(28px, 4vw, 40px);
+        margin-bottom: clamp(var(--space-4), 4vw, var(--space-5));
       }
 
       .cv-role-copy .cv-role-top {
@@ -1227,11 +1344,20 @@
       }
 
       .about-grid {
-        gap: 48px;
+        gap: var(--space-6);
       }
 
       .craft-gallery {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: var(--space-4);
+      }
+
+      .craft-gallery-caption {
+        min-height: calc(0.75rem * 1.35 * 3);
+      }
+
+      .craft-gallery-title {
+        letter-spacing: 0.08em;
       }
 
       /* Hamburger only on the full-width expanded bar; landing pill keeps inline links */
@@ -1269,12 +1395,12 @@
 
       .nav-menu-panel {
         position: absolute;
-        top: calc(100% + 8px);
+        top: calc(100% + var(--space-1));
         right: 0;
         z-index: 110;
         min-width: min(220px, calc(100vw - 2 * var(--page-inline)));
-        padding: 8px 0;
-        border-radius: clamp(10px, 1.2vw, 14px);
+        padding: var(--space-1) 0;
+        border-radius: clamp(var(--space-2), 1.2vw, var(--space-2));
         background: color-mix(in srgb, var(--cream) 88%, transparent);
         backdrop-filter: blur(22px) saturate(160%);
         -webkit-backdrop-filter: blur(22px) saturate(160%);
@@ -1305,7 +1431,7 @@
 
       .nav-menu-panel .nav-links a {
         display: block;
-        padding: 12px 18px;
+        padding: var(--space-2) var(--space-3);
         text-align: left;
       }
 
@@ -1333,12 +1459,12 @@
         flex-direction: row;
         flex-wrap: wrap;
         justify-content: center;
-        gap: clamp(10px, 2.5vw, 20px);
+        gap: clamp(var(--space-2), 2.5vw, var(--space-3));
         align-items: center;
       }
 
       .nav--landing .nav-menu-panel .nav-links a {
-        padding: 8px 6px;
+        padding: var(--space-1) var(--space-2);
         text-align: center;
       }
 
@@ -1351,12 +1477,12 @@
 
     @media (max-width: 768px) {
       :root {
-        --section-gap: 96px;
-        --page-inline: 24px;
+        --section-gap: var(--space-12);
+        --page-inline: var(--space-3);
       }
 
       .nav {
-        padding: 16px 16px 0;
+        padding: var(--space-2) var(--space-2) 0;
       }
 
       .nav--expanded {
@@ -1364,7 +1490,7 @@
       }
 
       #hero {
-        padding: var(--nav-h) var(--page-inline) 64px;
+        padding: var(--nav-h) var(--page-inline) var(--space-8);
       }
 
       section {
@@ -1373,7 +1499,7 @@
 
       .about-grid {
         grid-template-columns: 1fr;
-        gap: 48px;
+        gap: var(--space-6);
       }
 
       .about-image-wrap {
@@ -1382,31 +1508,41 @@
       }
 
       .about-favorites-grid {
-        gap: 28px 32px;
+        gap: var(--space-4) var(--space-4);
+      }
+
+      .craft-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: var(--space-5);
+        column-gap: var(--space-3);
+      }
+
+      .craft-gallery-caption {
+        min-height: calc(0.75rem * 1.35 * 2);
       }
 
       .site-footer-editorial {
-        margin-bottom: clamp(32px, 5vw, 48px);
+        margin-bottom: clamp(var(--space-4), 5vw, var(--space-6));
       }
 
       .site-footer-meta {
         flex-direction: column;
         align-items: flex-start;
-        gap: 12px;
+        gap: var(--space-2);
       }
     }
 
     @media (max-width: 480px) {
       .nav--landing .nav-shell {
-        padding-left: 18px;
-        padding-right: 18px;
-        gap: 18px;
+        padding-left: var(--space-3);
+        padding-right: var(--space-3);
+        gap: var(--space-3);
       }
 
       .about-favorites-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 28px 24px;
+        gap: var(--space-4) var(--space-3);
         justify-items: center;
       }
     }
@@ -1465,7 +1601,7 @@
       </h1>
       <p class="hero-subtext reveal reveal-delay-2">
         I build predictable systems to rapidly ship feel good designs.
-        Currently evolving <a href="https://www.etsy.com">Etsy's</a> cross-platform design system.
+        Currently evolving Etsy's cross-platform design system.
       </p>
     </div>
 
@@ -1496,13 +1632,12 @@
       <article class="cv-role cv-role--etsy reveal" aria-labelledby="role-a-heading">
         <div class="cv-role-copy">
           <div class="cv-role-top">
-            <div class="cv-role-logo">
+            <a class="cv-role-logo" href="https://www.etsy.com" target="_blank" rel="noopener noreferrer" aria-label="Open Etsy in a new tab">
               <img src="assets/etsy-app-icon.png" alt="" width="64" height="64" decoding="async" />
-            </div>
+            </a>
             <div class="cv-role-titles">
               <h3 id="role-a-heading" class="cv-role-company">Etsy</h3>
-              <p class="cv-role-job">Senior Product Designer</p>
-              <p class="cv-role-dates">2024 — PRESENT</p>
+              <p class="cv-role-job">Senior Product Designer (2024 — Current)</p>
             </div>
           </div>
           <p class="cv-role-blurb">
@@ -1554,13 +1689,12 @@
       <article class="cv-role cv-role--mercari reveal reveal-delay-1" aria-labelledby="role-b-heading">
         <div class="cv-role-copy">
           <div class="cv-role-top">
-            <div class="cv-role-logo">
+            <a class="cv-role-logo" href="https://www.mercari.com" target="_blank" rel="noopener noreferrer" aria-label="Open Mercari in a new tab">
               <img src="assets/mercari-app-icon.png" alt="" width="64" height="64" decoding="async" />
-            </div>
+            </a>
             <div class="cv-role-titles">
               <h3 id="role-b-heading" class="cv-role-company">Mercari</h3>
-              <p class="cv-role-job">UX Designer II</p>
-              <p class="cv-role-dates">2022 — 2024</p>
+              <p class="cv-role-job">UX Designer II (2022 – 2024)</p>
             </div>
           </div>
           <p class="cv-role-blurb">
@@ -1609,18 +1743,17 @@
       <article class="cv-role cv-role--cvs reveal reveal-delay-2" aria-labelledby="role-cvs-heading">
         <div class="cv-role-copy">
           <div class="cv-role-top">
-            <div class="cv-role-logo">
+            <a class="cv-role-logo" href="https://www.aetnabetterhealth.com/index.html" target="_blank" rel="noopener noreferrer" aria-label="Open Aetna Better Health in a new tab">
               <img src="assets/cvs-health-app-icon.png" alt="" width="64" height="64" decoding="async" />
-            </div>
+            </a>
             <div class="cv-role-titles">
               <h3 id="role-cvs-heading" class="cv-role-company">CVS Health</h3>
-              <p class="cv-role-job">UX Design Intern</p>
-              <p class="cv-role-dates">2021</p>
+              <p class="cv-role-job">UX Design Intern (2021)</p>
             </div>
           </div>
           <p class="cv-role-blurb">
             A moment for my first design gig.
-            Here I was introduced to design systems, pulling components out of the box to craft <a href="https://www.aetnabetterhealth.com/index.html">Aetna Better Health</a> Medicaid sites for 16 US states.
+            Here I was introduced to design systems, pulling components out of the box to craft Aetna Better Health Medicaid sites for 16 US states.
             I shipped a <b>responsive hero image dropdown component</b> for these landing pages.
             It doesn't even feel that long ago, but throwback to designing with Photoshop and Sketch.
           </p>
@@ -1647,8 +1780,7 @@
             <img src="assets/Craft/%5B2026%5D%20UX%20AI%20and%20Design%20Systems%20Onsite.png" alt="Claude mascot in a game cartridge. Text reads 'Besties.'" width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">UX AI and Design Systems Onsite</p>
-            <p class="craft-gallery-subtitle">Stickers • 2026</p>
+            <p class="craft-gallery-title">UX AI & Design Systems Onsite</p>
           </div>
         </article>
       </li>
@@ -1659,7 +1791,6 @@
           </div>
           <div class="craft-gallery-caption">
             <p class="craft-gallery-title">Lucky Year of the Horse</p>
-            <p class="craft-gallery-subtitle">Lì xì · 2026</p>
           </div>
         </article>
       </li>
@@ -1669,8 +1800,7 @@
             <img src="assets/Craft/%5B2026%5D%20Grip%20Guide.png" alt="9 colorful and smiling rock climbing holds." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Grip Guide</p>
-            <p class="craft-gallery-subtitle">Stickers · 2026</p>
+            <p class="craft-gallery-title">Climbing Grip Guide</p>
           </div>
         </article>
       </li>
@@ -1681,7 +1811,6 @@
           </div>
           <div class="craft-gallery-caption">
             <p class="craft-gallery-title">Misc. friendship envelopes</p>
-            <p class="craft-gallery-subtitle">Lì xì· 2026</p>
           </div>
         </article>
       </li>
@@ -1691,8 +1820,7 @@
             <img src="assets/Craft/%5B2025%5D%20Hot%20Pot%20Night.png" alt="A smiling set of beef slices, a shiitake mushroom, a Yakult bottle, and a bok choy. Text reads 'Hot Pot.'" width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Hot Pot Night</p>
-            <p class="craft-gallery-subtitle">Invitation · 2025</p>
+            <p class="craft-gallery-title">Hot Pot Invitation</p>
           </div>
         </article>
       </li>
@@ -1703,7 +1831,6 @@
           </div>
           <div class="craft-gallery-caption">
             <p class="craft-gallery-title">Etsy Design Conference</p>
-            <p class="craft-gallery-subtitle">Postcard · 2025</p>
           </div>
         </article>
       </li>
@@ -1714,7 +1841,6 @@
           </div>
           <div class="craft-gallery-caption">
             <p class="craft-gallery-title">Design is Fun</p>
-            <p class="craft-gallery-subtitle">Stickers · 2025</p>
           </div>
         </article>
       </li>
@@ -1724,8 +1850,7 @@
             <img src="assets/Craft/%5B2025%5D%20Scarlet%20and%20Violet%20TCG%20Dividers.png" alt="Deck of 18 multicolored trading cards, each representing a set of Pokémon cards." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Scarlet and Violet</p>
-            <p class="craft-gallery-subtitle">TCG Dividers · 2025</p>
+            <p class="craft-gallery-title">Scarlet and Violet TCG Dividers</p>
           </div>
         </article>
       </li>
@@ -1736,7 +1861,6 @@
           </div>
           <div class="craft-gallery-caption">
             <p class="craft-gallery-title">Corgi in Lychee Snack</p>
-            <p class="craft-gallery-subtitle">Postcard · 2025</p>
           </div>
         </article>
       </li>
@@ -1747,7 +1871,6 @@
           </div>
           <div class="craft-gallery-caption">
             <p class="craft-gallery-title">Trinkets v1</p>
-            <p class="craft-gallery-subtitle">Stickers · 2025</p>
           </div>
         </article>
       </li>
@@ -1757,8 +1880,7 @@
             <img src="assets/Craft/%5B2025%5D%20Housewarming.png" alt="Retro style design with a smiley house illustration. Text reads 'This house is warmed' and 'Thank you for celebrating with us.'" width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Housewarming</p>
-            <p class="craft-gallery-subtitle">Poster · 2025</p>
+            <p class="craft-gallery-title">Housewarming Welcome</p>
           </div>
         </article>
       </li>
@@ -1769,7 +1891,6 @@
           </div>
           <div class="craft-gallery-caption">
             <p class="craft-gallery-title">Etsy Product Org</p>
-            <p class="craft-gallery-subtitle">Sticker · 2025</p>
           </div>
         </article>
       </li>
@@ -1779,8 +1900,7 @@
             <img src="assets/Craft/%5B2025%5D%20Etsy%20Year%20of%20the%20Snake.png" alt="Red and gold envelopes featuring designs of a traditional string of firecrackers, a cartoonish snake, and drawing pencils with clouds." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Year of the Snake @ Etsy</p>
-            <p class="craft-gallery-subtitle">Lì xì · 2025</p>
+            <p class="craft-gallery-title">Etsy Year of the Snake</p>
           </div>
         </article>
       </li>
@@ -1791,7 +1911,6 @@
           </div>
           <div class="craft-gallery-caption">
             <p class="craft-gallery-title">Sea creatures</p>
-            <p class="craft-gallery-subtitle">Stickers · 2024</p>
           </div>
         </article>
       </li>
@@ -1801,8 +1920,7 @@
             <img src="assets/Craft/%5B2024%5D%20Mercari%20Year%20of%20the%20Dragon.png" alt="Red and gold envelopes featuring designs of a citrus fruit, a diamond pattern, and a cartoonish dragon." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Year of the Dragon @ Mercari</p>
-            <p class="craft-gallery-subtitle">Lì xì · 2024</p>
+            <p class="craft-gallery-title">Mercari Year of the Dragon</p>
           </div>
         </article>
       </li>
@@ -1813,7 +1931,6 @@
           </div>
           <div class="craft-gallery-caption">
             <p class="craft-gallery-title">Mercari Halloween</p>
-            <p class="craft-gallery-subtitle">Stickers · 2023</p>
           </div>
         </article>
       </li>
@@ -1824,12 +1941,23 @@
           </div>
           <div class="craft-gallery-caption">
             <p class="craft-gallery-title">Mercari US Offsite</p>
-            <p class="craft-gallery-subtitle">Stickers · 2023</p>
           </div>
         </article>
       </li>
     </ul>
   </section>
+
+  <div
+    id="craft-lightbox"
+    class="craft-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Enlarged craft image"
+    hidden
+  >
+    <div class="craft-lightbox-backdrop"></div>
+    <img class="craft-lightbox-image" alt="" decoding="async" />
+  </div>
 
   <!-- ABOUT -->
   <section id="about">
@@ -1879,7 +2007,7 @@
             I studied Informatics, a blend of software engineering and human computer interaction, at UC Irvine.
           </p>
           <p>
-            Ask me about my latest Cricut endeavors, top roping at my local climbing gym (better than bouldering IMO), reading memoirs, and snapping pics on disposable cameras.
+            Ask me about my latest Cricut endeavors, top roping at my local climbing gym (better than bouldering IMO), reading memoirs, slicing fruit for Lychee (my pomchi), and snapping pics on disposable cameras.
           </p>
           <p>I'm back in Southern California after a postgrad stint in the Bay Area. You can also find me in Brooklyn on the occasional work trip.</p>
         </div>
@@ -2015,6 +2143,148 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeNavMenu();
+    });
+
+    const craftLightbox = document.getElementById('craft-lightbox');
+    const craftLightboxImage = craftLightbox?.querySelector('.craft-lightbox-image');
+    const craftMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let craftLightboxSourceImg = null;
+    let craftLightboxAnimating = false;
+    let craftLightboxCloseTimer;
+
+    function craftLightboxThumbTransform(thumbRect) {
+      craftLightboxImage.style.transition = 'none';
+      craftLightboxImage.style.transform = 'translate(0, 0) scale(1)';
+      void craftLightboxImage.offsetWidth;
+
+      const finalRect = craftLightboxImage.getBoundingClientRect();
+      if (finalRect.width === 0) return 'translate(0, 0) scale(1)';
+
+      const scale = thumbRect.width / finalRect.width;
+      const translateX = thumbRect.left + thumbRect.width / 2 - (finalRect.left + finalRect.width / 2);
+      const translateY = thumbRect.top + thumbRect.height / 2 - (finalRect.top + finalRect.height / 2);
+      return `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+    }
+
+    function finalizeCraftLightboxClose() {
+      if (!craftLightbox) return;
+      craftLightbox.hidden = true;
+      craftLightbox.setAttribute('aria-hidden', 'true');
+      craftLightbox.classList.remove('is-closing');
+      document.body.classList.remove('has-craft-lightbox');
+      craftLightboxSourceImg = null;
+      craftLightboxAnimating = false;
+      if (craftLightboxImage) {
+        craftLightboxImage.style.transition = '';
+        craftLightboxImage.style.transform = '';
+        craftLightboxImage.style.opacity = '';
+        craftLightboxImage.removeAttribute('src');
+      }
+    }
+
+    function closeCraftLightbox() {
+      if (!craftLightbox || craftLightbox.hidden || craftLightboxAnimating) return;
+
+      const useMotion = !craftMotionQuery.matches && craftLightboxSourceImg?.isConnected;
+
+      craftLightbox.classList.remove('is-active');
+      clearTimeout(craftLightboxCloseTimer);
+
+      if (!useMotion) {
+        craftLightbox.classList.add('is-closing');
+        craftLightboxAnimating = true;
+        if (craftLightboxImage) {
+          craftLightboxImage.style.opacity = '1';
+          requestAnimationFrame(() => {
+            craftLightboxImage.style.opacity = '0';
+          });
+        }
+        craftLightboxCloseTimer = setTimeout(finalizeCraftLightboxClose, craftMotionQuery.matches ? 280 : 350);
+        return;
+      }
+
+      craftLightboxAnimating = true;
+      const thumbRect = craftLightboxSourceImg.getBoundingClientRect();
+      const thumbTransform = craftLightboxThumbTransform(thumbRect);
+
+      requestAnimationFrame(() => {
+        craftLightboxImage.style.transition = '';
+        craftLightboxImage.style.transform = thumbTransform;
+      });
+
+      const onTransitionEnd = (e) => {
+        if (e.target !== craftLightboxImage || e.propertyName !== 'transform') return;
+        craftLightboxImage.removeEventListener('transitionend', onTransitionEnd);
+        clearTimeout(craftLightboxCloseTimer);
+        finalizeCraftLightboxClose();
+      };
+
+      craftLightboxImage.addEventListener('transitionend', onTransitionEnd);
+      craftLightboxCloseTimer = setTimeout(() => {
+        craftLightboxImage.removeEventListener('transitionend', onTransitionEnd);
+        finalizeCraftLightboxClose();
+      }, 650);
+    }
+
+    function openCraftLightbox(sourceImg) {
+      if (!craftLightbox || !craftLightboxImage || craftLightboxAnimating) return;
+
+      craftLightboxSourceImg = sourceImg;
+      craftLightboxImage.src = sourceImg.currentSrc || sourceImg.src;
+      craftLightboxImage.alt = sourceImg.alt;
+
+      craftLightbox.hidden = false;
+      craftLightbox.setAttribute('aria-hidden', 'false');
+      craftLightbox.classList.remove('is-active', 'is-closing');
+      document.body.classList.add('has-craft-lightbox');
+
+      const thumbRect = sourceImg.getBoundingClientRect();
+      const useMotion = !craftMotionQuery.matches;
+
+      if (useMotion) {
+        craftLightboxAnimating = true;
+        craftLightboxImage.style.opacity = '1';
+        craftLightboxImage.style.transform = craftLightboxThumbTransform(thumbRect);
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            craftLightboxImage.style.transition = '';
+            craftLightbox.classList.add('is-active');
+            craftLightboxImage.style.transform = 'translate(0, 0) scale(1)';
+
+            const onOpenEnd = (e) => {
+              if (e.target !== craftLightboxImage || e.propertyName !== 'transform') return;
+              craftLightboxImage.removeEventListener('transitionend', onOpenEnd);
+              craftLightboxAnimating = false;
+            };
+            craftLightboxImage.addEventListener('transitionend', onOpenEnd);
+            setTimeout(() => { craftLightboxAnimating = false; }, 650);
+          });
+        });
+      } else {
+        craftLightboxImage.style.transition = '';
+        craftLightboxImage.style.transform = '';
+        craftLightboxImage.style.opacity = '1';
+        craftLightbox.classList.add('is-active');
+      }
+    }
+
+    function handleEnlargeableVisualClick(e) {
+      const visual = e.target.closest('.craft-gallery-visual, .cv-project-card-visual');
+      const img = visual?.querySelector('img');
+      if (!img) return;
+      openCraftLightbox(img);
+    }
+
+    document.querySelector('.craft-gallery')?.addEventListener('click', handleEnlargeableVisualClick);
+    document.getElementById('work')?.addEventListener('click', handleEnlargeableVisualClick);
+
+    craftLightbox?.addEventListener('click', closeCraftLightbox);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && craftLightbox && !craftLightbox.hidden) {
+        closeCraftLightbox();
+      }
     });
 
     window.matchMedia('(max-width: 1024px)').addEventListener('change', () => {
