@@ -258,10 +258,25 @@
 
     .nav-logo,
     .nav-links a,
-    .hero-scroll {
+    .hero-scroll,
+    .clients-header .section-label,
+    .craft-header .section-label,
+    .about-content > .section-label,
+    .site-footer-eyebrow,
+    .site-footer-linkedin-btn,
+    .site-footer-brand {
+      letter-spacing: 0.08em;
+    }
+
+    .nav-logo,
+    .nav-links a,
+    .hero-scroll,
+    .clients-header .section-label,
+    .craft-header .section-label,
+    .about-content > .section-label,
+    .site-footer-eyebrow {
       font-size: 14px;
       font-weight: 400;
-      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--ink-soft);
       text-decoration: none;
@@ -632,7 +647,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: var(--space-2);
     }
 
     .craft-gallery-visual:has(img) {
@@ -646,6 +660,13 @@
       object-fit: cover;
       display: block;
       pointer-events: none;
+      transform: scale(1);
+      transform-origin: center center;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .craft-gallery-visual:hover img {
+      transform: scale(1.04);
     }
 
     /* ── CRAFT LIGHTBOX ───────────────────────────── */
@@ -662,6 +683,7 @@
       justify-content: center;
       padding: clamp(var(--space-2), 3vw, var(--space-4));
       cursor: zoom-out;
+      overflow: hidden;
     }
 
     .craft-lightbox[hidden] {
@@ -690,6 +712,7 @@
       justify-content: center;
       max-width: 100%;
       max-height: 90vh;
+      overflow: visible;
     }
 
     .craft-lightbox-media {
@@ -703,6 +726,49 @@
     .craft-lightbox.has-client-detail .craft-lightbox-media {
       transform: translate3d(var(--lightbox-shift-x, 0), var(--lightbox-shift-y, 0), 0);
       transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .craft-lightbox.has-craft-detail .craft-lightbox-stage {
+      max-height: calc(100dvh - 2 * clamp(var(--space-2), 3vw, var(--space-4)));
+    }
+
+    .craft-lightbox.has-craft-detail .craft-lightbox-media {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--lightbox-detail-gap, 32px);
+      max-height: 100%;
+      transform: none;
+      transition: none;
+    }
+
+    .craft-lightbox.has-craft-detail .craft-lightbox-detail {
+      position: static;
+      flex-shrink: 0;
+      width: min(92vw, 1400px);
+      max-width: min(92vw, 1400px);
+      text-align: center;
+    }
+
+    .craft-lightbox.has-craft-detail .craft-lightbox-image {
+      max-height: var(--lightbox-craft-image-max-h, 72dvh);
+      transition:
+        transform 0.55s cubic-bezier(0.32, 0.72, 0, 1),
+        opacity 0.35s ease;
+    }
+
+    .craft-lightbox.has-craft-detail .craft-lightbox-detail-label {
+      display: block;
+      text-align: center;
+      text-transform: none;
+      max-width: 100%;
+      overflow-wrap: break-word;
+      hyphens: auto;
+      text-wrap: balance;
+    }
+
+    .craft-lightbox.has-craft-detail .craft-lightbox-detail-caption:empty {
+      display: none;
     }
 
     .craft-lightbox-image {
@@ -732,7 +798,9 @@
     }
 
     .craft-lightbox.has-client-detail.is-detail-measuring .craft-lightbox-detail,
-    .craft-lightbox.has-client-detail.is-detail-open .craft-lightbox-detail {
+    .craft-lightbox.has-client-detail.is-detail-open .craft-lightbox-detail,
+    .craft-lightbox.has-craft-detail.is-detail-measuring .craft-lightbox-detail,
+    .craft-lightbox.has-craft-detail.is-detail-open .craft-lightbox-detail {
       visibility: visible;
     }
 
@@ -756,8 +824,14 @@
       transition-delay: 0.12s;
     }
 
-    .craft-lightbox-detail .section-label {
-      margin-bottom: var(--section-label-gap);
+    .craft-lightbox.has-client-detail .craft-lightbox-detail-label {
+      display: block;
+      text-transform: none;
+      margin: 0 0 var(--section-label-gap);
+      max-width: 100%;
+      overflow-wrap: break-word;
+      hyphens: auto;
+      text-wrap: balance;
     }
 
     .craft-lightbox-detail-caption {
@@ -798,6 +872,7 @@
       }
 
       .craft-lightbox.has-client-detail .craft-lightbox-detail {
+        position: static;
         width: min(92vw, 100%);
         max-width: min(92vw, 1400px);
         text-align: left;
@@ -823,32 +898,42 @@
     }
 
     .craft-gallery-caption {
-      min-width: 0;
-      min-height: calc(0.75rem * 1.35 * 2);
+      display: none;
     }
 
-    .craft-gallery-title {
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink);
+    .craft-gallery-title,
+    .clients-project-card-body .section-label,
+    .about-app-name {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--ink-soft);
       line-height: 1.35;
       max-width: 100%;
       overflow-wrap: break-word;
       hyphens: auto;
       text-wrap: balance;
+      letter-spacing: normal;
+      text-transform: none;
     }
 
     .clients-intro,
     .craft-intro,
     .clients-role-blurb,
+    .clients-role-company,
+    .clients-role-job,
     .clients-project-card-caption {
       font-family: 'DM Sans', sans-serif;
       font-size: 16px;
-      font-weight: 300;
       color: var(--ink-soft);
       line-height: 1.75;
+    }
+
+    .clients-intro,
+    .craft-intro,
+    .clients-role-blurb,
+    .clients-role-job,
+    .clients-project-card-caption {
+      font-weight: 300;
       max-width: 64ch;
     }
 
@@ -906,7 +991,7 @@
     .clients-project-card {
       display: flex;
       flex-direction: column;
-      gap: clamp(var(--space-3), 2.8vw, var(--space-4));
+      gap: var(--space-2);
       min-width: 0;
     }
 
@@ -930,7 +1015,6 @@
       justify-content: center;
       overflow: hidden;
       position: relative;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
     .clients-project-card-visual:has(img) {
@@ -944,17 +1028,20 @@
       object-fit: cover;
       display: block;
       pointer-events: none;
+      transform: scale(1);
+      transform-origin: center center;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .clients-project-card:hover .clients-project-card-visual {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 36px rgba(26, 24, 20, 0.08);
+    .clients-project-card:hover .clients-project-card-visual img {
+      transform: scale(1.04);
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .clients-project-card:hover .clients-project-card-visual {
+      .craft-gallery-visual:hover img,
+      .clients-project-card:hover .clients-project-card-visual img {
         transform: none;
-        box-shadow: none;
+        transition: none;
       }
     }
 
@@ -1001,26 +1088,37 @@
     }
 
     .clients-role-titles {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
       min-width: 0;
       flex: 1;
     }
 
-    .clients-role-company {
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      margin-bottom: var(--space-0);
+    .clients-role-titles .clients-role-company,
+    .clients-role-titles .clients-role-job,
+    .craft-lightbox.has-client-detail .craft-lightbox-detail-label.clients-role-company,
+    .craft-lightbox.has-craft-detail .craft-lightbox-detail-label.clients-role-company {
+      line-height: 1.25;
     }
 
-    .clients-role-job {
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+    .craft-lightbox.has-client-detail .craft-lightbox-detail-label.clients-role-company {
+      margin: 0 0 var(--section-label-gap);
+    }
+
+    .craft-lightbox.has-craft-detail .craft-lightbox-detail-label.clients-role-company {
+      margin: 0;
+    }
+
+    .clients-role-company,
+    .craft-lightbox.has-client-detail .craft-lightbox-detail-label.clients-role-company,
+    .craft-lightbox.has-craft-detail .craft-lightbox-detail-label.clients-role-company {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
       color: var(--ink-soft);
-      margin-bottom: var(--title-subtitle-gap);
+      font-variation-settings: 'wght' 700;
     }
 
     .clients-role-dates {
@@ -1292,12 +1390,6 @@
     }
 
     .about-app-name {
-      font-size: 0.6875rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      line-height: 1.35;
       max-width: 12ch;
     }
 
@@ -1313,11 +1405,6 @@
     }
 
     .site-footer-eyebrow {
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink);
       margin-bottom: var(--section-label-gap);
     }
 
@@ -1349,7 +1436,6 @@
       font-family: 'DM Sans', sans-serif;
       font-size: 0.75rem;
       font-weight: 600;
-      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--cream);
       background: var(--ink);
@@ -1395,7 +1481,6 @@
     .site-footer-brand {
       font-size: 0.8125rem;
       font-weight: 400;
-      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--ink-muted);
       text-decoration: none;
@@ -1485,14 +1570,6 @@
       .craft-gallery {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         row-gap: var(--space-4);
-      }
-
-      .craft-gallery-caption {
-        min-height: calc(0.75rem * 1.35 * 3);
-      }
-
-      .craft-gallery-title {
-        letter-spacing: 0.1em;
       }
 
       /* Hamburger only on the full-width expanded bar; landing pill keeps inline links */
@@ -1652,10 +1729,6 @@
         column-gap: var(--space-3);
       }
 
-      .craft-gallery-caption {
-        min-height: calc(0.75rem * 1.35 * 2);
-      }
-
       .site-footer-editorial {
         margin-bottom: clamp(var(--space-4), 5vw, var(--space-6));
       }
@@ -1791,7 +1864,7 @@
                 <img src="assets/clients/etsy/component-library.png" alt="A layout of alert, container, form, and navigation components Kaeley owns in the Collage Design System." width="1600" height="1200" decoding="async" />
               </div>
               <div class="clients-project-card-body">
-                <p class="section-label">Component library</p>
+                <p class="section-label">Component Library Stabilization</p>
                 <p class="clients-project-card-caption">
                   I'm rebuilding <b> alerts, containers, forms, and navigation </b> to meet elevated quality standards for component accessibility and composition.
                   Our new library consolidates two previously distinct Web and Native systems and provides variants for platform-specific nuances such as <b>iOS 26 Liquid Glass.</b>
@@ -1802,7 +1875,7 @@
                 <img src="assets/clients/etsy/universe-of-special.png" alt="The refreshed Etsy.com web footer. Text reads 'We're on a mission to keep commerce human.'" width="1600" height="1200" decoding="async" />
               </div>
               <div class="clients-project-card-body">
-                <p class="section-label">Universe of Special brand refresh</p>
+                <p class="section-label">Universe of Special Brand Refresh</p>
                 <p class="clients-project-card-caption">
                   Making Etsy more Etsy. While rebuilding components, I've shaped foundations for <b> color, typography, and spacing. </b>
                   I contributed to a rollout strategy that ensures support for both legacy and refresh modes.
@@ -1815,7 +1888,7 @@
                 <img src="assets/clients/etsy/item-perso.png" alt="Two personalization upload components used by buyers: a list view and a tile view.'" width="1600" height="1200" decoding="async" />
               </div>
               <div class="clients-project-card-body">
-                <p class="section-label">Buyer and seller cohesion</p>
+                <p class="section-label">Buyer and Seller Cohesion</p>
                 <p class="clients-project-card-caption">
                   Your friendly Office Hours facilitator. 
                   Every day (really!) I advise designers and engineers on shared principles, component usage, and brand expression in product contexts.
@@ -1848,7 +1921,7 @@
                 <img src="assets/clients/mercari/modular-home.png" alt="Modular home feed with two interest communities. Each interest community features a Join CTA and a carousel of curated listings." width="1600" height="1200" decoding="async" />
               </div>
               <div class="clients-project-card-body">
-                <p class="section-label">Home feed communities</p>
+                <p class="section-label">Home Feed Communities</p>
                 <p class="clients-project-card-caption">Mercari's home page was once an endless feed of scrambled listings.
                   My modular design resulted in <b>65% user session growth</b> within joined interest communities.
                 </p>
@@ -1859,7 +1932,7 @@
                 <img src="assets/clients/mercari/seller-verification.png" alt="Web and mobile views of the INFORM Act completion workflow." width="1600" height="1200" decoding="async" />
               </div>
               <div class="clients-project-card-body">
-                <p class="section-label">Seller vertification</p>
+                <p class="section-label">Seller Vertification</p>
                 <p class="clients-project-card-caption">In compliance with the 2023 INFORM Act, I integrated a flow that boasted a <b>92.3% completion rate</b>
                   and averted $7.3M in fines.
                 </p>
@@ -1870,7 +1943,7 @@
                 <img src="assets/clients/mercari/design-system.png" alt="Conceptual typography map consisting of headings, titles, body text, and captions." width="1600" height="1200" decoding="async" />
               </div>
               <div class="clients-project-card-body">
-                <p class="section-label">Design tokens</p>
+                <p class="section-label">Design Tokens</p>
                 <p class="clients-project-card-caption">
                   I shifted my team to a <b>conceptual typography system,</b> improving designer comprehension through pattern recognition.
                   I also implemented Mercari's first <b>color tokens for dark mode.</b>
@@ -1896,7 +1969,6 @@
             A moment for my first design gig.
             Here I was introduced to design systems, pulling components out of the box to craft Aetna Better Health Medicaid sites for 16 US states.
             I shipped a <b>responsive hero image dropdown component</b> for these landing pages.
-            It doesn't even feel that long ago, but throwback to designing with Photoshop and Sketch.
           </p>
         </div>
       </article>
@@ -1921,7 +1993,7 @@
             <img src="assets/craft/2026-ux-ai-design-systems-onsite.png" alt="Claude mascot in a game cartridge. Text reads 'Besties.'" width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">UX AI & Design Systems Onsite</p>
+            <p class="craft-gallery-title">UX AI & Design Systems Onsite • 2026</p>
           </div>
         </article>
       </li>
@@ -1931,7 +2003,7 @@
             <img src="assets/craft/2026-lucky-year-of-the-horse.png" alt="Red and gold envelope featuring a horse holding a coin. Text reads 'Lucky 2026' and the Chinese character for happiness." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Lucky Year of the Horse</p>
+            <p class="craft-gallery-title">Lucky Year of the Horse • 2026</p>
           </div>
         </article>
       </li>
@@ -1941,7 +2013,7 @@
             <img src="assets/craft/2026-grip-guide.png" alt="9 colorful and smiling rock climbing holds." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Climbing Grip Guide</p>
+            <p class="craft-gallery-title">Climbing Grip Guide • 2026</p>
           </div>
         </article>
       </li>
@@ -1951,7 +2023,7 @@
             <img src="assets/craft/2026-li-xi-for-friends.png" alt="Red and gold envelope featuring a Rayquaza Pokémon in a party hat. Text reads 'Happy birthday Sean.'" width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Misc. friendship envelopes</p>
+            <p class="craft-gallery-title">Friendship Envelopes • 2026</p>
           </div>
         </article>
       </li>
@@ -1961,7 +2033,7 @@
             <img src="assets/craft/2025-hot-pot-night.png" alt="A smiling set of beef slices, a shiitake mushroom, a Yakult bottle, and a bok choy. Text reads 'Hot Pot.'" width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Hot Pot Invitation</p>
+            <p class="craft-gallery-title">Hot Pot Invitation • 2025</p>
           </div>
         </article>
       </li>
@@ -1971,7 +2043,7 @@
             <img src="assets/craft/2025-etsy-design-conference.png" alt="Mix & Mingle icebreaker postcard with slots for three names" width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Etsy Design Conference</p>
+            <p class="craft-gallery-title">Etsy Design Conference • 2025</p>
           </div>
         </article>
       </li>
@@ -1981,7 +2053,7 @@
             <img src="assets/craft/2025-design-is-fun.png" alt="A smiling creature in a MS Paint window. Text reads 'Design is fun!'" width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Design is Fun</p>
+            <p class="craft-gallery-title">Design is Fun • 2025</p>
           </div>
         </article>
       </li>
@@ -1991,7 +2063,7 @@
             <img src="assets/craft/2025-scarlet-violet-tcg-dividers.png" alt="Deck of 18 multicolored trading cards, each representing a set of Pokémon cards." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Scarlet and Violet TCG Dividers</p>
+            <p class="craft-gallery-title">Scarlet and Violet TCG Dividers • 2025</p>
           </div>
         </article>
       </li>
@@ -2001,7 +2073,7 @@
             <img src="assets/craft/2025-corgi-lychee-snack.png" alt="A corgi peeking out of a Pocky snack box. Text reads 'Lychee'." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Corgi in Lychee Snack</p>
+            <p class="craft-gallery-title">Lychee Snack • 2025</p>
           </div>
         </article>
       </li>
@@ -2011,7 +2083,7 @@
             <img src="assets/craft/2025-trinkets-v1.png" alt="A smiling cat on a field of flowers, an axolotl in a bouquet, a Pikmin in a gashapon capsule, a Smiski figure in a Tamagotchi, and a Miffy bunny juice box." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Trinkets v1</p>
+            <p class="craft-gallery-title">Trinkets v1 • 2025</p>
           </div>
         </article>
       </li>
@@ -2021,7 +2093,7 @@
             <img src="assets/craft/2025-housewarming.png" alt="Retro style design with a smiley house illustration. Text reads 'This house is warmed' and 'Thank you for celebrating with us.'" width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Housewarming Welcome</p>
+            <p class="craft-gallery-title">Housewarming Welcome • 2025</p>
           </div>
         </article>
       </li>
@@ -2031,7 +2103,7 @@
             <img src="assets/craft/2025-etsy-product-org.png" alt="Black and white line art design. Text reads 'Crafting the future of commerce' and 'Product at Etsy.'" width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Etsy Product Org</p>
+            <p class="craft-gallery-title">Etsy Product Org • 2025</p>
           </div>
         </article>
       </li>
@@ -2041,7 +2113,7 @@
             <img src="assets/craft/2025-etsy-year-of-the-snake.png" alt="Red and gold envelopes featuring designs of a traditional string of firecrackers, a cartoonish snake, and drawing pencils with clouds." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Etsy Year of the Snake</p>
+            <p class="craft-gallery-title">Etsy Year of the Snake • 2025</p>
           </div>
         </article>
       </li>
@@ -2051,7 +2123,7 @@
             <img src="assets/craft/2024-sea-creatures.png" alt="A blue whale, a yellow octopus, a green jellyfish, and a pink snail in a cute illustration style." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Sea creatures</p>
+            <p class="craft-gallery-title">Marine Sticker Pack • 2024</p>
           </div>
         </article>
       </li>
@@ -2061,7 +2133,7 @@
             <img src="assets/craft/2024-mercari-year-of-the-dragon.png" alt="Red and gold envelopes featuring designs of a citrus fruit, a diamond pattern, and a cartoonish dragon." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Mercari Year of the Dragon</p>
+            <p class="craft-gallery-title">Mercari Year of the Dragon • 2024</p>
           </div>
         </article>
       </li>
@@ -2071,7 +2143,7 @@
             <img src="assets/craft/2023-mercari-halloween.png" alt="A Halloween candy pile, a bubbling cauldron, and a cartoonish trick-or-treater." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Mercari Halloween</p>
+            <p class="craft-gallery-title">Mercari Halloween • 2023</p>
           </div>
         </article>
       </li>
@@ -2081,7 +2153,7 @@
             <img src="assets/craft/2023-mercari-us-offsite.png" alt="Purple stamp with blue waves. Text reads 'Coastal Connections' and '2023 US Offsite.' "and width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Mercari US Offsite</p>
+            <p class="craft-gallery-title">Mercari US Offsite • 2023</p>
           </div>
         </article>
       </li>
@@ -2101,7 +2173,7 @@
       <div class="craft-lightbox-media">
         <img class="craft-lightbox-image" alt="" decoding="async" />
         <aside class="craft-lightbox-detail" hidden aria-hidden="true">
-          <p class="section-label craft-lightbox-detail-label"></p>
+          <p class="craft-lightbox-detail-label"></p>
           <div class="craft-lightbox-detail-caption"></div>
         </aside>
       </div>
@@ -2319,8 +2391,19 @@
       const caption = body.querySelector('.clients-project-card-caption');
       if (!label) return null;
       return {
+        layout: 'client',
         label: label.textContent.trim(),
         captionHTML: caption?.innerHTML.trim() || '',
+      };
+    }
+
+    function getCraftGalleryDetail(visual) {
+      const title = visual.closest('article')?.querySelector('.craft-gallery-title');
+      if (!title) return null;
+      return {
+        layout: 'craft',
+        label: title.textContent.trim(),
+        captionHTML: '',
       };
     }
 
@@ -2329,8 +2412,44 @@
       craftLightbox?.style.setProperty('--lightbox-shift-y', '0px');
     }
 
+    function fitCraftLightboxViewport() {
+      if (!craftLightbox?.classList.contains('has-craft-detail') || !craftLightboxDetail || !craftLightboxImage) return;
+
+      const styles = getComputedStyle(craftLightbox);
+      const padY = parseFloat(styles.paddingTop) + parseFloat(styles.paddingBottom);
+      const available = window.innerHeight - padY;
+      const detailHeight = craftLightboxDetail.offsetHeight;
+      const imageMax = Math.max(120, available - detailHeight - LIGHTBOX_DETAIL_GAP);
+
+      craftLightbox.style.setProperty('--lightbox-craft-image-max-h', `${imageMax}px`);
+    }
+
+    function prepareCraftLightboxLayout(detail) {
+      if (!craftLightbox || !craftLightboxDetail || !craftLightboxDetailLabel || !craftLightboxDetailCaption) return;
+      if (detail.layout !== 'craft') return;
+
+      craftLightboxDetailLabel.textContent = detail.label;
+      craftLightboxDetailLabel.className = 'craft-lightbox-detail-label clients-role-company';
+      craftLightboxDetailCaption.innerHTML = detail.captionHTML || '';
+      craftLightboxDetail.hidden = false;
+      craftLightboxDetail.setAttribute('aria-hidden', 'false');
+      craftLightbox.classList.add('has-craft-detail', 'is-detail-measuring');
+      craftLightbox.setAttribute('aria-label', 'Enlarged craft project');
+
+      void craftLightboxDetail.offsetHeight;
+      fitCraftLightboxViewport();
+    }
+
     function measureCraftLightboxGroupShift() {
-      if (!craftLightbox || !craftLightboxDetail || !craftLightboxImage) return;
+      if (!craftLightboxDetail || !craftLightboxImage) return;
+
+      if (craftLightbox.classList.contains('has-craft-detail')) {
+        resetCraftLightboxShift();
+        fitCraftLightboxViewport();
+        return;
+      }
+
+      if (!craftLightbox.classList.contains('has-client-detail')) return;
 
       if (craftLightboxDetailMobileQuery.matches) {
         resetCraftLightboxShift();
@@ -2371,23 +2490,42 @@
 
     function clearCraftLightboxDetail() {
       if (!craftLightbox) return;
-      craftLightbox.classList.remove('is-detail-open', 'is-detail-measuring', 'is-detail-closing', 'has-client-detail');
+      craftLightbox.classList.remove('is-detail-open', 'is-detail-measuring', 'is-detail-closing', 'has-client-detail', 'has-craft-detail');
       resetCraftLightboxShift();
+      craftLightbox.style.removeProperty('--lightbox-craft-image-max-h');
       craftLightboxPendingDetail = null;
       if (!craftLightboxDetail) return;
       craftLightboxDetail.hidden = true;
       craftLightboxDetail.setAttribute('aria-hidden', 'true');
-      if (craftLightboxDetailLabel) craftLightboxDetailLabel.textContent = '';
+      if (craftLightboxDetailLabel) {
+        craftLightboxDetailLabel.textContent = '';
+        craftLightboxDetailLabel.className = 'craft-lightbox-detail-label';
+      }
       if (craftLightboxDetailCaption) craftLightboxDetailCaption.innerHTML = '';
     }
 
     function revealCraftLightboxDetail() {
       if (!craftLightboxPendingDetail || !craftLightboxDetail || !craftLightboxDetailLabel || !craftLightboxDetailCaption) return;
 
+      if (craftLightboxPendingDetail.layout === 'craft') {
+        if (!craftLightbox.classList.contains('has-craft-detail')) {
+          prepareCraftLightboxLayout(craftLightboxPendingDetail);
+        } else {
+          craftLightboxDetailLabel.className = 'craft-lightbox-detail-label clients-role-company';
+        }
+        craftLightbox.classList.remove('is-detail-measuring');
+        requestAnimationFrame(() => {
+          craftLightbox.classList.add('is-detail-open');
+        });
+        return;
+      }
+
       craftLightboxDetailLabel.textContent = craftLightboxPendingDetail.label;
+      craftLightboxDetailLabel.className = 'craft-lightbox-detail-label clients-role-company';
       craftLightboxDetailCaption.innerHTML = craftLightboxPendingDetail.captionHTML;
       craftLightboxDetail.hidden = false;
       craftLightboxDetail.setAttribute('aria-hidden', 'false');
+      craftLightbox.classList.remove('has-client-detail', 'has-craft-detail');
       craftLightbox.classList.add('has-client-detail', 'is-detail-measuring');
       craftLightbox.setAttribute('aria-label', 'Enlarged client project');
 
@@ -2416,16 +2554,25 @@
           setTimeout(r, ms);
         });
 
-        Promise.all([waitForLightboxMediaTransition(), detailDone]).then(() => {
+        const mediaDone = craftLightbox.classList.contains('has-craft-detail')
+          ? Promise.resolve()
+          : waitForLightboxMediaTransition();
+
+        Promise.all([mediaDone, detailDone]).then(() => {
           craftLightbox.classList.remove('is-detail-closing');
           if (craftLightboxDetail) {
             craftLightboxDetail.hidden = true;
             craftLightboxDetail.setAttribute('aria-hidden', 'true');
           }
-          if (craftLightboxDetailLabel) craftLightboxDetailLabel.textContent = '';
+          if (craftLightboxDetailLabel) {
+            craftLightboxDetailLabel.textContent = '';
+            craftLightboxDetailLabel.className = 'craft-lightbox-detail-label';
+          }
           if (craftLightboxDetailCaption) craftLightboxDetailCaption.innerHTML = '';
-          craftLightbox.classList.remove('has-client-detail');
-          craftLightboxPendingDetail = null;
+          if (!craftLightbox.classList.contains('has-craft-detail')) {
+            craftLightbox.classList.remove('has-client-detail');
+            craftLightboxPendingDetail = null;
+          }
           resolve();
         });
       });
@@ -2541,9 +2688,16 @@
       craftLightbox.hidden = false;
       craftLightbox.setAttribute('aria-hidden', 'false');
       craftLightbox.classList.remove('is-active', 'is-closing', 'is-detail-closing');
-      craftLightbox.classList.toggle('has-client-detail', !!clientDetail);
+      craftLightbox.classList.remove('has-client-detail', 'has-craft-detail');
+      if (clientDetail?.layout === 'client') {
+        craftLightbox.classList.add('has-client-detail');
+      }
       craftLightbox.style.setProperty('--lightbox-detail-gap', `${LIGHTBOX_DETAIL_GAP}px`);
       document.body.classList.add('has-craft-lightbox');
+
+      if (clientDetail?.layout === 'craft') {
+        prepareCraftLightboxLayout(clientDetail);
+      }
 
       const thumbRect = sourceImg.getBoundingClientRect();
       const useMotion = !craftMotionQuery.matches;
@@ -2581,10 +2735,10 @@
       const visual = e.target.closest('.craft-gallery-visual, .clients-project-card-visual');
       const img = visual?.querySelector('img');
       if (!img) return;
-      const clientDetail = visual.classList.contains('clients-project-card-visual')
+      const detail = visual.classList.contains('clients-project-card-visual')
         ? getClientsProjectDetail(visual)
-        : null;
-      openCraftLightbox(img, clientDetail);
+        : getCraftGalleryDetail(visual);
+      openCraftLightbox(img, detail);
     }
 
     document.querySelector('.craft-gallery')?.addEventListener('click', handleEnlargeableVisualClick);
@@ -2600,6 +2754,15 @@
 
     window.addEventListener('resize', () => {
       if (!craftLightbox?.classList.contains('is-detail-open')) return;
+      if (craftLightbox.classList.contains('has-craft-detail')) {
+        craftLightbox.classList.add('is-detail-measuring');
+        requestAnimationFrame(() => {
+          fitCraftLightboxViewport();
+          craftLightbox.classList.remove('is-detail-measuring');
+        });
+        return;
+      }
+      if (!craftLightbox.classList.contains('has-client-detail')) return;
       craftLightbox.classList.add('is-detail-measuring');
       requestAnimationFrame(() => {
         measureCraftLightboxGroupShift();
