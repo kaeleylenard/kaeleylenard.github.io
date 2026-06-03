@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kaeley Lenard</title>
   <link rel="icon" href="assets/brand/kale.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/brand/kale.svg" as="image" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Stack+Sans+Notch:wght@200..700&display=swap" rel="stylesheet" />
@@ -324,8 +325,31 @@
       object-fit: contain;
       opacity: 0.92;
       transform-origin: center center;
-      animation: heroKaleIntroTilt 2.3s cubic-bezier(0.34, 1.15, 0.55, 1) 0s 1;
       transition: transform 0.4s cubic-bezier(0.34, 1.3, 0.64, 1);
+    }
+
+    body.is-loading .hero-kale img {
+      animation: heroKaleIntroTilt 2.3s cubic-bezier(0.34, 1.15, 0.55, 1) 0s 1 forwards;
+    }
+
+    body.is-loading .hero-landing-content,
+    body.is-loading .hero-noise,
+    body.is-loading .nav {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    body.is-loading .hero-landing-content.reveal {
+      transform: none;
+    }
+
+    body.is-loading {
+      overflow: hidden;
+    }
+
+    body:not(.is-loading) .nav {
+      transition: opacity 0.65s ease 0.05s, visibility 0.65s ease 0.05s;
     }
 
     .hero-kale:hover img {
@@ -333,8 +357,11 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-kale img {
+      body.is-loading .hero-kale img {
         animation: none;
+      }
+
+      .hero-kale img {
         transition-duration: 0.2s;
       }
     }
@@ -655,9 +682,31 @@
       opacity: 1;
     }
 
-    .craft-lightbox-image {
+    .craft-lightbox-stage {
       position: relative;
       z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      max-height: 90vh;
+    }
+
+    .craft-lightbox-media {
+      position: relative;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .craft-lightbox.has-client-detail .craft-lightbox-media {
+      transform: translate3d(var(--lightbox-shift-x, 0), var(--lightbox-shift-y, 0), 0);
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .craft-lightbox-image {
+      display: block;
       max-width: min(92vw, 1400px);
       max-height: 90vh;
       width: auto;
@@ -672,8 +721,99 @@
       user-select: none;
     }
 
+    .craft-lightbox-detail {
+      box-sizing: border-box;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0.4s;
+    }
+
+    .craft-lightbox.has-client-detail.is-detail-measuring .craft-lightbox-detail,
+    .craft-lightbox.has-client-detail.is-detail-open .craft-lightbox-detail {
+      visibility: visible;
+    }
+
+    .craft-lightbox.is-detail-open .craft-lightbox-detail {
+      opacity: 1;
+      pointer-events: auto;
+      transition:
+        opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+        visibility 0s;
+    }
+
+    .craft-lightbox.is-detail-closing .craft-lightbox-detail {
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0s,
+        visibility 0s linear 0.4s;
+    }
+
+    .craft-lightbox.is-detail-closing.has-client-detail .craft-lightbox-media {
+      transition-delay: 0.12s;
+    }
+
+    .craft-lightbox-detail .section-label {
+      margin-bottom: var(--section-label-gap);
+    }
+
+    .craft-lightbox-detail-caption {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--ink-soft);
+      line-height: 1.75;
+      max-width: 64ch;
+      margin: 0;
+    }
+
+    .craft-lightbox-detail-caption b {
+      font-weight: 500;
+    }
+
+    @media (min-width: 768px) {
+      .craft-lightbox.has-client-detail .craft-lightbox-detail {
+        position: absolute;
+        left: calc(100% + var(--lightbox-detail-gap, 32px));
+        top: 0;
+        width: min(280px, 28vw);
+        max-height: 90vh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .craft-lightbox-detail-caption {
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .craft-lightbox.has-client-detail .craft-lightbox-media {
+        flex-direction: column;
+        align-items: center;
+        gap: var(--lightbox-detail-gap, 32px);
+      }
+
+      .craft-lightbox.has-client-detail .craft-lightbox-detail {
+        width: min(92vw, 100%);
+        max-width: min(92vw, 1400px);
+        text-align: left;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .craft-lightbox-image {
+        transition: opacity 0.25s ease;
+      }
+
+      .craft-lightbox.has-client-detail .craft-lightbox-media {
+        transition: none;
+      }
+
+      .craft-lightbox-detail {
         transition: opacity 0.25s ease;
       }
 
@@ -714,6 +854,7 @@
 
     .clients-project-card-caption {
       margin: 0;
+      display: none;
     }
 
     .clients-intro b,
@@ -1550,7 +1691,7 @@
     }
   </style>
 </head>
-<body>
+<body class="is-loading">
 
   <!-- NAV -->
   <nav id="nav" class="nav nav--landing">
@@ -1581,10 +1722,10 @@
     <div class="hero-noise" aria-hidden="true"></div>
 
     <div class="hero-center">
-      <div class="hero-kale reveal" aria-hidden="true">
+      <div class="hero-kale" aria-hidden="true">
         <img src="assets/brand/kale.svg" alt="" width="1075" height="1677" decoding="async" />
       </div>
-      <h1 class="hero-tagline reveal reveal-delay-1">
+      <h1 class="hero-tagline hero-landing-content reveal reveal-delay-1">
         <span class="hero-tagline-inner">
           <span class="hero-tagline-split-first">i'm </span><span class="hero-tagline-kale-with-note">
             <span class="hero-tagline-frame">
@@ -1601,13 +1742,13 @@
           </span>
         </span>
       </h1>
-      <p class="hero-subtext reveal reveal-delay-2">
-        Documenting my life as a maker. <br />
+      <p class="hero-subtext hero-landing-content reveal reveal-delay-2">
+        Documenting my life as a maker! <br />
         Currently evolving Etsy's cross-platform design system.
       </p>
     </div>
 
-    <a href="#clients" class="hero-scroll reveal reveal-delay-3">
+    <a href="#clients" class="hero-scroll hero-landing-content reveal reveal-delay-3">
       Design with Kale
       <span class="hero-scroll-arrow" aria-hidden="true">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1956,7 +2097,15 @@
     hidden
   >
     <div class="craft-lightbox-backdrop"></div>
-    <img class="craft-lightbox-image" alt="" decoding="async" />
+    <div class="craft-lightbox-stage">
+      <div class="craft-lightbox-media">
+        <img class="craft-lightbox-image" alt="" decoding="async" />
+        <aside class="craft-lightbox-detail" hidden aria-hidden="true">
+          <p class="section-label craft-lightbox-detail-label"></p>
+          <div class="craft-lightbox-detail-caption"></div>
+        </aside>
+      </div>
+    </div>
   </div>
 
   <!-- ABOUT -->
@@ -2146,13 +2295,151 @@
     });
 
     const craftLightbox = document.getElementById('craft-lightbox');
+    const craftLightboxMedia = craftLightbox?.querySelector('.craft-lightbox-media');
     const craftLightboxImage = craftLightbox?.querySelector('.craft-lightbox-image');
+    const craftLightboxDetail = craftLightbox?.querySelector('.craft-lightbox-detail');
+    const craftLightboxDetailLabel = craftLightbox?.querySelector('.craft-lightbox-detail-label');
+    const craftLightboxDetailCaption = craftLightbox?.querySelector('.craft-lightbox-detail-caption');
     const craftMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const craftLightboxDetailMobileQuery = window.matchMedia('(max-width: 767px)');
+    const LIGHTBOX_DETAIL_GAP = 32;
+    const LIGHTBOX_MEDIA_MS = 480;
+    const LIGHTBOX_DETAIL_MS = 400;
+    const LIGHTBOX_DETAIL_DELAY_MS = 120;
     let craftLightboxSourceImg = null;
     let craftLightboxAnimating = false;
     let craftLightboxCloseTimer;
+    let craftLightboxPendingDetail = null;
+    let craftLightboxOpenSettled = false;
+
+    function getClientsProjectDetail(visual) {
+      const body = visual.closest('.clients-project-card')?.querySelector('.clients-project-card-body');
+      if (!body) return null;
+      const label = body.querySelector('.section-label');
+      const caption = body.querySelector('.clients-project-card-caption');
+      if (!label) return null;
+      return {
+        label: label.textContent.trim(),
+        captionHTML: caption?.innerHTML.trim() || '',
+      };
+    }
+
+    function resetCraftLightboxShift() {
+      craftLightbox?.style.setProperty('--lightbox-shift-x', '0px');
+      craftLightbox?.style.setProperty('--lightbox-shift-y', '0px');
+    }
+
+    function measureCraftLightboxGroupShift() {
+      if (!craftLightbox || !craftLightboxDetail || !craftLightboxImage) return;
+
+      if (craftLightboxDetailMobileQuery.matches) {
+        resetCraftLightboxShift();
+        return;
+      }
+
+      const detailWidth = craftLightboxDetail.offsetWidth;
+      const shiftX = -((detailWidth + LIGHTBOX_DETAIL_GAP) / 2);
+      craftLightbox.style.setProperty('--lightbox-shift-x', `${shiftX}px`);
+      craftLightbox.style.setProperty('--lightbox-shift-y', '0px');
+    }
+
+    function waitForLightboxMediaTransition() {
+      return new Promise((resolve) => {
+        if (!craftLightboxMedia || craftMotionQuery.matches) {
+          resolve();
+          return;
+        }
+
+        let settled = false;
+        const finish = () => {
+          if (settled) return;
+          settled = true;
+          craftLightboxMedia.removeEventListener('transitionend', onEnd);
+          clearTimeout(timer);
+          resolve();
+        };
+
+        const onEnd = (e) => {
+          if (e.target !== craftLightboxMedia || e.propertyName !== 'transform') return;
+          finish();
+        };
+
+        craftLightboxMedia.addEventListener('transitionend', onEnd);
+        const timer = setTimeout(finish, LIGHTBOX_MEDIA_MS + LIGHTBOX_DETAIL_DELAY_MS + 80);
+      });
+    }
+
+    function clearCraftLightboxDetail() {
+      if (!craftLightbox) return;
+      craftLightbox.classList.remove('is-detail-open', 'is-detail-measuring', 'is-detail-closing', 'has-client-detail');
+      resetCraftLightboxShift();
+      craftLightboxPendingDetail = null;
+      if (!craftLightboxDetail) return;
+      craftLightboxDetail.hidden = true;
+      craftLightboxDetail.setAttribute('aria-hidden', 'true');
+      if (craftLightboxDetailLabel) craftLightboxDetailLabel.textContent = '';
+      if (craftLightboxDetailCaption) craftLightboxDetailCaption.innerHTML = '';
+    }
+
+    function revealCraftLightboxDetail() {
+      if (!craftLightboxPendingDetail || !craftLightboxDetail || !craftLightboxDetailLabel || !craftLightboxDetailCaption) return;
+
+      craftLightboxDetailLabel.textContent = craftLightboxPendingDetail.label;
+      craftLightboxDetailCaption.innerHTML = craftLightboxPendingDetail.captionHTML;
+      craftLightboxDetail.hidden = false;
+      craftLightboxDetail.setAttribute('aria-hidden', 'false');
+      craftLightbox.classList.add('has-client-detail', 'is-detail-measuring');
+      craftLightbox.setAttribute('aria-label', 'Enlarged client project');
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          measureCraftLightboxGroupShift();
+          craftLightbox.classList.remove('is-detail-measuring');
+          craftLightbox.classList.add('is-detail-open');
+        });
+      });
+    }
+
+    function concealCraftLightboxDetail() {
+      return new Promise((resolve) => {
+        if (!craftLightbox?.classList.contains('is-detail-open')) {
+          resolve();
+          return;
+        }
+
+        craftLightbox.classList.add('is-detail-closing');
+        craftLightbox.classList.remove('is-detail-open');
+        resetCraftLightboxShift();
+
+        const detailDone = new Promise((r) => {
+          const ms = craftMotionQuery.matches ? 280 : LIGHTBOX_DETAIL_MS + 80;
+          setTimeout(r, ms);
+        });
+
+        Promise.all([waitForLightboxMediaTransition(), detailDone]).then(() => {
+          craftLightbox.classList.remove('is-detail-closing');
+          if (craftLightboxDetail) {
+            craftLightboxDetail.hidden = true;
+            craftLightboxDetail.setAttribute('aria-hidden', 'true');
+          }
+          if (craftLightboxDetailLabel) craftLightboxDetailLabel.textContent = '';
+          if (craftLightboxDetailCaption) craftLightboxDetailCaption.innerHTML = '';
+          craftLightbox.classList.remove('has-client-detail');
+          craftLightboxPendingDetail = null;
+          resolve();
+        });
+      });
+    }
+
+    function settleCraftLightboxOpen() {
+      if (craftLightboxOpenSettled) return;
+      craftLightboxOpenSettled = true;
+      craftLightboxAnimating = false;
+      revealCraftLightboxDetail();
+    }
 
     function craftLightboxThumbTransform(thumbRect) {
+      resetCraftLightboxShift();
       craftLightboxImage.style.transition = 'none';
       craftLightboxImage.style.transform = 'translate(0, 0) scale(1)';
       void craftLightboxImage.offsetWidth;
@@ -2170,7 +2457,9 @@
       if (!craftLightbox) return;
       craftLightbox.hidden = true;
       craftLightbox.setAttribute('aria-hidden', 'true');
+      craftLightbox.setAttribute('aria-label', 'Enlarged craft image');
       craftLightbox.classList.remove('is-closing');
+      clearCraftLightboxDetail();
       document.body.classList.remove('has-craft-lightbox');
       craftLightboxSourceImg = null;
       craftLightboxAnimating = false;
@@ -2182,9 +2471,7 @@
       }
     }
 
-    function closeCraftLightbox() {
-      if (!craftLightbox || craftLightbox.hidden || craftLightboxAnimating) return;
-
+    function closeCraftLightboxToThumb() {
       const useMotion = !craftMotionQuery.matches && craftLightboxSourceImg?.isConnected;
 
       craftLightbox.classList.remove('is-active');
@@ -2226,16 +2513,36 @@
       }, 650);
     }
 
-    function openCraftLightbox(sourceImg) {
+    function closeCraftLightbox() {
+      if (!craftLightbox || craftLightbox.hidden || craftLightboxAnimating) return;
+
+      if (craftLightbox.classList.contains('is-detail-open')) {
+        craftLightboxAnimating = true;
+        concealCraftLightboxDetail().then(() => {
+          craftLightboxAnimating = false;
+          closeCraftLightboxToThumb();
+        });
+        return;
+      }
+
+      closeCraftLightboxToThumb();
+    }
+
+    function openCraftLightbox(sourceImg, clientDetail) {
       if (!craftLightbox || !craftLightboxImage || craftLightboxAnimating) return;
 
+      clearCraftLightboxDetail();
+      craftLightboxOpenSettled = false;
+      craftLightboxPendingDetail = clientDetail || null;
       craftLightboxSourceImg = sourceImg;
       craftLightboxImage.src = sourceImg.currentSrc || sourceImg.src;
       craftLightboxImage.alt = sourceImg.alt;
 
       craftLightbox.hidden = false;
       craftLightbox.setAttribute('aria-hidden', 'false');
-      craftLightbox.classList.remove('is-active', 'is-closing');
+      craftLightbox.classList.remove('is-active', 'is-closing', 'is-detail-closing');
+      craftLightbox.classList.toggle('has-client-detail', !!clientDetail);
+      craftLightbox.style.setProperty('--lightbox-detail-gap', `${LIGHTBOX_DETAIL_GAP}px`);
       document.body.classList.add('has-craft-lightbox');
 
       const thumbRect = sourceImg.getBoundingClientRect();
@@ -2255,10 +2562,10 @@
             const onOpenEnd = (e) => {
               if (e.target !== craftLightboxImage || e.propertyName !== 'transform') return;
               craftLightboxImage.removeEventListener('transitionend', onOpenEnd);
-              craftLightboxAnimating = false;
+              settleCraftLightboxOpen();
             };
             craftLightboxImage.addEventListener('transitionend', onOpenEnd);
-            setTimeout(() => { craftLightboxAnimating = false; }, 650);
+            setTimeout(settleCraftLightboxOpen, 650);
           });
         });
       } else {
@@ -2266,6 +2573,7 @@
         craftLightboxImage.style.transform = '';
         craftLightboxImage.style.opacity = '1';
         craftLightbox.classList.add('is-active');
+        settleCraftLightboxOpen();
       }
     }
 
@@ -2273,7 +2581,10 @@
       const visual = e.target.closest('.craft-gallery-visual, .clients-project-card-visual');
       const img = visual?.querySelector('img');
       if (!img) return;
-      openCraftLightbox(img);
+      const clientDetail = visual.classList.contains('clients-project-card-visual')
+        ? getClientsProjectDetail(visual)
+        : null;
+      openCraftLightbox(img, clientDetail);
     }
 
     document.querySelector('.craft-gallery')?.addEventListener('click', handleEnlargeableVisualClick);
@@ -2286,6 +2597,15 @@
         closeCraftLightbox();
       }
     });
+
+    window.addEventListener('resize', () => {
+      if (!craftLightbox?.classList.contains('is-detail-open')) return;
+      craftLightbox.classList.add('is-detail-measuring');
+      requestAnimationFrame(() => {
+        measureCraftLightboxGroupShift();
+        craftLightbox.classList.remove('is-detail-measuring');
+      });
+    }, { passive: true });
 
     window.matchMedia('(max-width: 1024px)').addEventListener('change', () => {
       if (!navMenuIsCompact()) closeNavMenu();
@@ -2359,10 +2679,46 @@
       footerRevealObserver.observe(siteFooter);
     }
 
-    // Trigger hero reveals immediately
-    document.querySelectorAll('#hero .reveal').forEach(el => {
-      setTimeout(() => el.classList.add('visible'), 100);
-    });
+    // Kale load intro — animation completes, then landing elements appear
+    const KALE_LOAD_MS = 2300;
+    const kaleLoadImg = document.querySelector('.hero-kale img');
+    const heroLandingReveals = document.querySelectorAll('#hero .hero-landing-content.reveal');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function revealHeroLanding() {
+      document.body.classList.remove('is-loading');
+      heroLandingReveals.forEach((el, index) => {
+        setTimeout(() => el.classList.add('visible'), prefersReducedMotion ? 0 : 80 + index * 100);
+      });
+    }
+
+    function startKaleLoadIntro() {
+      if (!kaleLoadImg) {
+        revealHeroLanding();
+        return;
+      }
+
+      if (prefersReducedMotion) {
+        setTimeout(revealHeroLanding, 120);
+        return;
+      }
+
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        revealHeroLanding();
+      };
+
+      kaleLoadImg.addEventListener('animationend', finish, { once: true });
+      setTimeout(finish, KALE_LOAD_MS + 80);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', startKaleLoadIntro);
+    } else {
+      startKaleLoadIntro();
+    }
 
     // About: polaroid stack — click cycles front → mid → deep → front
     const polaroidStack = document.querySelector('.about-polaroid-stack');
