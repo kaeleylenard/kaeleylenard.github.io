@@ -259,11 +259,8 @@
     .nav-logo,
     .nav-links a,
     .hero-scroll,
-    .clients-header .section-label,
-    .craft-header .section-label,
-    .about-content > .section-label,
+    .section-intro .section-label,
     .site-footer-eyebrow,
-    .site-footer-linkedin-btn,
     .site-footer-brand {
       letter-spacing: 0.08em;
     }
@@ -271,9 +268,7 @@
     .nav-logo,
     .nav-links a,
     .hero-scroll,
-    .clients-header .section-label,
-    .craft-header .section-label,
-    .about-content > .section-label,
+    .section-intro .section-label,
     .site-footer-eyebrow {
       font-size: 14px;
       font-weight: 400;
@@ -347,7 +342,7 @@
       animation: heroKaleIntroTilt 2.3s cubic-bezier(0.34, 1.15, 0.55, 1) 0s 1 forwards;
     }
 
-    body.is-loading .hero-landing-content,
+    body.is-loading .hero-landing-content:not(.visible),
     body.is-loading .hero-noise,
     body.is-loading .nav {
       opacity: 0;
@@ -355,8 +350,15 @@
       pointer-events: none;
     }
 
-    body.is-loading .hero-landing-content.reveal {
+    body.is-loading .hero-landing-content.reveal:not(.visible) {
       transform: none;
+    }
+
+    body.is-loading .hero-landing-content.reveal.visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
     }
 
     body.is-loading {
@@ -602,8 +604,7 @@
       margin-bottom: var(--section-heading-gap);
     }
 
-    .clients-header .section-label,
-    .craft-header .section-label {
+    .section-intro .section-label {
       margin-bottom: var(--title-subtitle-gap);
     }
 
@@ -1428,15 +1429,14 @@
       margin-bottom: clamp(var(--space-3), 3vw, var(--space-4));
     }
 
-    /* Primary CTA — replace href when you have your LinkedIn message URL */
     .site-footer-linkedin-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-family: 'DM Sans', sans-serif;
-      font-size: 0.75rem;
+      font-size: 16px;
       font-weight: 600;
-      text-transform: uppercase;
+      letter-spacing: normal;
       color: var(--cream);
       background: var(--ink);
       border: 1px solid var(--ink);
@@ -1798,7 +1798,7 @@
       <div class="hero-kale" aria-hidden="true">
         <img src="assets/brand/kale.svg" alt="" width="1075" height="1677" decoding="async" />
       </div>
-      <h1 class="hero-tagline hero-landing-content reveal reveal-delay-1">
+      <h1 class="hero-tagline hero-landing-content reveal">
         <span class="hero-tagline-inner">
           <span class="hero-tagline-split-first">i'm </span><span class="hero-tagline-kale-with-note">
             <span class="hero-tagline-frame">
@@ -1815,13 +1815,13 @@
           </span>
         </span>
       </h1>
-      <p class="hero-subtext hero-landing-content reveal reveal-delay-2">
-        Documenting my life as a maker! <br />
+      <p class="hero-subtext hero-landing-content reveal">
+        Documenting my life as a maker. <br />
         Currently evolving Etsy's cross-platform design system.
       </p>
     </div>
 
-    <a href="#clients" class="hero-scroll hero-landing-content reveal reveal-delay-3">
+    <a href="#clients" class="hero-scroll hero-landing-content reveal">
       Design with Kale
       <span class="hero-scroll-arrow" aria-hidden="true">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1834,17 +1834,16 @@
 
   <!-- CLIENTS -->
   <section id="clients" aria-labelledby="clients-heading">
-    <header class="clients-header reveal">
-      <p class="section-label">Clients</p>
-      <h2 id="clients-heading" class="clients-section-heading">Designing for eCommerce</h2>
-      <p class="clients-intro">
-        I specialize in multi-sided marketplaces.
-      </p>
+    <header class="clients-header">
+      <div class="section-intro reveal">
+        <p class="section-label">Clients</p>
+        <h2 id="clients-heading" class="clients-section-heading">Designing for eCommerce</h2>
+      </div>
     </header>
 
     <div class="clients-roles">
 
-      <article class="clients-role clients-role--etsy reveal" aria-labelledby="role-a-heading">
+      <article class="clients-role clients-role--etsy" aria-labelledby="role-a-heading">
         <div class="clients-role-copy">
           <div class="clients-role-top">
             <a class="clients-role-logo" href="https://www.etsy.com" target="_blank" rel="noopener noreferrer" aria-label="Open Etsy in a new tab">
@@ -1864,7 +1863,7 @@
                 <img src="assets/clients/etsy/component-library.png" alt="A layout of alert, container, form, and navigation components Kaeley owns in the Collage Design System." width="1600" height="1200" decoding="async" />
               </div>
               <div class="clients-project-card-body">
-                <p class="section-label">Component Library Stabilization</p>
+                <p class="section-label">Component library stabilization</p>
                 <p class="clients-project-card-caption">
                   I'm rebuilding <b> alerts, containers, forms, and navigation </b> to meet elevated quality standards for component accessibility and composition.
                   Our new library consolidates two previously distinct Web and Native systems and provides variants for platform-specific nuances such as <b>iOS 26 Liquid Glass.</b>
@@ -1875,7 +1874,7 @@
                 <img src="assets/clients/etsy/universe-of-special.png" alt="The refreshed Etsy.com web footer. Text reads 'We're on a mission to keep commerce human.'" width="1600" height="1200" decoding="async" />
               </div>
               <div class="clients-project-card-body">
-                <p class="section-label">Universe of Special Brand Refresh</p>
+                <p class="section-label">Universe of Special brand refresh</p>
                 <p class="clients-project-card-caption">
                   Making Etsy more Etsy. While rebuilding components, I've shaped foundations for <b> color, typography, and spacing. </b>
                   I contributed to a rollout strategy that ensures support for both legacy and refresh modes.
@@ -1888,7 +1887,7 @@
                 <img src="assets/clients/etsy/item-perso.png" alt="Two personalization upload components used by buyers: a list view and a tile view.'" width="1600" height="1200" decoding="async" />
               </div>
               <div class="clients-project-card-body">
-                <p class="section-label">Buyer and Seller Cohesion</p>
+                <p class="section-label">Buyer and seller cohesion</p>
                 <p class="clients-project-card-caption">
                   Your friendly Office Hours facilitator. 
                   Every day (really!) I advise designers and engineers on shared principles, component usage, and brand expression in product contexts.
@@ -1900,7 +1899,7 @@
         </div>
       </article>
 
-      <article class="clients-role clients-role--mercari reveal reveal-delay-1" aria-labelledby="role-b-heading">
+      <article class="clients-role clients-role--mercari" aria-labelledby="role-b-heading">
         <div class="clients-role-copy">
           <div class="clients-role-top">
             <a class="clients-role-logo" href="https://www.mercari.com" target="_blank" rel="noopener noreferrer" aria-label="Open Mercari in a new tab">
@@ -1921,7 +1920,7 @@
                 <img src="assets/clients/mercari/modular-home.png" alt="Modular home feed with two interest communities. Each interest community features a Join CTA and a carousel of curated listings." width="1600" height="1200" decoding="async" />
               </div>
               <div class="clients-project-card-body">
-                <p class="section-label">Home Feed Communities</p>
+                <p class="section-label">Home feed communities</p>
                 <p class="clients-project-card-caption">Mercari's home page was once an endless feed of scrambled listings.
                   My modular design resulted in <b>65% user session growth</b> within joined interest communities.
                 </p>
@@ -1932,7 +1931,7 @@
                 <img src="assets/clients/mercari/seller-verification.png" alt="Web and mobile views of the INFORM Act completion workflow." width="1600" height="1200" decoding="async" />
               </div>
               <div class="clients-project-card-body">
-                <p class="section-label">Seller Vertification</p>
+                <p class="section-label">Seller vertification</p>
                 <p class="clients-project-card-caption">In compliance with the 2023 INFORM Act, I integrated a flow that boasted a <b>92.3% completion rate</b>
                   and averted $7.3M in fines.
                 </p>
@@ -1943,7 +1942,7 @@
                 <img src="assets/clients/mercari/design-system.png" alt="Conceptual typography map consisting of headings, titles, body text, and captions." width="1600" height="1200" decoding="async" />
               </div>
               <div class="clients-project-card-body">
-                <p class="section-label">Design Tokens</p>
+                <p class="section-label">Design tokens</p>
                 <p class="clients-project-card-caption">
                   I shifted my team to a <b>conceptual typography system,</b> improving designer comprehension through pattern recognition.
                   I also implemented Mercari's first <b>color tokens for dark mode.</b>
@@ -1954,7 +1953,7 @@
         </div>
       </article>
 
-      <article class="clients-role clients-role--cvs reveal reveal-delay-2" aria-labelledby="role-cvs-heading">
+      <article class="clients-role clients-role--cvs" aria-labelledby="role-cvs-heading">
         <div class="clients-role-copy">
           <div class="clients-role-top">
             <a class="clients-role-logo" href="https://www.aetnabetterhealth.com/index.html" target="_blank" rel="noopener noreferrer" aria-label="Open Aetna Better Health in a new tab">
@@ -1978,182 +1977,184 @@
 
   <!-- CRAFT -->
   <section id="craft" aria-labelledby="craft-heading">
-    <header class="craft-header reveal">
-      <p class="section-label">Craft</p>
-      <h2 id="craft-heading" class="craft-section-heading">Stickers, prints, lì xì, etc.</h2>
-      <p class="craft-intro">
-        I love a good visual design side quest. No AI here, ever.
-      </p>
+    <header class="craft-header">
+      <div class="section-intro reveal">
+        <p class="section-label">Craft</p>
+        <h2 id="craft-heading" class="craft-section-heading">Stickers, prints, lì xì, etc.</h2>
+        <p class="craft-intro">
+          I love a good visual design side quest. No AI here, ever.
+        </p>
+      </div>
     </header>
 
     <ul class="craft-gallery" role="list" aria-label="Craft projects">
-      <li class="craft-gallery-item reveal">
+      <li class="craft-gallery-item">
         <article>
           <div class="craft-gallery-visual">
             <img src="assets/craft/2026-ux-ai-design-systems-onsite.png" alt="Claude mascot in a game cartridge. Text reads 'Besties.'" width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">UX AI & Design Systems Onsite • 2026</p>
+            <p class="craft-gallery-title">UX AI & Design Systems Onsite (2026)</p>
           </div>
         </article>
       </li>
-      <li class="craft-gallery-item reveal reveal-delay-1">
+      <li class="craft-gallery-item">
         <article>
           <div class="craft-gallery-visual">
             <img src="assets/craft/2026-lucky-year-of-the-horse.png" alt="Red and gold envelope featuring a horse holding a coin. Text reads 'Lucky 2026' and the Chinese character for happiness." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Lucky Year of the Horse • 2026</p>
+            <p class="craft-gallery-title">Lucky Year of the Horse (2026)</p>
           </div>
         </article>
       </li>
-      <li class="craft-gallery-item reveal reveal-delay-2">
+      <li class="craft-gallery-item">
         <article>
           <div class="craft-gallery-visual">
             <img src="assets/craft/2026-grip-guide.png" alt="9 colorful and smiling rock climbing holds." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Climbing Grip Guide • 2026</p>
+            <p class="craft-gallery-title">Climbing Grip Guide (2026)</p>
           </div>
         </article>
       </li>
-      <li class="craft-gallery-item reveal reveal-delay-3">
+      <li class="craft-gallery-item">
         <article>
           <div class="craft-gallery-visual">
             <img src="assets/craft/2026-li-xi-for-friends.png" alt="Red and gold envelope featuring a Rayquaza Pokémon in a party hat. Text reads 'Happy birthday Sean.'" width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Friendship Envelopes • 2026</p>
+            <p class="craft-gallery-title">Friendship Envelopes (2026)</p>
           </div>
         </article>
       </li>
-      <li class="craft-gallery-item reveal">
+      <li class="craft-gallery-item">
         <article>
           <div class="craft-gallery-visual">
             <img src="assets/craft/2025-hot-pot-night.png" alt="A smiling set of beef slices, a shiitake mushroom, a Yakult bottle, and a bok choy. Text reads 'Hot Pot.'" width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Hot Pot Invitation • 2025</p>
+            <p class="craft-gallery-title">Hot Pot Invitation (2025)</p>
           </div>
         </article>
       </li>
-      <li class="craft-gallery-item reveal reveal-delay-1">
+      <li class="craft-gallery-item">
         <article>
           <div class="craft-gallery-visual">
             <img src="assets/craft/2025-etsy-design-conference.png" alt="Mix & Mingle icebreaker postcard with slots for three names" width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Etsy Design Conference • 2025</p>
+            <p class="craft-gallery-title">Etsy Design Conference (2025)</p>
           </div>
         </article>
       </li>
-      <li class="craft-gallery-item reveal reveal-delay-1">
+      <li class="craft-gallery-item">
         <article>
           <div class="craft-gallery-visual">
             <img src="assets/craft/2025-design-is-fun.png" alt="A smiling creature in a MS Paint window. Text reads 'Design is fun!'" width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Design is Fun • 2025</p>
+            <p class="craft-gallery-title">Design is Fun (2025)</p>
           </div>
         </article>
       </li>
-      <li class="craft-gallery-item reveal reveal-delay-2">
+      <li class="craft-gallery-item">
         <article>
           <div class="craft-gallery-visual">
             <img src="assets/craft/2025-scarlet-violet-tcg-dividers.png" alt="Deck of 18 multicolored trading cards, each representing a set of Pokémon cards." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Scarlet and Violet TCG Dividers • 2025</p>
+            <p class="craft-gallery-title">Scarlet and Violet TCG Dividers (2025)</p>
           </div>
         </article>
       </li>
-      <li class="craft-gallery-item reveal reveal-delay-1">
+      <li class="craft-gallery-item">
         <article>
           <div class="craft-gallery-visual">
             <img src="assets/craft/2025-corgi-lychee-snack.png" alt="A corgi peeking out of a Pocky snack box. Text reads 'Lychee'." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Lychee Snack • 2025</p>
+            <p class="craft-gallery-title">Lychee Snack (2025)</p>
           </div>
         </article>
       </li>
-      <li class="craft-gallery-item reveal">
+      <li class="craft-gallery-item">
         <article>
           <div class="craft-gallery-visual">
             <img src="assets/craft/2025-trinkets-v1.png" alt="A smiling cat on a field of flowers, an axolotl in a bouquet, a Pikmin in a gashapon capsule, a Smiski figure in a Tamagotchi, and a Miffy bunny juice box." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Trinkets v1 • 2025</p>
+            <p class="craft-gallery-title">Trinkets Vol 1 (2025)</p>
           </div>
         </article>
       </li>
-      <li class="craft-gallery-item reveal reveal-delay-3">
+      <li class="craft-gallery-item">
         <article>
           <div class="craft-gallery-visual">
             <img src="assets/craft/2025-housewarming.png" alt="Retro style design with a smiley house illustration. Text reads 'This house is warmed' and 'Thank you for celebrating with us.'" width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Housewarming Welcome • 2025</p>
+            <p class="craft-gallery-title">Housewarming Welcome (2025)</p>
           </div>
         </article>
       </li>
-      <li class="craft-gallery-item reveal reveal-delay-2">
+      <li class="craft-gallery-item">
         <article>
           <div class="craft-gallery-visual">
             <img src="assets/craft/2025-etsy-product-org.png" alt="Black and white line art design. Text reads 'Crafting the future of commerce' and 'Product at Etsy.'" width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Etsy Product Org • 2025</p>
+            <p class="craft-gallery-title">Etsy Product Org (2025)</p>
           </div>
         </article>
       </li>
-      <li class="craft-gallery-item reveal reveal-delay-3">
+      <li class="craft-gallery-item">
         <article>
           <div class="craft-gallery-visual">
             <img src="assets/craft/2025-etsy-year-of-the-snake.png" alt="Red and gold envelopes featuring designs of a traditional string of firecrackers, a cartoonish snake, and drawing pencils with clouds." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Etsy Year of the Snake • 2025</p>
+            <p class="craft-gallery-title">Etsy Year of the Snake (2025)</p>
           </div>
         </article>
       </li>
-      <li class="craft-gallery-item reveal">
+      <li class="craft-gallery-item">
         <article>
           <div class="craft-gallery-visual">
             <img src="assets/craft/2024-sea-creatures.png" alt="A blue whale, a yellow octopus, a green jellyfish, and a pink snail in a cute illustration style." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Marine Sticker Pack • 2024</p>
+            <p class="craft-gallery-title">Marine Sticker Pack (2024)</p>
           </div>
         </article>
       </li>
-      <li class="craft-gallery-item reveal reveal-delay-1">
+      <li class="craft-gallery-item">
         <article>
           <div class="craft-gallery-visual">
             <img src="assets/craft/2024-mercari-year-of-the-dragon.png" alt="Red and gold envelopes featuring designs of a citrus fruit, a diamond pattern, and a cartoonish dragon." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Mercari Year of the Dragon • 2024</p>
+            <p class="craft-gallery-title">Mercari Year of the Dragon (2024)</p>
           </div>
         </article>
       </li>
-      <li class="craft-gallery-item reveal reveal-delay-2">
+      <li class="craft-gallery-item">
         <article>
           <div class="craft-gallery-visual">
             <img src="assets/craft/2023-mercari-halloween.png" alt="A Halloween candy pile, a bubbling cauldron, and a cartoonish trick-or-treater." width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Mercari Halloween • 2023</p>
+            <p class="craft-gallery-title">Mercari Halloween (2023)</p>
           </div>
         </article>
       </li>
-      <li class="craft-gallery-item reveal reveal-delay-3">
+      <li class="craft-gallery-item">
         <article>
           <div class="craft-gallery-visual">
             <img src="assets/craft/2023-mercari-us-offsite.png" alt="Purple stamp with blue waves. Text reads 'Coastal Connections' and '2023 US Offsite.' "and width="2400" height="2400" decoding="async" />
           </div>
           <div class="craft-gallery-caption">
-            <p class="craft-gallery-title">Mercari US Offsite • 2023</p>
+            <p class="craft-gallery-title">Mercari US Offsite (2023)</p>
           </div>
         </article>
       </li>
@@ -2184,7 +2185,7 @@
   <section id="about">
     <div class="about-grid">
 
-      <div class="about-image-wrap reveal">
+      <div class="about-image-wrap">
         <div
           class="about-polaroid-stack"
           data-stack-index="0"
@@ -2211,15 +2212,17 @@
       </div>
 
       <div class="about-content">
-        <p class="section-label reveal">About</p>
-        <h2 class="section-heading reveal reveal-delay-1">The fun facts</h2>
+        <div class="section-intro reveal">
+          <p class="section-label">About</p>
+          <h2 class="section-heading">The fun facts</h2>
+        </div>
 
-        <div class="about-body reveal reveal-delay-2">
+        <div class="about-body">
           <p>
             My <b>earliest design memory</b> is messing around with WordArt on Microsoft Publisher 2003.
 
             Other transformative events that sparked my interest in design include:
-            surfing the web on an eInk Kindle;
+            surfing the web on an eInk Kindle (yes, in black and white);
             watching the world update from iOS 6 to iOS 7;
             tweaking the HTML on my Tumblr blog; 
             and imagining new phone screen layouts in my sketchbook way before I knew that the discipline of interaction design existed.
@@ -2230,10 +2233,10 @@
           <p>
             Ask me about my latest Cricut endeavors, top roping at my local climbing gym (better than bouldering IMO), reading memoirs, slicing fruit for Lychee (my pomchi), and snapping pics on disposable cameras.
           </p>
-          <p>I'm back in <b>Southern California</b> after a postgrad stint in the Bay Area. You can also find me in <b>Brooklyn</b> on the occasional work trip.</p>
+          <p>I'm back in <b>Southern California</b> after a postgrad stint in the Bay Area. You can also occasionally find me in <b>Brooklyn</b> at Etsy HQ.</p>
         </div>
 
-        <div class="about-favorites reveal reveal-delay-3">
+        <div class="about-favorites">
           <p class="about-favorites-label">Current favorites</p>
           <ul class="about-favorites-grid">
             <li class="about-favorite">
@@ -2264,14 +2267,15 @@
 
   <footer id="contact" class="site-footer">
     <div class="site-footer-inner">
-      <div class="site-footer-editorial reveal">
-        <p class="site-footer-eyebrow">Contact</p>
-        <h2 class="site-footer-heading">To be continued</h2>
-        <p class="site-footer-lede">
+      <div class="site-footer-editorial">
+        <div class="section-intro reveal">
+          <p class="site-footer-eyebrow">Contact</p>
+          <h2 class="site-footer-heading">To be continued</h2>
+        </div>
+        <p class="site-footer-lede reveal reveal-delay-1">
           LinkedIn messages are preferred.<br />
-          Cold emails to my personal inbox spook me 👻
+          Cold emails to my personal inbox are spooky.
         </p>
-        <!-- TODO: set href to your LinkedIn message URL -->
         <a class="site-footer-linkedin-btn" id="linkedin-message-link" href="https://www.linkedin.com/in/kaeleylenard/" target="_blank" rel="noopener noreferrer">Message me on LinkedIn</a>
       </div>
 
@@ -2815,54 +2819,98 @@
       }
     });
 
-    // Scroll reveal
-    const revealEls = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
+    // Scroll reveal — section intros only (eyebrow, heading, description)
+    const heroIntroReveals = document.querySelectorAll('#hero .hero-landing-content.reveal');
 
-    revealEls.forEach(el => observer.observe(el));
+    function observeSectionIntro(container, { threshold = 0.12, rootMargin } = {}) {
+      const targets = container.querySelectorAll('.reveal');
+      if (!targets.length) return;
 
-    // Footer: reveal all blocks once the section enters view (meta row is easy to miss at 12% threshold on narrow screens)
-    const siteFooter = document.querySelector('.site-footer');
-    if (siteFooter) {
-      const footerRevealObserver = new IntersectionObserver(
+      const observer = new IntersectionObserver(
         ([entry]) => {
           if (!entry.isIntersecting) return;
-          siteFooter.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
-          footerRevealObserver.disconnect();
+          targets.forEach((el) => el.classList.add('visible'));
+          observer.disconnect();
         },
-        { threshold: 0, rootMargin: '0px 0px 48px 0px' }
+        { threshold, ...(rootMargin ? { rootMargin } : {}) }
       );
-      footerRevealObserver.observe(siteFooter);
+      observer.observe(container);
+    }
+
+    const clientsHeader = document.querySelector('.clients-header');
+    if (clientsHeader) observeSectionIntro(clientsHeader);
+
+    const craftHeader = document.querySelector('.craft-header');
+    if (craftHeader) observeSectionIntro(craftHeader);
+
+    const aboutContent = document.querySelector('.about-content');
+    if (aboutContent) observeSectionIntro(aboutContent);
+
+    const footerEditorial = document.querySelector('.site-footer-editorial');
+    if (footerEditorial) {
+      observeSectionIntro(footerEditorial, { threshold: 0, rootMargin: '0px 0px 48px 0px' });
     }
 
     // Kale load intro — animation completes, then landing elements appear
     const KALE_LOAD_MS = 2300;
     const kaleLoadImg = document.querySelector('.hero-kale img');
-    const heroLandingReveals = document.querySelectorAll('#hero .hero-landing-content.reveal');
+    const heroTagline = document.querySelector('.hero-tagline');
+    const heroSubtext = document.querySelector('.hero-subtext');
+    const heroScroll = document.querySelector('.hero-scroll');
+    const HERO_INTRO_STEP_MS = 420;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    function revealHeroLanding() {
-      document.body.classList.remove('is-loading');
-      heroLandingReveals.forEach((el, index) => {
-        setTimeout(() => el.classList.add('visible'), prefersReducedMotion ? 0 : 80 + index * 100);
-      });
+    function resetHeroIntroReveals() {
+      heroIntroReveals.forEach((el) => el.classList.remove('visible'));
     }
 
-    function startKaleLoadIntro() {
+    function isHeroInView() {
+      const hero = document.getElementById('hero');
+      if (!hero) return true;
+      const rect = hero.getBoundingClientRect();
+      return rect.bottom > 0 && rect.top < window.innerHeight;
+    }
+
+    function finishHeroIntro() {
+      document.body.classList.remove('is-loading');
+      syncNavLayout();
+      heroScroll?.classList.add('visible');
+    }
+
+    function revealAllHeroLanding() {
+      heroTagline?.classList.add('visible');
+      heroSubtext?.classList.add('visible');
+      finishHeroIntro();
+    }
+
+    function revealHeroLandingSequence() {
+      resetHeroIntroReveals();
+
+      if (prefersReducedMotion) {
+        revealAllHeroLanding();
+        return;
+      }
+
+      setTimeout(() => heroTagline?.classList.add('visible'), 0);
+      setTimeout(() => heroSubtext?.classList.add('visible'), HERO_INTRO_STEP_MS);
+      setTimeout(finishHeroIntro, HERO_INTRO_STEP_MS * 2);
+    }
+
+    function runKaleLoadIntro() {
+      resetHeroIntroReveals();
+
+      if (!isHeroInView()) {
+        revealAllHeroLanding();
+        return;
+      }
+
       if (!kaleLoadImg) {
-        revealHeroLanding();
+        revealHeroLandingSequence();
         return;
       }
 
       if (prefersReducedMotion) {
-        setTimeout(revealHeroLanding, 120);
+        setTimeout(revealAllHeroLanding, 120);
         return;
       }
 
@@ -2870,11 +2918,17 @@
       const finish = () => {
         if (done) return;
         done = true;
-        revealHeroLanding();
+        revealHeroLandingSequence();
       };
 
       kaleLoadImg.addEventListener('animationend', finish, { once: true });
       setTimeout(finish, KALE_LOAD_MS + 80);
+    }
+
+    function startKaleLoadIntro() {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(runKaleLoadIntro);
+      });
     }
 
     if (document.readyState === 'loading') {
