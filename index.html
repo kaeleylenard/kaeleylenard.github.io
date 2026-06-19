@@ -65,7 +65,7 @@
     body {
       font-family: 'DM Sans', sans-serif;
       background-color: var(--cream);
-      color: var(--ink);
+      color: var(--ink-soft);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
@@ -222,7 +222,7 @@
     }
 
     .nav-menu-toggle:hover {
-      color: var(--ink);
+      color: var(--ink-soft);
       background: color-mix(in srgb, var(--ink) 6%, transparent);
     }
 
@@ -260,19 +260,9 @@
     .nav-links a,
     .hero-scroll,
     .section-intro .section-label,
-    .site-footer-eyebrow,
-    .site-footer-brand {
-      letter-spacing: 0.08em;
-    }
-
-    .nav-logo,
-    .nav-links a,
-    .hero-scroll,
-    .section-intro .section-label,
     .site-footer-eyebrow {
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 400;
-      text-transform: uppercase;
       color: var(--ink-soft);
       text-decoration: none;
       transition: color 0.2s;
@@ -281,7 +271,7 @@
     .nav-logo:hover,
     .nav-links a:hover,
     .hero-scroll:hover {
-      color: var(--ink);
+      color: var(--ink-soft);
     }
 
     /* ── HERO ─────────────────────────────────────── */
@@ -581,16 +571,14 @@
     .section-label {
       font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink);
+      color: var(--ink-soft);
       margin-bottom: var(--section-label-gap);
     }
 
     .section-heading {
       font-family: 'Stack Sans Notch', sans-serif;
       font-weight: 700;
-      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-size: 48px;
       line-height: 1.08;
       letter-spacing: -0.02em;
       color: var(--ink);
@@ -761,7 +749,6 @@
     .craft-lightbox.has-craft-detail .craft-lightbox-detail-label {
       display: block;
       text-align: center;
-      text-transform: none;
       max-width: 100%;
       overflow-wrap: break-word;
       hyphens: auto;
@@ -827,7 +814,6 @@
 
     .craft-lightbox.has-client-detail .craft-lightbox-detail-label {
       display: block;
-      text-transform: none;
       margin: 0 0 var(--section-label-gap);
       max-width: 100%;
       overflow-wrap: break-word;
@@ -913,8 +899,6 @@
       overflow-wrap: break-word;
       hyphens: auto;
       text-wrap: balance;
-      letter-spacing: normal;
-      text-transform: none;
     }
 
     .clients-intro,
@@ -1049,9 +1033,7 @@
     .clients-gallery-placeholder {
       font-size: clamp(0.5625rem, 0.5rem + 0.2vw, 0.6875rem);
       font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
+      color: var(--ink-soft);
       text-align: center;
       padding: var(--space-1);
       line-height: 1.35;
@@ -1126,7 +1108,7 @@
       font-size: 12px;
       font-weight: 400;
       letter-spacing: 0.1em;
-      color: var(--ink-muted);
+      color: var(--ink-soft);
     }
 
     /* ── ABOUT ────────────────────────────────────── */
@@ -1338,11 +1320,9 @@
     }
 
     .about-favorites-label {
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--ink-soft);
       margin-bottom: var(--section-intro-gap);
     }
 
@@ -1397,7 +1377,7 @@
     /* ── CONTACT / FOOTER (editorial) ─────────────── */
     .site-footer {
       position: relative;
-      color: var(--ink);
+      color: var(--ink-soft);
       padding: clamp(var(--space-9), 11vw, var(--space-18)) var(--page-inline) max(clamp(var(--space-5), 6vw, var(--space-7)), env(safe-area-inset-bottom, 0px));
     }
 
@@ -1479,16 +1459,15 @@
     }
 
     .site-footer-brand {
-      font-size: 0.8125rem;
+      font-size: 14px;
       font-weight: 400;
-      text-transform: uppercase;
-      color: var(--ink-muted);
+      color: var(--ink-soft);
       text-decoration: none;
       transition: color 0.2s;
     }
 
     .site-footer-brand:hover {
-      color: var(--ink);
+      color: var(--ink-soft);
     }
 
     /* ── FADE-IN ANIMATION ────────────────────────── */
@@ -1613,9 +1592,7 @@
         min-width: min(220px, calc(100vw - 2 * var(--page-inline)));
         padding: var(--space-1) 0;
         border-radius: clamp(var(--space-2), 1.2vw, var(--space-2));
-        background: color-mix(in srgb, var(--cream) 88%, transparent);
-        backdrop-filter: blur(22px) saturate(160%);
-        -webkit-backdrop-filter: blur(22px) saturate(160%);
+        background: var(--cream);
         border: 1px solid var(--border);
         box-shadow: 0 16px 40px rgba(26, 24, 20, 0.1);
         opacity: 0;
@@ -1822,7 +1799,6 @@
     </div>
 
     <a href="#clients" class="hero-scroll hero-landing-content reveal">
-      Design with Kale
       <span class="hero-scroll-arrow" aria-hidden="true">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1836,7 +1812,7 @@
   <section id="clients" aria-labelledby="clients-heading">
     <header class="clients-header">
       <div class="section-intro reveal">
-        <p class="section-label">Clients</p>
+        <!-- <p class="section-label">Clients</p> -->
         <h2 id="clients-heading" class="clients-section-heading">Designing for eCommerce</h2>
       </div>
     </header>
@@ -1890,7 +1866,7 @@
                 <p class="section-label">Buyer and seller cohesion</p>
                 <p class="clients-project-card-caption">
                   Your friendly Office Hours facilitator. 
-                  Every day (really!) I advise designers and engineers on shared principles, component usage, and brand expression in product contexts.
+                  Every day (really!) I advise designers, engineers, and product managers on shared principles, component usage, and brand expression in product contexts.
                   I've been partnering most frequently with <b> Item Personalization, Search, Checkout, and Shop Manager </b> surfaces.
                 </p>
               </div>
@@ -1911,8 +1887,7 @@
             </div>
           </div>
           <p class="clients-role-blurb">
-            The largest mobile marketplace in Japan, expanding to the US in 2014. <br />
-            I embraced the startup spirit with both quick wins and longer system initiatives.
+            The largest mobile marketplace and first unicorn startup in Japan, expanding to the US in 2014.
           </p>
           <div class="clients-role-projects" role="group" aria-label="Mercari — notable projects">
             <article class="clients-project-card">
@@ -1967,7 +1942,7 @@
           <p class="clients-role-blurb">
             A moment for my first design gig.
             Here I was introduced to design systems, pulling components out of the box to craft Aetna Better Health Medicaid sites for 16 US states.
-            I shipped a <b>responsive hero image dropdown component</b> for these landing pages.
+            I identified a need for a <b>responsive hero image dropdown component</b> and ultimately shipped one.
           </p>
         </div>
       </article>
@@ -1979,7 +1954,7 @@
   <section id="craft" aria-labelledby="craft-heading">
     <header class="craft-header">
       <div class="section-intro reveal">
-        <p class="section-label">Craft</p>
+        <!-- <p class="section-label">Craft</p> -->
         <h2 id="craft-heading" class="craft-section-heading">Stickers, prints, lì xì, etc.</h2>
         <p class="craft-intro">
           I love a good visual design side quest. No AI here, ever.
@@ -2213,7 +2188,7 @@
 
       <div class="about-content">
         <div class="section-intro reveal">
-          <p class="section-label">About</p>
+          <!-- <p class="section-label">About</p> -->
           <h2 class="section-heading">The fun facts</h2>
         </div>
 
@@ -2269,7 +2244,7 @@
     <div class="site-footer-inner">
       <div class="site-footer-editorial">
         <div class="section-intro reveal">
-          <p class="site-footer-eyebrow">Contact</p>
+          <!-- <p class="site-footer-eyebrow">Contact</p> -->
           <h2 class="site-footer-heading">To be continued</h2>
         </div>
         <p class="site-footer-lede reveal reveal-delay-1">
@@ -2280,8 +2255,8 @@
       </div>
 
       <div class="site-footer-meta">
-        <span class="site-footer-brand">&copy; 2026 Kaeley Lenard</span>
-        <span class="site-footer-brand">(˶˃ ᵕ ˂˶) .ᐟ.ᐟ</span>
+        <!-- <span class="site-footer-brand">&copy; 2026 Kaeley Lenard</span> -->
+        <span class="site-footer-brand">(˶˃ ᵕ ˂˶) .ᐟ.ᐟ — kale, 2026</span>
       </div>
     </div>
   </footer>
