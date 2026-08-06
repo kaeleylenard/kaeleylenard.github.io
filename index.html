@@ -54,6 +54,12 @@
       --white: #ffffff;
       --border: rgba(26, 24, 20, 0.1);
       --section-divider: 1px solid var(--border);
+      --glass-inset:
+        0 1px 0 rgba(255, 255, 255, 0.65) inset,
+        0 -1px 0 rgba(26, 24, 20, 0.04) inset;
+      --glass-elevation:
+        0 8px 32px rgba(26, 24, 20, 0.07),
+        var(--glass-inset);
     }
 
     html {
@@ -118,10 +124,7 @@
       backdrop-filter: blur(28px) saturate(200%);
       -webkit-backdrop-filter: blur(28px) saturate(200%);
       border: 1px solid rgba(255, 255, 255, 0.55);
-      box-shadow:
-        0 8px 32px rgba(26, 24, 20, 0.07),
-        0 1px 0 rgba(255, 255, 255, 0.65) inset,
-        0 -1px 0 rgba(26, 24, 20, 0.04) inset;
+      box-shadow: var(--glass-elevation);
       transition:
         border-radius 0.55s cubic-bezier(0.32, 0.72, 0, 1),
         padding 0.55s cubic-bezier(0.32, 0.72, 0, 1),
@@ -269,8 +272,7 @@
     }
 
     .nav-logo:hover,
-    .nav-links a:hover,
-    .hero-scroll:hover {
+    .nav-links a:hover {
       color: var(--ink-soft);
     }
 
@@ -505,41 +507,58 @@
 
     .hero-scroll {
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: var(--space-2);
       flex-shrink: 0;
       align-self: center;
       margin-top: var(--space-6);
+      width: var(--space-6);
+      height: var(--space-6);
+      border-radius: 50%;
+      background: linear-gradient(
+        145deg,
+        color-mix(in srgb, white 42%, transparent) 0%,
+        color-mix(in srgb, white 12%, transparent) 45%,
+        color-mix(in srgb, var(--cream) 28%, transparent) 100%
+      );
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      /* Small circles need a denser, wider drop than the nav pill to read at the same elevation */
+      box-shadow:
+        0 4px 12px rgba(26, 24, 20, 0.08),
+        0 10px 36px rgba(26, 24, 20, 0.11),
+        var(--glass-inset);
+      transition:
+        color 0.2s,
+        background 0.2s,
+        border-color 0.2s;
+    }
+
+    .hero-scroll:hover {
+      background: linear-gradient(
+        145deg,
+        color-mix(in srgb, white 52%, transparent) 0%,
+        color-mix(in srgb, white 18%, transparent) 45%,
+        color-mix(in srgb, var(--cream) 36%, transparent) 100%
+      );
+    }
+
+    .hero-scroll:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
     }
 
     .hero-scroll-arrow {
       display: flex;
       line-height: 0;
-      animation: heroScrollArrowPulse 1.75s ease-in-out infinite;
     }
 
     .hero-scroll-arrow svg {
       display: block;
     }
 
-    @keyframes heroScrollArrowPulse {
-      0%, 100% {
-        transform: translateY(0);
-        opacity: 0.65;
-      }
-      50% {
-        transform: translateY(6px);
-        opacity: 1;
-      }
-    }
-
     @media (prefers-reduced-motion: reduce) {
-      .hero-scroll-arrow {
-        animation: none;
-      }
-
       .nav,
       .nav-shell,
       .nav-logo {
@@ -722,6 +741,14 @@
       display: none;
     }
 
+    .craft-lightbox-picture {
+      position: relative;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .craft-lightbox-image {
       display: block;
       max-width: min(92vw, 1400px);
@@ -736,6 +763,23 @@
         opacity 0.35s ease;
       pointer-events: none;
       user-select: none;
+    }
+
+    .craft-lightbox-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: clamp(var(--space-0), 0.4vw, var(--space-1));
+      opacity: 0;
+      pointer-events: none;
+      user-select: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .craft-lightbox-video.is-visible {
+      opacity: 1;
     }
 
     .craft-lightbox-detail {
@@ -976,7 +1020,8 @@
       cursor: zoom-in;
     }
 
-    .clients-project-card-visual img {
+    .clients-project-card-visual img,
+    .clients-project-card-visual video {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -987,15 +1032,34 @@
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .clients-project-card:hover .clients-project-card-visual img {
+    .clients-project-card-visual video {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition:
+        opacity 0.28s ease,
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .clients-project-card-visual.is-video-playing video {
+      opacity: 1;
+    }
+
+    .clients-project-card:hover .clients-project-card-visual img,
+    .clients-project-card:hover .clients-project-card-visual video {
       transform: scale(1.04);
     }
 
     @media (prefers-reduced-motion: reduce) {
       .craft-gallery-visual:hover img,
-      .clients-project-card:hover .clients-project-card-visual img {
+      .clients-project-card:hover .clients-project-card-visual img,
+      .clients-project-card:hover .clients-project-card-visual video {
         transform: none;
         transition: none;
+      }
+
+      .clients-project-card-visual video {
+        transition: opacity 0.2s ease;
       }
     }
 
@@ -1764,9 +1828,9 @@
       </p>
     </div>
 
-    <a href="#clients" class="hero-scroll hero-landing-content reveal">
+    <a href="#clients" class="hero-scroll hero-landing-content reveal" aria-label="Scroll to clients">
       <span class="hero-scroll-arrow" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </span>
@@ -1801,19 +1865,26 @@
           </p>
           <div class="clients-role-projects" role="group" aria-label="Etsy — notable projects">
             <article class="clients-project-card">
-              <div class="clients-project-card-visual">
+              <div class="clients-project-card-visual" data-project-video="assets/clients/etsy/component-library.mp4">
                 <img src="assets/clients/etsy/component-library.png" alt="A layout of alert, container, form, and navigation components Kaeley owns in the Collage Design System." width="1600" height="1200" decoding="async" />
+                <video muted playsinline preload="metadata" aria-hidden="true">
+                  <source src="assets/clients/etsy/component-library.mp4" type="video/mp4" />
+                </video>
               </div>
               <div class="clients-project-card-body">
                 <p class="section-label">Component library stabilization</p>
                 <p class="clients-project-card-caption">
                   I'm rebuilding <b> alerts, containers, forms, and navigation </b> to meet elevated quality standards for component accessibility and composition.
                   Our new library consolidates two previously distinct Web and Native systems and provides variants for platform-specific nuances such as <b>iOS 26 Liquid Glass.</b>
+                </p>
               </div>
             </article>
             <article class="clients-project-card">
-              <div class="clients-project-card-visual">
+              <div class="clients-project-card-visual" data-project-video="assets/clients/etsy/universe-of-special.mp4">
                 <img src="assets/clients/etsy/universe-of-special.png" alt="The refreshed Etsy.com web footer. Text reads 'We're on a mission to keep commerce human.'" width="1600" height="1200" decoding="async" />
+                <video muted playsinline preload="metadata" aria-hidden="true">
+                  <source src="assets/clients/etsy/universe-of-special.mp4" type="video/mp4" />
+                </video>
               </div>
               <div class="clients-project-card-body">
                 <p class="section-label">Universe of Special brand refresh</p>
@@ -1825,8 +1896,11 @@
               </div>
             </article>
             <article class="clients-project-card">
-              <div class="clients-project-card-visual">
+              <div class="clients-project-card-visual" data-project-video="assets/clients/etsy/item-perso.mp4">
                 <img src="assets/clients/etsy/item-perso.png" alt="Two personalization upload components used by buyers: a list view and a tile view.'" width="1600" height="1200" decoding="async" />
+                <video muted playsinline preload="metadata" aria-hidden="true">
+                  <source src="assets/clients/etsy/item-perso.mp4" type="video/mp4" />
+                </video>
               </div>
               <div class="clients-project-card-body">
                 <p class="section-label">Buyer and seller cohesion</p>
@@ -2127,7 +2201,10 @@
     <div class="craft-lightbox-backdrop"></div>
     <div class="craft-lightbox-stage">
       <div class="craft-lightbox-media">
-        <img class="craft-lightbox-image" alt="" decoding="async" />
+        <div class="craft-lightbox-picture">
+          <img class="craft-lightbox-image" alt="" decoding="async" />
+          <video class="craft-lightbox-video" muted playsinline preload="none" hidden aria-hidden="true"></video>
+        </div>
         <aside class="craft-lightbox-detail" hidden aria-hidden="true">
           <p class="craft-lightbox-detail-label"></p>
           <div class="craft-lightbox-detail-caption"></div>
@@ -2174,7 +2251,7 @@
 
         <div class="about-body">
           <p>
-            My <b>earliest design memory</b> is messing around with WordArt on Microsoft Publisher 2003.
+            My <b>earliest design memory</b> is messing around on Microsoft Publisher 2003.
 
             Other transformative events that sparked my interest in design include:
             surfing the web on an eInk Kindle;
@@ -2186,7 +2263,7 @@
             I studied <b>Informatics,</b> a blend of software engineering and human computer interaction, at UC Irvine.
           </p>
           <p>
-            Ask me about my latest Cricut endeavors, top roping at my local climbing gym (better than bouldering IMO), reading memoirs, slicing fruit for Lychee (my pomchi), and snapping pics on disposable cameras.
+            Ask me about my latest Cricut endeavors, top roping at my local climbing gym (better than bouldering IMO), reading memoirs, slicing fruit for Lychee (my pomchi), and attempting to get into film cameras.
           </p>
           <p>I'm back in <b>Southern California</b> after a postgrad stint in the Bay Area. You can also occasionally find me in <b>Brooklyn</b> at Etsy HQ.</p>
         </div>
@@ -2225,7 +2302,7 @@
       <div class="site-footer-editorial">
         <div class="section-intro reveal">
           <!-- <p class="site-footer-eyebrow">Contact</p> -->
-          <h2 class="site-footer-heading">To be continued</h2>
+          <h2 class="site-footer-heading">Let's yap</h2>
         </div>
         <p class="site-footer-lede reveal reveal-delay-1">
           LinkedIn messages are preferred.<br />
@@ -2328,6 +2405,7 @@
     const craftLightbox = document.getElementById('craft-lightbox');
     const craftLightboxMedia = craftLightbox?.querySelector('.craft-lightbox-media');
     const craftLightboxImage = craftLightbox?.querySelector('.craft-lightbox-image');
+    const craftLightboxVideo = craftLightbox?.querySelector('.craft-lightbox-video');
     const craftLightboxDetail = craftLightbox?.querySelector('.craft-lightbox-detail');
     const craftLightboxDetailLabel = craftLightbox?.querySelector('.craft-lightbox-detail-label');
     const craftLightboxDetailCaption = craftLightbox?.querySelector('.craft-lightbox-detail-caption');
@@ -2342,6 +2420,67 @@
     let craftLightboxCloseTimer;
     let craftLightboxPendingDetail = null;
     let craftLightboxOpenSettled = false;
+    let craftLightboxVideoSrc = null;
+
+    function getProjectVideoSrc(visual) {
+      return visual?.dataset?.projectVideo || visual?.querySelector('video source')?.getAttribute('src') || null;
+    }
+
+    function pauseProjectCardVideo(visual) {
+      const video = visual?.querySelector('video');
+      if (!video) return;
+      video.pause();
+      video.currentTime = 0;
+      visual.classList.remove('is-video-playing');
+    }
+
+    function playProjectCardVideo(visual) {
+      const video = visual?.querySelector('video');
+      if (!video || craftMotionQuery.matches) return;
+      // Play through once per hover; do not restart if it already finished.
+      if (!video.paused || video.ended) {
+        visual.classList.add('is-video-playing');
+        return;
+      }
+      visual.classList.add('is-video-playing');
+      const playPromise = video.play();
+      if (playPromise?.catch) playPromise.catch(() => {});
+    }
+
+    document.querySelectorAll('.clients-project-card:has([data-project-video])').forEach((card) => {
+      const visual = card.querySelector('[data-project-video]');
+      card.addEventListener('mouseenter', () => playProjectCardVideo(visual));
+      card.addEventListener('mouseleave', () => pauseProjectCardVideo(visual));
+      card.addEventListener('focusin', () => playProjectCardVideo(visual));
+      card.addEventListener('focusout', () => {
+        if (!card.contains(document.activeElement)) pauseProjectCardVideo(visual);
+      });
+    });
+
+    function stopCraftLightboxVideo() {
+      if (!craftLightboxVideo) return;
+      craftLightboxVideo.pause();
+      craftLightboxVideo.removeAttribute('src');
+      craftLightboxVideo.load();
+      craftLightboxVideo.classList.remove('is-visible');
+      craftLightboxVideo.hidden = true;
+      craftLightboxVideo.setAttribute('aria-hidden', 'true');
+      craftLightboxVideoSrc = null;
+    }
+
+    function playCraftLightboxVideoOnce() {
+      if (!craftLightboxVideo || !craftLightboxVideoSrc || craftMotionQuery.matches) return;
+
+      craftLightboxVideo.src = craftLightboxVideoSrc;
+      craftLightboxVideo.loop = false;
+      craftLightboxVideo.hidden = false;
+      craftLightboxVideo.setAttribute('aria-hidden', 'false');
+      craftLightboxVideo.classList.add('is-visible');
+      craftLightboxVideo.currentTime = 0;
+
+      const playPromise = craftLightboxVideo.play();
+      if (playPromise?.catch) playPromise.catch(() => {});
+    }
 
     function getClientsProjectDetail(visual) {
       const body = visual.closest('.clients-project-card')?.querySelector('.clients-project-card-body');
@@ -2495,6 +2634,7 @@
       craftLightboxOpenSettled = true;
       craftLightboxAnimating = false;
       revealCraftLightboxDetail();
+      playCraftLightboxVideoOnce();
     }
 
     function craftLightboxThumbTransform(thumbRect) {
@@ -2519,6 +2659,7 @@
       craftLightbox.setAttribute('aria-label', 'Enlarged craft image');
       craftLightbox.classList.remove('is-closing');
       clearCraftLightboxDetail();
+      stopCraftLightboxVideo();
       document.body.classList.remove('has-craft-lightbox');
       craftLightboxSourceImg = null;
       craftLightboxAnimating = false;
@@ -2533,6 +2674,7 @@
     function closeCraftLightboxToThumb() {
       const useMotion = !craftMotionQuery.matches && craftLightboxSourceImg?.isConnected;
 
+      stopCraftLightboxVideo();
       craftLightbox.classList.remove('is-active');
       clearTimeout(craftLightboxCloseTimer);
 
@@ -2587,12 +2729,14 @@
       closeCraftLightboxToThumb();
     }
 
-    function openCraftLightbox(sourceImg, clientDetail) {
+    function openCraftLightbox(sourceImg, clientDetail, videoSrc) {
       if (!craftLightbox || !craftLightboxImage || craftLightboxAnimating) return;
 
       clearCraftLightboxDetail();
+      stopCraftLightboxVideo();
       craftLightboxOpenSettled = false;
       craftLightboxPendingDetail = clientDetail || null;
+      craftLightboxVideoSrc = videoSrc || null;
       craftLightboxSourceImg = sourceImg;
       craftLightboxImage.src = sourceImg.currentSrc || sourceImg.src;
       craftLightboxImage.alt = sourceImg.alt;
@@ -2645,10 +2789,11 @@
       const visual = e.target.closest('.craft-gallery-visual, .clients-project-card-visual');
       const img = visual?.querySelector('img');
       if (!img) return;
+      pauseProjectCardVideo(visual);
       const detail = visual.classList.contains('clients-project-card-visual')
         ? getClientsProjectDetail(visual)
         : getCraftGalleryDetail(visual);
-      openCraftLightbox(img, detail);
+      openCraftLightbox(img, detail, getProjectVideoSrc(visual));
     }
 
     document.querySelector('.craft-gallery')?.addEventListener('click', handleEnlargeableVisualClick);
