@@ -52,6 +52,8 @@
       --accent: #c8a97e;
       --accent-light: #e8ddd0;
       --white: #ffffff;
+      --focus-ring: #2563eb; /* one blue focus ring for all keyboard focus */
+      --selection: #f8cdd0; /* baby pink, a deeper tint of the Year of the Sheep photo background (#fae1dd) */
       --border: rgba(26, 24, 20, 0.1);
       --section-divider: 1px solid var(--border);
       --glass-inset:
@@ -60,6 +62,38 @@
       --glass-elevation:
         0 8px 32px rgba(26, 24, 20, 0.07),
         var(--glass-inset);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    /* Project images are focusable buttons that open the lightbox. */
+    .clients-project-card-visual[role='button']:focus-visible,
+    .craft-gallery-visual[role='button']:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    .clients-project-card-visual[role='button']:focus-visible img,
+    .craft-gallery-visual[role='button']:focus-visible img {
+      transform: scale(1.04);
+    }
+
+    .craft-lightbox:focus,
+    .craft-lightbox:focus-visible {
+      outline: none;
+    }
+
+    ::selection {
+      background: var(--selection);
+      color: var(--ink);
+    }
+
+    ::-moz-selection {
+      background: var(--selection);
+      color: var(--ink);
     }
 
     html {
@@ -230,7 +264,7 @@
     }
 
     .nav-menu-toggle:focus-visible {
-      outline: 2px solid var(--accent);
+      outline: 2px solid var(--focus-ring);
       outline-offset: 2px;
     }
 
@@ -545,7 +579,7 @@
     }
 
     .hero-scroll:focus-visible {
-      outline: 2px solid var(--accent);
+      outline: 2px solid var(--focus-ring);
       outline-offset: 3px;
     }
 
@@ -689,7 +723,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: clamp(var(--space-2), 3vw, var(--space-4));
+      --lightbox-pad: clamp(var(--space-2), 3vw, var(--space-4));
+      --lightbox-detail-width: min(280px, 28vw);
+      padding: var(--lightbox-pad);
       cursor: zoom-out;
       overflow: hidden;
     }
@@ -850,10 +886,19 @@
         position: absolute;
         left: calc(100% + var(--lightbox-detail-gap, 32px));
         top: 0;
-        width: min(280px, 28vw);
+        width: var(--lightbox-detail-width);
         max-height: 90vh;
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
+      }
+
+      /* Side-by-side layout: shrink media so image + gap + text always fit the viewport. */
+      .craft-lightbox.has-client-detail .craft-lightbox-image,
+      .craft-lightbox.has-craft-detail .craft-lightbox-image {
+        max-width: min(
+          1400px,
+          calc(100vw - 2 * var(--lightbox-pad) - var(--lightbox-detail-width) - var(--lightbox-detail-gap, 32px))
+        );
       }
 
       .craft-lightbox-detail-caption {
@@ -1165,7 +1210,7 @@
     }
 
     .about-polaroid-stack:focus-visible {
-      outline: 2px solid var(--ink);
+      outline: 2px solid var(--focus-ring);
       outline-offset: 6px;
       border-radius: 4px;
     }
@@ -1468,7 +1513,7 @@
     }
 
     .site-footer-linkedin-btn:focus-visible {
-      outline: 2px solid var(--accent);
+      outline: 2px solid var(--focus-ring);
       outline-offset: 3px;
     }
 
@@ -1823,7 +1868,7 @@
         </span>
       </h1>
       <p class="hero-subtext hero-landing-content reveal">
-        Documenting my life as a maker. <br />
+        Documenting my life as a maker •ᴗ• <br />
         Currently evolving Etsy's cross-platform design system.
       </p>
     </div>
@@ -1874,7 +1919,7 @@
               <div class="clients-project-card-body">
                 <p class="section-label">Component library stabilization</p>
                 <p class="clients-project-card-caption">
-                  I'm rebuilding <b> alerts, containers, forms, and navigation </b> to meet elevated quality standards for component accessibility and composition.
+                  I've rebuilt <b> alerts, containers, forms, and navigation </b> to meet elevated quality standards for component accessibility and composition.
                   Our new library consolidates two previously distinct Web and Native systems and provides variants for platform-specific nuances such as <b>iOS 26 Liquid Glass.</b>
                 </p>
               </div>
@@ -1891,23 +1936,21 @@
                 <p class="clients-project-card-caption">
                   Making Etsy more Etsy. While rebuilding components, I've shaped foundations for <b> color, typography, and spacing. </b>
                   I contributed to a rollout strategy that ensures support for both legacy and refresh modes.
-                  I'm now applying the new identity to larger surfaces including the buyer web footer and seller data tables.
+                  I've applied the new identity to larger surfaces including the buyer web footer and seller data tables.
                 </p>
               </div>
             </article>
             <article class="clients-project-card">
-              <div class="clients-project-card-visual" data-project-video="assets/clients/etsy/item-perso.mp4">
-                <img src="assets/clients/etsy/item-perso.png" alt="Two personalization upload components used by buyers: a list view and a tile view.'" width="1600" height="1200" decoding="async" />
+              <div class="clients-project-card-visual" data-project-video="assets/clients/etsy/ai-design-language.mp4">
+                <img src="assets/clients/etsy/ai-design-language.png" alt="AI Design Language: &quot;The human is the hero&quot; above a row of five AI action icons: thumbs up, edit, chat, search, and voice." width="1600" height="1200" decoding="async" />
                 <video muted playsinline preload="metadata" aria-hidden="true">
-                  <source src="assets/clients/etsy/item-perso.mp4" type="video/mp4" />
+                  <source src="assets/clients/etsy/ai-design-language.mp4" type="video/mp4" />
                 </video>
               </div>
               <div class="clients-project-card-body">
-                <p class="section-label">Buyer and seller cohesion</p>
+                <p class="section-label">AI Design Language</p>
                 <p class="clients-project-card-caption">
-                  Your friendly Office Hours facilitator. 
-                  Every day (really!) I advise designers, engineers, and product managers on shared principles, component usage, and brand expression in product contexts.
-                  I've been partnering most frequently with <b> Item Personalization, Search, Checkout, and Shop Manager </b> surfaces.
+                  A unified design language of shared <b> foundations, components, and patterns </b> to build consistent, trustworthy, and scalable experiences that only AI at Etsy can feel like. I specialized in the <b>full conversation suite,</b> standardizing experiences for both buyer and seller + human and AI conversations (Gifting, Shop, Support, and Wedding Assistants).
                 </p>
               </div>
             </article>
@@ -2000,6 +2043,17 @@
     </header>
 
     <ul class="craft-gallery" role="list" aria-label="Craft projects">
+      <li class="craft-gallery-item">
+        <article>
+          <div class="craft-gallery-visual">
+            <img src="assets/craft/2027-year-of-the-sheep.PNG" alt="Two red envelopes held in a hand against a pink background. The front envelope has gold foil text reading '2027', the Chinese character for fortune, and a sheep illustration." width="2400" height="2400" decoding="async" />
+          </div>
+          <div class="craft-gallery-caption">
+            <p class="craft-gallery-title">Year of the Sheep</p>
+            <p class="craft-gallery-year">2027</p>
+          </div>
+        </article>
+      </li>
       <li class="craft-gallery-item">
         <article>
           <div class="craft-gallery-visual">
@@ -2196,6 +2250,7 @@
     role="dialog"
     aria-modal="true"
     aria-label="Enlarged craft image"
+    tabindex="-1"
     hidden
   >
     <div class="craft-lightbox-backdrop"></div>
@@ -2482,6 +2537,11 @@
       if (playPromise?.catch) playPromise.catch(() => {});
     }
 
+    // After the single play-through, fade the video out so the static image shows again.
+    craftLightboxVideo?.addEventListener('ended', () => {
+      craftLightboxVideo.classList.remove('is-visible');
+    });
+
     function getClientsProjectDetail(visual) {
       const body = visual.closest('.clients-project-card')?.querySelector('.clients-project-card-body');
       if (!body) return null;
@@ -2663,6 +2723,9 @@
       document.body.classList.remove('has-craft-lightbox');
       craftLightboxSourceImg = null;
       craftLightboxAnimating = false;
+      // Keyboard users land back on the image they opened.
+      if (craftLightboxTrigger?.isConnected) craftLightboxTrigger.focus({ preventScroll: true });
+      craftLightboxTrigger = null;
       if (craftLightboxImage) {
         craftLightboxImage.style.transition = '';
         craftLightboxImage.style.transform = '';
@@ -2752,6 +2815,7 @@
       }
       craftLightbox.style.setProperty('--lightbox-detail-gap', `${LIGHTBOX_DETAIL_GAP}px`);
       document.body.classList.add('has-craft-lightbox');
+      craftLightbox.focus({ preventScroll: true });
 
       const thumbRect = sourceImg.getBoundingClientRect();
       const useMotion = !craftMotionQuery.matches;
@@ -2785,25 +2849,62 @@
       }
     }
 
+    const ENLARGEABLE_VISUAL_SELECTOR = '.craft-gallery-visual, .clients-project-card-visual';
+    let craftLightboxTrigger = null;
+
+    // Make every project image reachable and operable from the keyboard.
+    document.querySelectorAll(ENLARGEABLE_VISUAL_SELECTOR).forEach((visual) => {
+      const img = visual.querySelector('img');
+      if (!img) return;
+      const card = visual.closest('.clients-project-card');
+      const title = card?.querySelector('.section-label')?.textContent.trim()
+        || visual.closest('article')?.querySelector('.craft-gallery-title')?.textContent.trim()
+        || img.alt;
+      visual.setAttribute('role', 'button');
+      visual.setAttribute('tabindex', '0');
+      visual.setAttribute('aria-haspopup', 'dialog');
+      visual.setAttribute('aria-label', `Enlarge image: ${title}`);
+    });
+
+    function handleEnlargeableVisualKeydown(e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const visual = e.target.closest?.(ENLARGEABLE_VISUAL_SELECTOR);
+      if (!visual || e.target !== visual) return;
+      e.preventDefault();
+      e.stopPropagation(); // don't let this same keypress reach the lightbox's close handler
+      craftLightboxTrigger = visual;
+      handleEnlargeableVisualClick({ target: visual });
+    }
+
     function handleEnlargeableVisualClick(e) {
       const visual = e.target.closest('.craft-gallery-visual, .clients-project-card-visual');
       const img = visual?.querySelector('img');
       if (!img) return;
+      if (e.type === 'click') craftLightboxTrigger = null; // mouse open: don't steal focus back on close
       pauseProjectCardVideo(visual);
+      // Craft lightbox shows the image only. To bring back the title/year text,
+      // restore the commented-out line below and remove `: null`.
       const detail = visual.classList.contains('clients-project-card-visual')
         ? getClientsProjectDetail(visual)
-        : getCraftGalleryDetail(visual);
+        : null; // : getCraftGalleryDetail(visual);
       openCraftLightbox(img, detail, getProjectVideoSrc(visual));
     }
 
     document.querySelector('.craft-gallery')?.addEventListener('click', handleEnlargeableVisualClick);
     document.getElementById('clients')?.addEventListener('click', handleEnlargeableVisualClick);
+    document.querySelector('.craft-gallery')?.addEventListener('keydown', handleEnlargeableVisualKeydown);
+    document.getElementById('clients')?.addEventListener('keydown', handleEnlargeableVisualKeydown);
 
     craftLightbox?.addEventListener('click', closeCraftLightbox);
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && craftLightbox && !craftLightbox.hidden) {
+      if (!craftLightbox || craftLightbox.hidden) return;
+      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
         closeCraftLightbox();
+      } else if (e.key === 'Tab') {
+        // Keep focus inside the modal lightbox; the only action is closing it.
+        e.preventDefault();
       }
     });
 
